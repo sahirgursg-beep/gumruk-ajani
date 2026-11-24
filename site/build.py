@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
-import diesel, carriers
+import diesel, carriers, forwarders
 from html import escape as e
 from pathlib import Path
 
@@ -30,6 +30,7 @@ ROUTE = ('<svg class="route" viewBox="0 0 520 300" aria-hidden="true"><g fill="n
 CHECKED = "November 23, 2026"
 
 ICONS = {  # small white line icons for tool cards
+    "dir": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
     "dot": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16V7h11v9M13 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/><circle cx="18" cy="5" r="3"/><path d="M20.2 7.2L22 9"/></svg>',
     "fuel": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M4 10h10M14 7l4 3v8a2 2 0 0 1-4 0v-3"/></svg>',
     "class": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
@@ -44,13 +45,14 @@ TOOLS = [
     ("/cbm-calculator/", "cbm", "CBM and container calculator", "Cubic meters, sea and air chargeable weight, and how full a 20', 40' or 40' HC gets."),
     ("/dim-weight-calculator/", "dim", "Dimensional weight calculator", "Billable weight for UPS, FedEx and USPS (139 divisor) and international air and express."),
     ("/dot-number-lookup/", "dot", "DOT and MC number lookup", "Find a carrier or broker by USDOT or MC number: name, location, fleet and safety rating."),
+    ("/freight-forwarders/", "dir", "Freight forwarder directory", "Major forwarders in 38 countries with their websites, services and office finders."),
     ("/fuel-surcharge-calculator/", "fuel", "Fuel surcharge calculator", "Per-mile surcharge from this week’s EIA diesel price, national or by region."),
 ]
 SOON = ["IFTA fuel tax calculator", "HS code and import duty"]
 
 
 def page(path, title, desc, body, current=""):
-    nav = [(u, t.replace(" calculator", "").replace("CBM and container", "CBM").replace("Dimensional weight", "Dim weight").replace("DOT and MC number lookup", "DOT lookup"), u) for u, _, t, _ in TOOLS] + [("/diesel-prices/", "Diesel prices", "/diesel-prices/"), ("/about/", "About", "/about/")]
+    nav = [(u, t.replace(" calculator", "").replace("CBM and container", "CBM").replace("Dimensional weight", "Dim weight").replace("DOT and MC number lookup", "DOT lookup").replace("Freight forwarder directory", "Forwarders"), u) for u, _, t, _ in TOOLS] + [("/diesel-prices/", "Diesel prices", "/diesel-prices/"), ("/about/", "About", "/about/")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{e(t)}</a>' for h, t, k in nav)
     robots = "" if INDEX else '<meta name="robots" content="noindex">\n'
     return f"""<!doctype html>
@@ -364,6 +366,7 @@ def build():
     pages = dict([freight_class(), pallet(), cbm(), dim()])
     dz = diesel.build(pages, page, intro, others, SRC.parent / "data", CHECKED)
     cz = carriers.build(pages, page, intro, others, SRC.parent, DIST, CHECKED)
+    forwarders.build(pages, page, intro, others)
 
     cards = "".join(f'<a class="card" href="{u}"><div class="tool-ico">{ICONS[k]}</div><h3>{e(t)}</h3><p>{e(d)}</p></a>' for u, k, t, d in TOOLS)
     soon = "".join(f"<li>{e(s)}</li>" for s in SOON)

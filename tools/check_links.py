@@ -4,7 +4,7 @@ import json, re, sys, urllib.request, concurrent.futures as cf
 from html import unescape
 from urllib.parse import urljoin, urlparse
 sys.path.insert(0, "site")
-from forwarders_data import COMPANIES
+from forwarders_data import COMPANIES, FIND
 
 UA = "Mozilla/5.0 (compatible; LoadAndDutyLinkCheck/1.0; +https://loadandduty.com/about/)"
 KEY = re.compile(r"(contact|locat|office|branch|network|find|where-we|worldwide|kontakt|iletisim|subeler)", re.I)
@@ -36,4 +36,5 @@ def check(c):
 
 with cf.ThreadPoolExecutor(12) as ex:
     res = list(ex.map(check, COMPANIES))
+    res += [dict(r, slug='find:' + r['slug']) for r in ex.map(check, [(None, k, None, None, None, v) for k, v in FIND.items()])]
 json.dump(res, sys.stdout, ensure_ascii=False, indent=1)
