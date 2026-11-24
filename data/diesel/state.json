@@ -1,62 +1,62 @@
 {
- "latest": "2026-11-16",
+ "latest": "2026-11-23",
  "source": "U.S. Energy Information Administration, Weekly Retail On-Highway Diesel Prices",
  "regions": {
   "us": {
    "name": "U.S. average",
-   "date": "2026-11-16",
-   "price": 5.937
+   "date": "2026-11-23",
+   "price": 5.695
   },
   "east-coast": {
    "name": "East Coast (PADD 1)",
-   "date": "2026-11-16",
-   "price": 5.782
+   "date": "2026-11-23",
+   "price": 5.619
   },
   "new-england": {
    "name": "New England (PADD 1A)",
-   "date": "2026-11-16",
-   "price": 6.225
+   "date": "2026-11-23",
+   "price": 6.064
   },
   "central-atlantic": {
    "name": "Central Atlantic (PADD 1B)",
-   "date": "2026-11-16",
-   "price": 6.309
+   "date": "2026-11-23",
+   "price": 6.146
   },
   "lower-atlantic": {
    "name": "Lower Atlantic (PADD 1C)",
-   "date": "2026-11-16",
-   "price": 5.541
+   "date": "2026-11-23",
+   "price": 5.378
   },
   "midwest": {
    "name": "Midwest (PADD 2)",
-   "date": "2026-11-16",
-   "price": 5.967
+   "date": "2026-11-23",
+   "price": 5.671
   },
   "gulf-coast": {
    "name": "Gulf Coast (PADD 3)",
-   "date": "2026-11-16",
-   "price": 5.547
+   "date": "2026-11-23",
+   "price": 5.294
   },
   "rocky-mountain": {
    "name": "Rocky Mountain (PADD 4)",
-   "date": "2026-11-16",
-   "price": 6.011
+   "date": "2026-11-23",
+   "price": 5.772
   },
   "west-coast": {
    "name": "West Coast (PADD 5)",
-   "date": "2026-11-16",
-   "price": 6.948
+   "date": "2026-11-23",
+   "price": 6.709
   },
   "california": {
    "name": "California",
-   "date": "2026-11-16",
-   "price": 7.733
+   "date": "2026-11-23",
+   "price": 7.436
   },
   "west-coast-less-california": {
    "name": "West Coast less California",
-   "date": "2026-11-16",
-   "price": 6.269
+   "date": "2026-11-23",
+   "price": 6.079
   }
  },
- "updated_at": "2026-11-24T07:34:45+00:00"
+ "updated_at": "2026-11-24T22:15:54+00:00"
 }
