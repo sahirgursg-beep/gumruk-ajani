@@ -1,0 +1,42 @@
+name: EIA diesel prices
+
+on:
+  schedule:
+    # EIA releases on Tuesdays (Wednesday after a Monday holiday); check Tuesday evening and Wednesday.
+    - cron: "17 21 * * 2"
+    - cron: "17 14 * * 3"
+  workflow_dispatch:
+  push:
+    paths:
+      - "pipelines/eia_diesel.py"
+      - ".github/workflows/eia-diesel.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+      - name: Fetch
+        run: python pipelines/eia_diesel.py
+      - name: Commit data
+        run: |
+          git config user.name "loadandduty-bot"
+          git config user.email "loadandduty-bot@users.noreply.github.com"
+          git add data/diesel
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -qm "Diesel prices: week of $(python -c 'import json;print(json.load(open("data/diesel/state.json"))["latest"])')"
+          git pull -q --rebase
+          git push -q
