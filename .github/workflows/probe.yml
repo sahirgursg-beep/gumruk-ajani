@@ -1,0 +1,12 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://www.tax.ny.gov/forms/html-instructions/2026/motor/ifta105-926.htm https://www.tax.ny.gov/forms/html-instructions/2026/motor/ifta105-1226.htm https://www.tax.ny.gov/forms/current-forms/motor/ifta105.htm; do
+            echo "== $u"; curl -sSL -A "Mozilla/5.0 LoadAndDuty" -o p.html -w "%{http_code} %{size_download}\n" "$u"; grep -o "<title>[^<]*" p.html
+          done
+          curl -sSL -A "Mozilla/5.0 LoadAndDuty" https://www.tax.ny.gov/forms/html-instructions/2026/motor/ifta105-926.htm | python3 -c "
+          import sys,re;h=sys.stdin.read();i=h.find('<table');print(h[i:i+6000]);j=h.find('Kentucky');print('KY>>',h[j-300:j+2500])"
