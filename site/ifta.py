@@ -1,5 +1,5 @@
 """IFTA fuel tax calculator and quarterly rate tables, from data/ifta/*.json (New York IFTA-105)."""
-import json
+import json, re
 from html import escape as e
 from pathlib import Path
 
@@ -30,6 +30,10 @@ def compact(d):
         if r.get("eff"):
             x[2] = "rate change during the quarter"
     return dict(sorted(js.items(), key=lambda kv: kv[1][0]))
+
+
+def re_slug(n):
+    return re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
 
 
 def label(d):
@@ -96,7 +100,7 @@ def rate_table(d, fuels=("D", "G")):
         for f in fuels:
             r, s = rates.get(f, [None, None])
             cells += f'<td>{"No IFTA rate" if r is None else money(r)}{f" + {money(s)} surcharge" if s else ""}</td>'
-        body += f'<tr><td>{e(name)} <span class="note">({j}{", Canada" if j in CANADA else ""})</span>{" *" if note else ""}</td>{cells}</tr>'
+        body += f'<tr><td><a href="/ifta-fuel-tax-rates/{re_slug(name)}/">{e(name)}</a> <span class="note">({j}{", Canada" if j in CANADA else ""})</span>{" *" if note else ""}</td>{cells}</tr>'
     return f'<div class="tablewrap"><table><thead><tr><th>Jurisdiction</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
@@ -146,6 +150,35 @@ def build(pages, page, intro, others, data_dir):
 <section style="padding-top:0"><div class="wrap"><h2>Other tools</h2>{others(rurl)}</div></section>"""
         title = f"IFTA Fuel Tax Rates {label(d)}: diesel and gasoline by state | LoadAndDuty"
         pages[u] = page(u, title, f"IFTA diesel and gasoline tax rates for all U.S. states and Canadian provinces, {label(d)} ({d['period']}), with surcharges.", b, "/ifta-calculator/")
+
+    # one page per jurisdiction, all quarters on file
+    allj = compact(latest)
+    for j, (name, _, _) in allj.items():
+        slug = re_slug(name)
+        ju = f"{rurl}{slug}/"
+        trs = ""
+        for d in reversed(qs):
+            x = compact(d).get(j)
+            if not x:
+                continue
+            cells = ""
+            for f in FUELS:
+                r, sc = x[1].get(f, [None, None])
+                cells += f'<td>{"–" if r is None else money(r)}{f" + {money(sc)}" if sc else ""}</td>'
+            trs += f'<tr><td><a href="{rurl if d is latest else rurl + d["quarter"].lower() + "/"}">{e(label(d))}</a>{" *" if x[2] else ""}</td>{cells}</tr>'
+        dz, sz = allj[j][1].get("D", [None, None])
+        lead = (f"The {label(latest)} IFTA diesel rate for {e(name)} is <b>{money(dz)}</b> per gallon" + (f" plus a {money(sz)} surcharge" if sz else "") + "."
+                if dz is not None else f"{e(name)} has no IFTA diesel rate in the {label(latest)}.")
+        where = "province" if j in CANADA else "state"
+        b = intro(f"{name} IFTA fuel tax rates", lead, crumbs + [(rurl, "IFTA fuel tax rates"), (ju, name)])
+        b += f"""<section><div class="wrap"><div class="tablewrap"><table><thead><tr><th>Quarter</th>{"".join(f"<th>{FUELS[f]}</th>" for f in FUELS)}</tr></thead><tbody>{trs}</tbody></table></div>
+<p class="note" style="margin-top:8px">U.S. dollars per gallon{", converted from Canadian dollars per liter on the official sheet" if j in CANADA else ""}. “–” means no IFTA rate for that fuel. * Rate changed during the quarter.</p>
+<div class="prose"><h2>Using these rates</h2>
+<p>On an IFTA return, miles driven in {e(name)} are turned into taxable gallons using your fleet’s miles per gallon, then multiplied by the rate for the quarter. Fuel bought in the {where} with tax paid at the pump earns a credit at the same rate{"; the surcharge is charged on taxable gallons but gets no credit" if sz else ""}.</p>
+<p><a class="btn" href="/ifta-calculator/">Calculate your IFTA return</a></p>
+<p class="note">Source: New York State Department of Taxation and Finance, IFTA-105 rate sheets. <a href="{rurl}">All jurisdictions</a></p></div></div></section>"""
+        pages[ju] = page(ju, f"{name} IFTA Fuel Tax Rate {label(latest)}: diesel and gasoline | LoadAndDuty",
+                         f"{name} IFTA fuel tax rates by quarter: diesel, gasoline, biodiesel, propane, CNG and ethanol per gallon, with surcharges.", b, "/ifta-calculator/")
 
     rates_page(latest, rurl, True)
     for d in qs[:-1]:
