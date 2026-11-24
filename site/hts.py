@@ -1,0 +1,189 @@
+"""HTS code lookup, heading pages and import duty calculator, from hts/ (built by pipelines/usitc_hts.py)."""
+import json, shutil
+from html import escape as e
+from pathlib import Path
+
+MPF = {"rate": 0.3464, "min": 34.58, "max": 670.86, "fy": "fiscal year 2027 (from October 1, 2026)"}
+HMF = 0.125
+
+CSS = """<style>.hts{width:100%;border-collapse:collapse;font-size:15px}.hts th,.hts td{text-align:left;padding:8px 10px;border-bottom:1px solid #E3E5EA;vertical-align:top}
+.hts th{background:#F2F3F5;font-size:13px}.hts td.c{white-space:nowrap;font-variant-numeric:tabular-nums}.hts tr.h td{font-weight:700;background:#FAFAFB}
+.hts tr:target td{background:#FFF4E5}.hts .n{display:block;font-size:13px;color:#5B5F6B;margin-top:4px}.hts .r{white-space:nowrap}
+.hl{list-style:none;padding:0;margin:0}.hl li{padding:10px 0;border-bottom:1px solid #E3E5EA}.hl b{display:inline-block;min-width:76px;font-variant-numeric:tabular-nums}
+.chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}.chg a{display:block;text-align:center;padding:10px 0;background:#fff;border:1px solid #DFE1E6;border-radius:10px;text-decoration:none;font-weight:700;color:#18171C}
+.sres{list-style:none;padding:0;margin:12px 0 0}.sres li{padding:10px 0;border-bottom:1px solid #E3E5EA}.sres a{font-weight:700}
+#dc .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}#dc .lkrow{grid-template-columns:1fr}@media(min-width:600px){#dc .lkrow{grid-template-columns:1fr auto}}#dc input,#dc select{width:100%;min-width:0;box-sizing:border-box}
+.warn{background:#FFF4E5;border-left:4px solid #FFA514;padding:10px 14px;border-radius:8px}</style>"""
+
+CALC_JS = r"""<script>(function(){
+window.LAD=window.LAD||{};
+function parse(t){t=String(t||'').trim();if(!t)return null;if(/^free$/i.test(t))return {ad:0,sp:[],ok:true};
+var parts=t.split('+'),ad=0,sp=[],ok=true;parts.forEach(function(p){p=p.trim();var m;
+if((m=p.match(/^([\d.]+)%$/)))ad+=parseFloat(m[1]);
+else if((m=p.match(/^([\d.]+)¢\/([^\s(]+)/)))sp.push({a:parseFloat(m[1])/100,u:m[2]});
+else if((m=p.match(/^\$([\d.]+)\/([^\s(]+)/)))sp.push({a:parseFloat(m[1]),u:m[2]});
+else ok=false;});return {ad:ad,sp:sp,ok:ok};}
+function usd(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+LAD.duty=function(F,rate,out){var v=parseFloat(String(F.v.value).replace(/[$,]/g,'')),q=parseFloat(String(F.qty.value).replace(/,/g,'')),mode=F.mode.value,p=parse(rate),$=function(i){return out.querySelector('[data-o='+i+']');};
+var qlab=F.querySelector('[data-qlab]');if(p&&p.sp.length){qlab.parentNode.style.display='';qlab.textContent='Quantity ('+p.sp[0].u+')';}else{qlab.parentNode.style.display='none';}
+$('rate').textContent=rate||'–';
+if(!(v>=0)||!p){['duty','mpf','hmf','tot'].forEach(function(i){$(i).textContent='–';});$('msg').textContent=p?'Enter the customs value.':'No rate on this line; choose an 8- or 10-digit line.';return;}
+if(!p.ok){$('duty').textContent='See rate';$('msg').textContent='This rate cannot be worked out automatically: '+rate;}
+var d=v*p.ad/100,need=false;p.sp.forEach(function(s){if(q>=0)d+=s.a*q;else need=true;});
+var mpf=v>2500?Math.min(Math.max(v*__MPF__/100,__MIN__),__MAX__):0,hmf=mode==='ocean'?v*__HMF__/100:0;
+if(p.ok){$('duty').textContent=need?'Enter quantity':usd(d);$('msg').textContent=v>2500?'Formal entry: MPF '+__MPF__+'% (min $__MIN__, max $__MAX__).':'Under $2,500 this is usually an informal entry with a flat processing fee instead of the MPF shown here.';}
+$('mpf').textContent=v>2500?usd(mpf):'–';$('hmf').textContent=mode==='ocean'?usd(hmf):'–';$('tot').textContent=(p.ok&&!need)?usd(d+mpf+hmf):'–';};
+})();</script>""".replace("__MPF__", str(MPF["rate"])).replace("__MIN__", f'{MPF["min"]:.2f}').replace("__MAX__", f'{MPF["max"]:.2f}').replace("__HMF__", str(HMF))
+
+
+def calc_form(select_html, extra=""):
+    f = lambda n, l, s="": f'<label class="f"{s}>{l}<input name="{n}" inputmode="decimal" autocomplete="off"></label>'
+    return f"""<div class="calc"><form class="panel" id="dc" novalidate><h2>Import duty estimate</h2>{select_html}
+<div class="row" style="margin-top:10px">{f("v", "Customs value (US$)")}<label class="f" style="display:none"><span data-qlab>Quantity</span><input name="qty" inputmode="decimal" autocomplete="off"></label></div>
+<label class="f" style="margin-top:10px">Arrives by<select name="mode"><option value="ocean">Ocean (harbor maintenance fee applies)</option><option value="air">Air, truck or rail</option></select></label>{extra}</form>
+<aside class="result" id="dco" aria-live="polite"><div class="k">Estimated duty and fees</div><div class="v" data-o="tot">–</div><div class="bar"></div>
+<dl><dt>General duty rate</dt><dd data-o="rate">–</dd><dt>Duty</dt><dd data-o="duty">–</dd><dt>Merchandise processing fee</dt><dd data-o="mpf">–</dd><dt>Harbor maintenance fee</dt><dd data-o="hmf">–</dd></dl>
+<p class="msg" data-o="msg"></p></aside></div>"""
+
+
+WARN = """<p class="warn">The general (normal trade relations) rate is only the starting point. Additional duties in Chapter 99 of the HTS, such as Section 232 or Section 301 tariffs and other trade actions, can apply on top depending on the product and country of origin, and free trade agreements can lower the rate. Lines marked with a “See 9903…” note have such additional duties. Check with a licensed customs broker before you price a shipment.</p>"""
+
+
+def load(src):
+    src = Path(src)
+    if not (src / "meta.json").exists():
+        return None, {}
+    meta = json.loads((src / "meta.json").read_text())
+    chapters = {f.stem: json.loads(f.read_text()) for f in sorted((src / "ch").glob("*.json"))}
+    return meta, chapters
+
+
+def headings(rows):
+    out, cur = [], None
+    for r in rows:
+        if len(r[0]) == 4:
+            cur = [r, []]
+            out.append(cur)
+        elif cur:
+            cur[1].append(r)
+    return out
+
+
+def short(t, n=70):
+    t = t.rstrip(":;,. ")
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+
+
+def build(pages, page, intro, others, src, dist):
+    meta, chapters = load(src)
+    tool = "/hts-code-lookup/"
+    crumbs = [("/", "LoadAndDuty"), (tool, "HTS code lookup")]
+    if not meta:
+        body = intro("HTS code lookup", "The U.S. tariff schedule is being collected from the USITC; the lookup will be ready after the next update.", crumbs)
+        pages[tool] = page(tool, "HTS Code Lookup and U.S. Import Duty Rates | LoadAndDuty", "Search the U.S. Harmonized Tariff Schedule by keyword or code.", body, tool)
+        return None
+    shutil.copytree(Path(src) / "ch", dist / "data" / "hts" / "ch", dirs_exist_ok=True)
+    shutil.copy(Path(src) / "search.json", dist / "data" / "hts" / "search.json")
+    rel = e(meta["release"])
+    hall = {ch: headings(rows) for ch, rows in chapters.items()}
+
+    # ---- tool page
+    grid = '<div class="chg">' + "".join(f'<a href="/hts/chapter-{ch}/">{int(ch)}</a>' for ch in chapters) + "</div>"
+    body = intro("HTS code lookup", f"Search the U.S. Harmonized Tariff Schedule by product or code and see the duty rate. {meta['lines']:,} tariff lines from the {rel}.", crumbs)
+    body += f"""{CSS}<section><div class="wrap"><form class="panel" id="hs" role="search"><h2>Find an HTS code</h2>
+<div class="row lkrow"><label class="f">Product or code<input name="q" autocomplete="off" placeholder="e.g. bicycle tires or 8471.30"></label><button class="btn" type="submit">Search</button></div></form>
+<p class="note" id="hsn" aria-live="polite" style="margin-top:10px"></p><ul class="sres" id="hsr"></ul>
+<h2 style="margin-top:32px">Browse by chapter</h2>{grid}
+<div class="prose" style="margin-top:28px"><h2>How HTS codes work</h2>
+<p>The first six digits are the international Harmonized System code, shared by more than 200 countries. The United States adds two digits for the duty rate (the 8-digit subheading) and two more for statistics (the 10-digit line you declare on the entry).</p>
+<p>Each line has three rate columns. <b>General</b> is the normal rate for most countries. <b>Special</b> lists lower rates under free trade agreements and preference programs, by program code. <b>Column 2</b> applies to the few countries without normal trade relations with the United States.</p>
+{WARN}
+<p class="note">Source: U.S. International Trade Commission, Harmonized Tariff Schedule ({rel}), public domain. Classification is the importer’s responsibility; CBP rulings (CROSS) and a licensed customs broker can confirm it.</p>
+<p><a href="/import-duty-calculator/">Open the import duty calculator</a></p></div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Other tools</h2>{others(tool)}</div></section>
+<script>(function(){{var F=document.getElementById('hs'),N=document.getElementById('hsn'),R=document.getElementById('hsr'),D=null;
+function esc(s){{return String(s).replace(/[&<>"]/g,function(m){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[m];}});}}
+function go(ev){{if(ev)ev.preventDefault();var q=F.q.value.trim();if(!q)return;var c=q.replace(/[^0-9]/g,'');
+if(/^[\\d.\\s]+$/.test(q)&&c.length>=4){{location.href='/hts/'+c.slice(0,4)+'/'+(c.length>4?'#h'+c:'');return;}}
+if(!D){{N.textContent='Loading the tariff schedule…';fetch('/data/hts/search.json').then(function(r){{return r.json();}}).then(function(d){{D=d;go();}}).catch(function(){{N.textContent='The search could not load. Please try again.';}});return;}}
+var w=q.toLowerCase().split(/\\s+/).filter(function(x){{return x.length>1;}}),hit=[];
+for(var i=0;i<D.length&&hit.length<60;i++){{var t=D[i][1].toLowerCase();if(w.every(function(x){{return t.indexOf(x)>=0;}}))hit.push(D[i]);}}
+N.textContent=hit.length?(hit.length>=60?'First 60 matches. Add a word to narrow it down.':hit.length+' matches.'):'No match. Try a more general word, or browse by chapter.';
+R.innerHTML=hit.map(function(h){{var c=h[0].replace(/\\./g,'');return '<li><a href="/hts/'+c.slice(0,4)+'/#h'+c+'">'+h[0]+'</a><br>'+esc(h[1])+'</li>';}}).join('');
+history.replaceState(null,'','?q='+encodeURIComponent(q));}}
+F.addEventListener('submit',go);var p=new URLSearchParams(location.search).get('q');if(p){{F.q.value=p;go();}}}})();</script>"""
+    pages[tool] = page(tool, "HTS Code Lookup: search U.S. tariff codes and duty rates | LoadAndDuty",
+                       f"Free HTS code lookup: search the U.S. Harmonized Tariff Schedule ({meta['release']}) by product or code and see general, special and Column 2 duty rates.", body, tool)
+
+    # ---- duty calculator page
+    url = "/import-duty-calculator/"
+    sel = '<div class="row lkrow"><label class="f">HTS code<input name="code" inputmode="decimal" autocomplete="off" placeholder="e.g. 8712.00.15"></label><button class="btn" type="button" id="dcl">Find</button></div><p class="note" id="dcd" style="margin:8px 0 0"></p>'
+    body = intro("U.S. import duty calculator", f"Estimate duty, merchandise processing fee and harbor maintenance fee for any HTS code, with rates from the {rel}.",
+                 [("/", "LoadAndDuty"), (url, "Import duty calculator")])
+    body += f"""{CSS}<section><div class="wrap">{calc_form(sel)}<div style="margin-top:16px">{WARN}</div>
+<div class="prose" style="margin-top:20px"><h2>What the calculator adds up</h2>
+<ul><li><b>Duty:</b> the general rate for the code. Percentages apply to the customs value (usually the price paid, excluding international freight and insurance). Specific rates such as cents per kilogram apply to the quantity.</li>
+<li><b>Merchandise processing fee (MPF):</b> {MPF['rate']}% of the value on formal entries (over $2,500), at least ${MPF['min']:.2f} and at most ${MPF['max']:.2f} in {MPF['fy']}.</li>
+<li><b>Harbor maintenance fee (HMF):</b> {HMF}% of the value for goods arriving by ship at U.S. ports.</li></ul>
+<p>Not included: Chapter 99 additional duties, antidumping and countervailing duties, excise taxes, broker fees and state taxes.</p>
+<p><a href="{tool}">Don’t know the code? Search the HTS</a></p></div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Other tools</h2>{others(url)}</div></section>{CALC_JS}
+<script>(function(){{var F=document.getElementById('dc'),O=document.getElementById('dco'),Dd=document.getElementById('dcd'),rate='';
+function find(){{var c=F.code.value.replace(/[^0-9]/g,'');if(c.length<8){{Dd.textContent='Enter at least 8 digits.';rate='';LAD.duty(F,rate,O);return;}}
+fetch('/data/hts/ch/'+c.slice(0,2)+'.json').then(function(r){{return r.json();}}).then(function(rows){{var best=null;rows.forEach(function(r){{var k=r[0].replace(/\\./g,'');if(c.indexOf(k)===0&&k.length>=8&&(r[3]||r[8]))if(!best||k.length>best[0].replace(/\\./g,'').length)best=r;}});
+if(!best){{Dd.textContent='No rated line found for that code.';rate='';}}else{{rate=best[3];Dd.innerHTML='<a href="/hts/'+c.slice(0,4)+'/#h'+best[0].replace(/\\./g,'')+'">'+best[0]+'</a>: '+best[2].replace(/</g,'&lt;')+(best[7].length?' <b>Note: '+best[7].join(' ').replace(/</g,'&lt;')+'</b>':'');}}
+history.replaceState(null,'','?code='+c);LAD.duty(F,rate,O);}}).catch(function(){{Dd.textContent='Could not load that chapter.';}});}}
+document.getElementById('dcl').addEventListener('click',find);F.code.addEventListener('change',find);F.addEventListener('input',function(ev){{if(ev.target.name!=='code')LAD.duty(F,rate,O);}});
+F.addEventListener('submit',function(ev){{ev.preventDefault();find();}});var p=new URLSearchParams(location.search).get('code');if(p){{F.code.value=p;find();}}else LAD.duty(F,rate,O);}})();</script>"""
+    pages[url] = page(url, "U.S. Import Duty Calculator: duty, MPF and HMF by HTS code | LoadAndDuty",
+                      f"Free U.S. import duty calculator: duty from the {meta['release']} plus merchandise processing fee and harbor maintenance fee.", body, tool)
+
+    # ---- chapter and heading pages
+    chs = list(chapters)
+    for i, ch in enumerate(chs):
+        hs = hall[ch]
+        cu = f"/hts/chapter-{ch}/"
+        first, last = (hs[0][0][0], hs[-1][0][0]) if hs else ("", "")
+        nav = (f'<p>{f"<a href=/hts/chapter-{chs[i-1]}/>Chapter {int(chs[i-1])}</a>" if i else ""}'
+               f'{" · " if i and i < len(chs) - 1 else ""}{f"<a href=/hts/chapter-{chs[i+1]}/>Chapter {int(chs[i+1])}</a>" if i < len(chs) - 1 else ""}</p>')
+        lis = "".join(f'<li><a href="/hts/{h[0][0]}/"><b>{h[0][0]}</b></a> {e(short(h[0][2], 160))}</li>' for h in hs)
+        body = intro(f"HTS Chapter {int(ch)}", f"Headings {first}–{last} of the U.S. Harmonized Tariff Schedule, {rel}.", crumbs + [(cu, f"Chapter {int(ch)}")])
+        body += f"""{CSS}<section><div class="wrap"><ul class="hl">{lis}</ul>{nav}</div></section>"""
+        lead = short(hs[0][0][2], 60) if hs else ""
+        pages[cu] = page(cu, f"HTS Chapter {int(ch)}: headings {first}–{last}{', ' + lead if lead else ''} | LoadAndDuty",
+                         f"U.S. HTS Chapter {int(ch)}, headings {first} to {last}, with links to duty rates for every tariff line.", body, tool)
+
+        for hi, (h, rows) in enumerate(hs):
+            hu = f"/hts/{h[0]}/"
+            rated = [r for r in rows if r[3] or r[8]]
+            trs = f'<tr class="h" id="h{h[0]}"><td class="c">{h[0]}</td><td colspan="5">{e(h[2])}</td></tr>'
+            for r in rows:
+                pad = max(0, r[1]) * 14
+                notes = f'<span class="n">{e(" ".join(r[7]))}</span>' if r[7] else ""
+                trs += (f'<tr id="h{r[0].replace(".", "")}"><td class="c">{r[0]}</td><td style="padding-left:{10 + pad}px">{e(r[2])}{notes}</td><td>{e(r[6])}</td>'
+                        f'<td class="r">{e(r[3]) or ("" if r[8] else "")}</td><td>{e(r[4])}</td><td class="r">{e(r[5])}</td></tr>')
+            stat = {r[0][:10] for r in rows if len(r[0]) == 13}
+            d10 = {r[0]: r[2] for r in rows if len(r[0]) == 10}
+            lab = lambda r: short((short(d10[r[0][:10]], 30) + " – " if len(r[0]) == 13 and len(r[2]) < 25 and r[0][:10] in d10 else "") + r[2], 60)
+            opts = "".join(f'<option value="{e(r[3])}">{r[0]} {e(lab(r))}</option>' for r in rated
+                           if r[3] and (len(r[0]) == 13 or (len(r[0]) == 10 and r[0] not in stat)))
+            calc = ""
+            if opts:
+                calc = calc_form(f'<label class="f">Tariff line<select name="line">{opts}</select></label>') + CALC_JS + \
+                    """<script>(function(){var F=document.getElementById('dc'),O=document.getElementById('dco');function go(){LAD.duty(F,F.line.value,O);}
+F.addEventListener('input',go);F.addEventListener('change',go);var h=location.hash.slice(2);if(h){[].forEach.call(F.line.options,function(o,i){if(o.text.replace(/\\./g,'').indexOf(h)===0)F.line.selectedIndex=i;});}go();})();</script>"""
+            prev = hs[hi - 1][0][0] if hi else None
+            nxt = hs[hi + 1][0][0] if hi < len(hs) - 1 else None
+            nav = " · ".join(x for x in [f'<a href="/hts/{prev}/">{prev}</a>' if prev else "", f'<a href="{cu}">Chapter {int(ch)}</a>', f'<a href="/hts/{nxt}/">{nxt}</a>' if nxt else ""] if x)
+            body = intro(f"HTS {h[0]}: {short(h[2], 90)}", f"U.S. duty rates for heading {h[0]}, {rel}. {len(rated)} rated tariff lines.",
+                         crumbs + [(cu, f"Chapter {int(ch)}"), (hu, h[0])])
+            body += f"""{CSS}<section><div class="wrap"><div class="tablewrap"><table class="hts"><thead><tr><th>Code</th><th>Description</th><th>Unit</th><th>General</th><th>Special</th><th>Column 2</th></tr></thead><tbody>{trs}</tbody></table></div>
+<p class="note" style="margin-top:8px">Special rates apply under the trade programs whose codes are listed in brackets (for example A for GSP, AU for Australia, MX and CA for USMCA). Statistical (10-digit) lines use the rate of the 8-digit line above them.</p>
+<p>{nav}</p></div></section>
+{f'<section style="padding-top:0"><div class="wrap">{calc}<div style="margin-top:16px">{WARN}</div></div></section>' if calc else ''}
+<section style="padding-top:0"><div class="wrap"><p class="note">Source: U.S. International Trade Commission, Harmonized Tariff Schedule ({rel}), public domain. <a href="{tool}">Search all HTS codes</a></p></div></section>"""
+            g = sorted({r[3] for r in rated if r[3]})
+            gtxt = (g[0] if len(g) == 1 else f"{len(g)} rates") if g else "see lines"
+            pages[hu] = page(hu, f"HTS {h[0]}: {short(h[2], 55)} – duty rate | LoadAndDuty",
+                             f"HTS heading {h[0]} ({short(h[2], 80)}): U.S. general duty {gtxt}, special and Column 2 rates for every tariff line, plus a duty calculator.", body, tool)
+    return meta

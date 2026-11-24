@@ -44,6 +44,20 @@ jobs:
         if: steps.cc.outputs.cache-hit != 'true'
         continue-on-error: true
         run: python pipelines/fmcsa_carriers.py carriers
+      - name: HTS release
+        id: hr
+        continue-on-error: true
+        run: echo "rel=$(curl -sS --max-time 60 https://hts.usitc.gov/reststop/releaseList | python -c 'import json,sys;print([x["name"] for x in json.load(sys.stdin) if x.get("status")=="current"][0])')" >> "$GITHUB_OUTPUT"
+      - name: HTS data cache (refreshed when USITC publishes a revision)
+        id: hc
+        uses: actions/cache@v4
+        with:
+          path: hts
+          key: hts-${{ steps.hr.outputs.rel || steps.wk.outputs.week }}-${{ hashFiles('pipelines/usitc_hts.py') }}
+      - name: Collect the HTS
+        if: steps.hc.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: python pipelines/usitc_hts.py hts
       - name: Build
         run: python site/build.py
       - name: Publish to the site branch (Hostinger deploys it)

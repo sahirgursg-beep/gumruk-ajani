@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
-import diesel, carriers, forwarders, ifta
+import diesel, carriers, forwarders, ifta, hts
 from html import escape as e
 from pathlib import Path
 
@@ -30,6 +30,8 @@ ROUTE = ('<svg class="route" viewBox="0 0 520 300" aria-hidden="true"><g fill="n
 CHECKED = "November 23, 2026"
 
 ICONS = {  # small white line icons for tool cards
+    "hts": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/><path d="M7.5 5l9 4"/></svg>',
+    "duty": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h8"/></svg>',
     "ifta": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M2 21h15M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>',
     "dir": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
     "dot": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16V7h11v9M13 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/><circle cx="18" cy="5" r="3"/><path d="M20.2 7.2L22 9"/></svg>',
@@ -47,14 +49,16 @@ TOOLS = [
     ("/dim-weight-calculator/", "dim", "Dimensional weight calculator", "Billable weight for UPS, FedEx and USPS (139 divisor) and international air and express."),
     ("/dot-number-lookup/", "dot", "DOT and MC number lookup", "Find a carrier or broker by USDOT or MC number: name, location, fleet and safety rating."),
     ("/freight-forwarders/", "dir", "Freight forwarder directory", "Major forwarders in 40 countries with their websites, services and office finders."),
+    ("/hts-code-lookup/", "hts", "HTS code lookup", "Search the U.S. tariff schedule by product or code and see the duty rate for every line."),
+    ("/import-duty-calculator/", "duty", "Import duty calculator", "U.S. duty for any HTS code, plus merchandise processing and harbor maintenance fees."),
     ("/ifta-calculator/", "ifta", "IFTA fuel tax calculator", "Fleet MPG, taxable gallons, tax and credits by state and province, with this quarter’s rates."),
     ("/fuel-surcharge-calculator/", "fuel", "Fuel surcharge calculator", "Per-mile surcharge from this week’s EIA diesel price, national or by region."),
 ]
-SOON = ["HS code and import duty"]
+SOON = []
 
 
 def page(path, title, desc, body, current=""):
-    nav = [(u, t.replace(" calculator", "").replace("CBM and container", "CBM").replace("Dimensional weight", "Dim weight").replace("DOT and MC number lookup", "DOT lookup").replace("Freight forwarder directory", "Forwarders").replace("IFTA fuel tax", "IFTA"), u) for u, _, t, _ in TOOLS] + [("/diesel-prices/", "Diesel prices", "/diesel-prices/"), ("/about/", "About", "/about/")]
+    nav = [(u, t.replace(" calculator", "").replace("CBM and container", "CBM").replace("Dimensional weight", "Dim weight").replace("DOT and MC number lookup", "DOT lookup").replace("Freight forwarder directory", "Forwarders").replace("IFTA fuel tax", "IFTA").replace("HTS code lookup", "HTS codes").replace("Import duty", "Duty"), u) for u, _, t, _ in TOOLS] + [("/diesel-prices/", "Diesel prices", "/diesel-prices/"), ("/about/", "About", "/about/")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{e(t)}</a>' for h, t, k in nav)
     robots = "" if INDEX else '<meta name="robots" content="noindex">\n'
     return f"""<!doctype html>
@@ -370,6 +374,7 @@ def build():
     cz = carriers.build(pages, page, intro, others, SRC.parent, DIST, CHECKED)
     forwarders.build(pages, page, intro, others)
     ifta.build(pages, page, intro, others, SRC.parent / "data" / "ifta")
+    hts.build(pages, page, intro, others, SRC.parent / "hts", DIST)
 
     cards = "".join(f'<a class="card" href="{u}"><div class="tool-ico">{ICONS[k]}</div><h3>{e(t)}</h3><p>{e(d)}</p></a>' for u, k, t, d in TOOLS)
     soon = "".join(f"<li>{e(s)}</li>" for s in SOON)
@@ -380,7 +385,7 @@ def build():
 {f'<section style="padding-bottom:0"><div class="wrap"><a class="card" href="/diesel-prices/" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div><div class="note">U.S. diesel, week of {dz["week"]}</div><div style="font-size:30px;font-weight:800">${dz["price"]:.3f}<span class="note"> per gallon</span></div></div><span class="go" style="margin:0 0 0 auto">See prices by region</span></a></div></section>' if dz else ""}
 <section><div class="wrap"><div class="notice"><p><b>Freight class changed on July 19, 2025.</b> About 2,000 NMFC items moved to a 13-tier density scale, and classes 50 and 55 now exist for very dense freight. Calculators built before then can put dense shipments in class 60 when they now rate 55 or 50. <a href="/freight-class-calculator/">Check your class</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="prose">
-<h2>Coming next</h2><p>Each of these is built on published data and updated automatically:</p><ul>{soon}</ul>
+{f'<h2>Coming next</h2><ul>{soon}</ul>' if soon else ''}
 <h2>How LoadAndDuty works</h2>
 <p>Every calculator states the rule it follows, where the rule comes from and when it was last checked. Results are estimates for planning and quoting; the carrier, the tax authority or customs makes the final decision on your shipment.</p>
 </div></div></section>"""
