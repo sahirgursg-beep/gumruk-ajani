@@ -103,3 +103,4 @@ footer.foot a{color:#E4E3EA}
 @media(max-width:560px){.row.r3{grid-template-columns:1fr 1fr}}
 .row.lkrow{grid-template-columns:150px minmax(0,1fr) auto}.lkrow .btn{align-self:end;min-height:44px}
 @media(max-width:560px){.row.lkrow{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.lkrow .btn{grid-column:1/-1}}
+.btn.ghost{background:#fff;color:#C2381F;border:1.5px solid #C2381F}

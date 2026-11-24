@@ -1,0 +1,153 @@
+"""IFTA fuel tax calculator and quarterly rate tables, from data/ifta/*.json (New York IFTA-105)."""
+import json
+from html import escape as e
+from pathlib import Path
+
+FUELS = {"D": "Diesel", "G": "Gasoline", "J": "Biodiesel", "P": "Propane (LPG)", "C": "Natural gas (CNG)", "E": "Ethanol"}
+QN = {1: "1st", 2: "2nd", 3: "3rd", 4: "4th"}
+CANADA = {"AB", "BC", "MB", "NB", "NL", "NS", "ON", "PE", "QC", "SK"}
+
+
+def load(data_dir):
+    out = []
+    for f in sorted(Path(data_dir).glob("*.json")):
+        out.append(json.loads(f.read_text()))
+    return out  # oldest first
+
+
+def compact(d):
+    """{J: [name, {fuel: [rate, surcharge]}, note]} with rates in US$ per gallon."""
+    js = {}
+    for r in d["rows"]:
+        x = js.setdefault(r["j"], [r["name"], {}, ""])
+        for f in FUELS:
+            g = r[f][1]
+            cur = x[1].setdefault(f, [None, None])
+            if r["sur"]:
+                cur[1] = g
+            else:
+                cur[0] = g
+        if r.get("eff"):
+            x[2] = "rate change during the quarter"
+    return dict(sorted(js.items(), key=lambda kv: kv[1][0]))
+
+
+def label(d):
+    return f'{QN[d["q"]]} quarter {d["year"]}'
+
+
+def money(x):
+    return "–" if x is None else f"${x:.4f}".rstrip("0").rstrip(".") if x else "$0"
+
+
+def calculator(qs):
+    data = {d["quarter"]: {"l": label(d), "p": d["period"], "s": d["source"], "r": compact(d)} for d in qs}
+    qopts = "".join(f'<option value="{d["quarter"]}">{e(label(d))} ({e(d["period"])})</option>' for d in reversed(qs))
+    fopts = "".join(f'<option value="{k}">{e(v)}</option>' for k, v in FUELS.items())
+    f = lambda n, l, v="": f'<label class="f">{l}<input name="{n}" inputmode="decimal" autocomplete="off" value="{v}"></label>'
+    return f"""<div class="calc">
+<form class="panel" id="ifta" novalidate><h2>Quarter and fuel</h2>
+<div class="row"><label class="f">Rates for<select name="q">{qopts}</select></label><label class="f">Fuel<select name="fuel">{fopts}</select></label></div>
+<h2 style="margin-top:20px">Whole fleet, all miles</h2>
+<div class="row">{f("tm", "Total miles, all jurisdictions", "")}{f("tg", "Total gallons, all fuel", "")}</div>
+<p class="note" style="margin:8px 0 0">Include miles in non-IFTA states and countries. IFTA uses fleet miles per gallon, rounded to two decimals.</p>
+<h2 style="margin-top:20px">Miles and fuel by jurisdiction</h2>
+<div id="jrows"></div>
+<button type="button" class="btn ghost" id="addj" style="margin-top:10px">Add jurisdiction</button>
+</form>
+<aside class="result" aria-live="polite"><div class="k" id="dk">Net tax due</div><div class="v" id="net">–</div><div class="bar"></div>
+<dl><dt>Fleet MPG</dt><dd id="mpg">–</dd><dt>Tax on fuel used</dt><dd id="due">–</dd><dt>Credit for tax-paid fuel</dt><dd id="cr">–</dd><dt>Surcharges</dt><dd id="sur">–</dd></dl>
+<p class="msg" id="qmsg"></p></aside></div>
+<div class="tablewrap" style="margin-top:20px"><table id="itab"><thead><tr><th>Jurisdiction</th><th>Rate $/gal</th><th>Taxable gallons</th><th>Tax</th><th>Surcharge</th><th>Tax-paid credit</th><th>Net</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="inotes"></p>
+<script type="application/json" id="iftadata">{json.dumps(data, separators=(",", ":"))}</script>
+<script>(function(){{var D=JSON.parse(document.getElementById('iftadata').textContent),F=document.getElementById('ifta'),R=document.getElementById('jrows'),$=function(i){{return document.getElementById(i);}};
+function n(x){{x=String(x||'').replace(/[$,\\s]/g,'');return x===''?null:parseFloat(x);}}
+function usd(x){{return (x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{{minimumFractionDigits:2,maximumFractionDigits:2}});}}
+function opts(){{var r=D[F.elements.q.value].r;return '<option value="">Choose…</option>'+Object.keys(r).map(function(j){{return '<option value="'+j+'">'+r[j][0]+' ('+j+')</option>';}}).join('');}}
+function addRow(j,m,g){{var d=document.createElement('div');d.className='row r3 jrow';d.style.marginTop='8px';
+d.innerHTML='<label class="f">Jurisdiction<select name="j">'+opts()+'</select></label><label class="f">Taxable miles<input name="m" inputmode="decimal" autocomplete="off"></label><label class="f">Tax-paid gallons bought<input name="g" inputmode="decimal" autocomplete="off"></label>';
+R.appendChild(d);if(j)d.querySelector('select').value=j;if(m)d.querySelector('[name=m]').value=m;if(g)d.querySelector('[name=g]').value=g;}}
+function refresh(){{R.querySelectorAll('select').forEach(function(s){{var v=s.value;s.innerHTML=opts();s.value=v;}});}}
+function go(){{var Q=D[F.elements.q.value],fu=F.elements.fuel.value,tm=n(F.elements.tm.value),tg=n(F.elements.tg.value),tb=document.querySelector('#itab tbody');
+$('qmsg').innerHTML='Rates for '+Q.l+' ('+Q.p+'), U.S. dollars per gallon, from New York State’s <a href="'+Q.s+'" rel="noopener">IFTA-105 rate sheet</a>.';
+var mpg=(tm&&tg&&tg>0)?Math.round(tm/tg*100)/100:null;$('mpg').textContent=mpg?mpg.toFixed(2):'–';
+var due=0,cr=0,su=0,rows='',notes=[];
+R.querySelectorAll('.jrow').forEach(function(d){{var j=d.querySelector('select').value,m=n(d.querySelector('[name=m]').value)||0,g=n(d.querySelector('[name=g]').value)||0;if(!j)return;
+var x=Q.r[j],rt=x[1][fu]||[null,null],rate=rt[0],s=rt[1]||0,tgal=mpg?Math.round(m/mpg):0;
+if(rate===null){{notes.push(x[0]+' has no IFTA '+F.elements.fuel.selectedOptions[0].text.toLowerCase()+' rate this quarter'+(j==='OR'&&fu==='D'?' (Oregon taxes trucks by weight-mile instead)':'')+'; it counts as $0.');rate=0;}}
+if(x[2])notes.push(x[0]+': '+x[2]+'. Check the rate sheet for the dates.');
+var t=tgal*rate,sc=tgal*s,c=g*rate,net=t+sc-c;due+=t;su+=sc;cr+=c;
+rows+='<tr><td>'+x[0]+'</td><td>$'+rate.toFixed(4)+(s?' + $'+s.toFixed(4)+' surcharge':'')+'</td><td>'+tgal.toLocaleString('en-US')+'</td><td>'+usd(t)+'</td><td>'+(s?usd(sc):'–')+'</td><td>'+usd(c)+'</td><td><b>'+usd(net)+'</b></td></tr>';}});
+tb.innerHTML=rows||'<tr><td colspan="7" class="note">Add miles by jurisdiction to see the breakdown.</td></tr>';
+if(!mpg){{['net','due','cr','sur'].forEach(function(i){{$(i).textContent='–';}});$('inotes').textContent='Enter total miles and total gallons first.';return;}}
+var net=due+su-cr;$('dk').textContent=net<0?'Net credit (refund or carry-forward)':'Net tax due';$('net').textContent=usd(Math.abs(net));
+$('due').textContent=usd(due);$('cr').textContent=usd(cr);$('sur').textContent=su?usd(su):'–';$('inotes').textContent=notes.join(' ');}}
+$('addj').addEventListener('click',function(){{addRow();}});F.elements.q.addEventListener('change',function(){{refresh();go();}});F.addEventListener('input',go);F.addEventListener('change',go);
+addRow('TX','',''); addRow('OK','',''); addRow('AR','','');go();}})();</script>"""
+
+
+def rate_table(d, fuels=("D", "G")):
+    js = compact(d)
+    head = "".join(f"<th>{FUELS[f]} $/gal</th>" for f in fuels)
+    body = ""
+    for j, (name, rates, note) in js.items():
+        cells = ""
+        for f in fuels:
+            r, s = rates.get(f, [None, None])
+            cells += f'<td>{"Not taxed" if r is None else money(r)}{f" + {money(s)} surcharge" if s else ""}</td>'
+        body += f'<tr><td>{e(name)} <span class="note">({j}{", Canada" if j in CANADA else ""})</span>{" *" if note else ""}</td>{cells}</tr>'
+    return f'<div class="tablewrap"><table><thead><tr><th>Jurisdiction</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def build(pages, page, intro, others, data_dir):
+    qs = load(data_dir)
+    if not qs:
+        return None
+    latest = qs[-1]
+    crumbs = [("/", "LoadAndDuty")]
+
+    url = "/ifta-calculator/"
+    body = intro("IFTA fuel tax calculator",
+                 f"Estimate your quarterly IFTA return: fleet MPG, taxable gallons, tax and credits for each state and province, with rates for the {label(latest)}.",
+                 crumbs + [(url, "IFTA calculator")])
+    body += f"""<section><div class="wrap">{calculator(qs)}</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="prose">
+<h2>How the IFTA calculation works</h2>
+<ol><li><b>Fleet MPG.</b> Divide the total miles your qualified vehicles drove in the quarter, everywhere, by the total gallons they used. Round to two decimals.</li>
+<li><b>Taxable gallons.</b> For each jurisdiction, divide the taxable miles driven there by the fleet MPG.</li>
+<li><b>Tax.</b> Multiply taxable gallons by that jurisdiction’s rate for the quarter. Kentucky and Virginia add a surcharge on the same gallons.</li>
+<li><b>Credit.</b> Subtract the gallons you bought there with fuel tax already paid at the pump, times the same rate. Surcharges get no credit.</li>
+<li><b>Net.</b> Add up every jurisdiction. Your base jurisdiction collects the total and pays each state and province its share.</li></ol>
+<h2>Due dates</h2>
+<p>Quarterly returns are due on the last day of the month after the quarter ends: April 30, July 31, October 31 and January 31. You file in your base jurisdiction, even for quarters with no travel.</p>
+<h2>Fuel tax holidays in late 2026</h2>
+<p>Several states cut or suspended fuel tax for part of the fourth quarter of 2026, so some jurisdictions will have two rates in that quarter. When New York publishes the fourth-quarter rate sheet, this calculator switches to it automatically and flags any jurisdiction whose rate changed mid-quarter. Until then, the rates shown are the latest published quarter.</p>
+<p class="note">This is an estimate, not a tax return. Rates are U.S. dollars per gallon from New York State Department of Taxation and Finance’s IFTA-105 rate sheet, which lists the final rates for all IFTA jurisdictions. Your base jurisdiction’s return and instructions are the final word.</p>
+<p><a href="/ifta-fuel-tax-rates/">See the full rate table by state and province</a></p>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Other tools</h2>{others(url)}</div></section>"""
+    pages[url] = page(url, f"IFTA Fuel Tax Calculator ({label(latest)} rates) | LoadAndDuty",
+                      "Free IFTA calculator: fleet MPG, taxable gallons, tax, surcharges and tax-paid credits by state and province, with the latest quarterly rates.", body, url)
+
+    rurl = "/ifta-fuel-tax-rates/"
+    arch = " · ".join(f'<a href="{rurl if d is latest else rurl + d["quarter"].lower() + "/"}">{e(label(d))}</a>' for d in reversed(qs))
+
+    def rates_page(d, u, latest_page):
+        h1 = "IFTA fuel tax rates" + ("" if latest_page else f", {label(d)}")
+        b = intro(h1, f"Diesel and gasoline rates for every IFTA state and province, {e(label(d))} ({e(d['period'])}), in U.S. dollars per gallon.",
+                  crumbs + [(rurl, "IFTA fuel tax rates")] + ([] if latest_page else [(u, label(d))]))
+        b += f"""<section><div class="wrap">
+<p><a class="btn" href="/ifta-calculator/">Open the IFTA calculator</a></p>
+{rate_table(d)}
+<p class="note" style="margin-top:10px">* Rate changed during the quarter; check the source sheet for the dates. “Not taxed” means the jurisdiction has no IFTA rate for that fuel (Oregon taxes heavy trucks by weight-mile instead of diesel tax). Canadian rates are converted to U.S. dollars per gallon on the official sheet.</p>
+<p class="note">Source: New York State Department of Taxation and Finance, <a href="{e(d['source'])}" rel="noopener">IFTA-105 rate sheet</a>. Other fuels (biodiesel, propane, CNG, ethanol) are in the calculator.</p>
+<p>Other quarters: {arch}</p></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Other tools</h2>{others(rurl)}</div></section>"""
+        title = f"IFTA Fuel Tax Rates {label(d)}: diesel and gasoline by state | LoadAndDuty"
+        pages[u] = page(u, title, f"IFTA diesel and gasoline tax rates for all U.S. states and Canadian provinces, {label(d)} ({d['period']}), with surcharges.", b, "/ifta-calculator/")
+
+    rates_page(latest, rurl, True)
+    for d in qs[:-1]:
+        rates_page(d, f"{rurl}{d['quarter'].lower()}/", False)
+    return {"quarter": label(latest)}
