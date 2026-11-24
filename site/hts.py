@@ -59,12 +59,17 @@ def load(src):
 
 
 def headings(rows):
+    """Group lines by their 4-digit heading. Some headings appear only as an indent-0 line such as 8712.00."""
     out, cur = [], None
     for r in rows:
-        if len(r[0]) == 4:
-            cur = [r, []]
+        h = r[0][:4]
+        if cur is None or cur[0][0] != h:
+            if len(r[0]) == 4:
+                cur = [r, []]
+            else:
+                cur = [[h, 0, r[2], "", "", "", "", [], 0], [r]]
             out.append(cur)
-        elif cur:
+        else:
             cur[1].append(r)
     return out
 
