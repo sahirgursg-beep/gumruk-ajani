@@ -101,3 +101,5 @@ footer.foot a{color:#E4E3EA}
 .chartbox svg{width:100%;height:auto;display:block;font-size:13px;fill:var(--text-2)}
 .row.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:560px){.row.r3{grid-template-columns:1fr 1fr}}
+.row.lkrow{grid-template-columns:150px minmax(0,1fr) auto}.lkrow .btn{align-self:end;min-height:44px}
+@media(max-width:560px){.row.lkrow{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.lkrow .btn{grid-column:1/-1}}
