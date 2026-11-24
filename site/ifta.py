@@ -95,7 +95,7 @@ def rate_table(d, fuels=("D", "G")):
         cells = ""
         for f in fuels:
             r, s = rates.get(f, [None, None])
-            cells += f'<td>{"Not taxed" if r is None else money(r)}{f" + {money(s)} surcharge" if s else ""}</td>'
+            cells += f'<td>{"No IFTA rate" if r is None else money(r)}{f" + {money(s)} surcharge" if s else ""}</td>'
         body += f'<tr><td>{e(name)} <span class="note">({j}{", Canada" if j in CANADA else ""})</span>{" *" if note else ""}</td>{cells}</tr>'
     return f'<div class="tablewrap"><table><thead><tr><th>Jurisdiction</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
@@ -140,7 +140,7 @@ def build(pages, page, intro, others, data_dir):
         b += f"""<section><div class="wrap">
 <p><a class="btn" href="/ifta-calculator/">Open the IFTA calculator</a></p>
 {rate_table(d)}
-<p class="note" style="margin-top:10px">* Rate changed during the quarter; check the source sheet for the dates. “Not taxed” means the jurisdiction has no IFTA rate for that fuel (Oregon taxes heavy trucks by weight-mile instead of diesel tax). Canadian rates are converted to U.S. dollars per gallon on the official sheet.</p>
+<p class="note" style="margin-top:10px">* Rate changed during the quarter; check the source sheet for the dates. “No IFTA rate” means the jurisdiction does not collect tax on that fuel through IFTA (Oregon taxes heavy trucks by weight-mile instead of diesel tax). Canadian rates are converted to U.S. dollars per gallon on the official sheet.</p>
 <p class="note">Source: New York State Department of Taxation and Finance, <a href="{e(d['source'])}" rel="noopener">IFTA-105 rate sheet</a>. Other fuels (biodiesel, propane, CNG, ethanol) are in the calculator.</p>
 <p>Other quarters: {arch}</p></div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Other tools</h2>{others(rurl)}</div></section>"""
