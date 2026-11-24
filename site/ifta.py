@@ -42,15 +42,15 @@ def money(x):
 
 def calculator(qs):
     data = {d["quarter"]: {"l": label(d), "p": d["period"], "s": d["source"], "r": compact(d)} for d in qs}
-    qopts = "".join(f'<option value="{d["quarter"]}">{e(label(d))} ({e(d["period"])})</option>' for d in reversed(qs))
+    qopts = "".join(f'<option value="{d["quarter"]}">{e(label(d))}</option>' for d in reversed(qs))
     fopts = "".join(f'<option value="{k}">{e(v)}</option>' for k, v in FUELS.items())
     f = lambda n, l, v="": f'<label class="f">{l}<input name="{n}" inputmode="decimal" autocomplete="off" value="{v}"></label>'
-    return f"""<div class="calc">
+    return f"""<style>#ifta .row{{grid-template-columns:1fr}}#ifta .jrow{{grid-template-columns:1fr 1fr}}#ifta .jrow label:first-child{{grid-column:1/-1}}@media(min-width:600px){{#ifta .row{{grid-template-columns:1fr 1fr}}#ifta .jrow{{grid-template-columns:2fr 1fr 1fr}}#ifta .jrow label:first-child{{grid-column:auto}}}}</style><div class="calc">
 <form class="panel" id="ifta" novalidate><h2>Quarter and fuel</h2>
 <div class="row"><label class="f">Rates for<select name="q">{qopts}</select></label><label class="f">Fuel<select name="fuel">{fopts}</select></label></div>
 <h2 style="margin-top:20px">Whole fleet, all miles</h2>
-<div class="row">{f("tm", "Total miles, all jurisdictions", "")}{f("tg", "Total gallons, all fuel", "")}</div>
-<p class="note" style="margin:8px 0 0">Include miles in non-IFTA states and countries. IFTA uses fleet miles per gallon, rounded to two decimals.</p>
+<div class="row">{f("tm", "Total miles", "")}{f("tg", "Total gallons", "")}</div>
+<p class="note" style="margin:8px 0 0">All miles and all fuel for the quarter, including non-IFTA states and countries. IFTA uses fleet miles per gallon, rounded to two decimals.</p>
 <h2 style="margin-top:20px">Miles and fuel by jurisdiction</h2>
 <div id="jrows"></div>
 <button type="button" class="btn ghost" id="addj" style="margin-top:10px">Add jurisdiction</button>
@@ -65,8 +65,8 @@ def calculator(qs):
 function n(x){{x=String(x||'').replace(/[$,\\s]/g,'');return x===''?null:parseFloat(x);}}
 function usd(x){{return (x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{{minimumFractionDigits:2,maximumFractionDigits:2}});}}
 function opts(){{var r=D[F.elements.q.value].r;return '<option value="">Choose…</option>'+Object.keys(r).map(function(j){{return '<option value="'+j+'">'+r[j][0]+' ('+j+')</option>';}}).join('');}}
-function addRow(j,m,g){{var d=document.createElement('div');d.className='row r3 jrow';d.style.marginTop='8px';
-d.innerHTML='<label class="f">Jurisdiction<select name="j">'+opts()+'</select></label><label class="f">Taxable miles<input name="m" inputmode="decimal" autocomplete="off"></label><label class="f">Tax-paid gallons bought<input name="g" inputmode="decimal" autocomplete="off"></label>';
+function addRow(j,m,g){{var d=document.createElement('div');d.className='row jrow';d.style.marginTop='8px';
+d.innerHTML='<label class="f">Jurisdiction<select name="j">'+opts()+'</select></label><label class="f">Taxable miles<input name="m" inputmode="decimal" autocomplete="off"></label><label class="f">Tax-paid gallons<input name="g" inputmode="decimal" autocomplete="off"></label>';
 R.appendChild(d);if(j)d.querySelector('select').value=j;if(m)d.querySelector('[name=m]').value=m;if(g)d.querySelector('[name=g]').value=g;}}
 function refresh(){{R.querySelectorAll('select').forEach(function(s){{var v=s.value;s.innerHTML=opts();s.value=v;}});}}
 function go(){{var Q=D[F.elements.q.value],fu=F.elements.fuel.value,tm=n(F.elements.tm.value),tg=n(F.elements.tg.value),tb=document.querySelector('#itab tbody');
