@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
+import diesel
 from html import escape as e
 from pathlib import Path
 
@@ -29,6 +30,7 @@ ROUTE = ('<svg class="route" viewBox="0 0 520 300" aria-hidden="true"><g fill="n
 CHECKED = "November 23, 2026"
 
 ICONS = {  # small white line icons for tool cards
+    "fuel": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M4 10h10M14 7l4 3v8a2 2 0 0 1-4 0v-3"/></svg>',
     "class": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
     "pallet": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="7" height="6"/><rect x="13" y="3" width="7" height="6"/><rect x="4" y="11" width="16" height="6"/><path d="M2 19h20M5 19v2M12 19v2M19 19v2"/></svg>',
     "cbm": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M6 6v12M10 6v12M14 6v12M18 6v12"/></svg>',
@@ -40,12 +42,13 @@ TOOLS = [
     ("/pallet-calculator/", "pallet", "Pallet calculator", "Boxes per layer and per pallet, stack height, gross weight and the class it lands in."),
     ("/cbm-calculator/", "cbm", "CBM and container calculator", "Cubic meters, sea and air chargeable weight, and how full a 20', 40' or 40' HC gets."),
     ("/dim-weight-calculator/", "dim", "Dimensional weight calculator", "Billable weight for UPS, FedEx and USPS (139 divisor) and international air and express."),
+    ("/fuel-surcharge-calculator/", "fuel", "Fuel surcharge calculator", "Per-mile surcharge from this week’s EIA diesel price, national or by region."),
 ]
-SOON = ["Fuel surcharge calculator", "IFTA fuel tax calculator", "DOT and MC number lookup", "HS code and import duty"]
+SOON = ["IFTA fuel tax calculator", "DOT and MC number lookup", "HS code and import duty"]
 
 
 def page(path, title, desc, body, current=""):
-    nav = [(u, t.replace(" calculator", "").replace("CBM and container", "CBM"), u) for u, _, t, _ in TOOLS] + [("/about/", "About", "/about/")]
+    nav = [(u, t.replace(" calculator", "").replace("CBM and container", "CBM").replace("Dimensional weight", "Dim weight"), u) for u, _, t, _ in TOOLS] + [("/diesel-prices/", "Diesel prices", "/diesel-prices/"), ("/about/", "About", "/about/")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{e(t)}</a>' for h, t, k in nav)
     robots = "" if INDEX else '<meta name="robots" content="noindex">\n'
     return f"""<!doctype html>
@@ -76,7 +79,7 @@ def page(path, title, desc, body, current=""):
 </main>
 <footer class="foot"><div class="wrap">
 <div><b>LoadAndDuty</b>Freight, trucking and import calculators built on published rules and official data. Estimates only: the carrier, tax authority or customs makes the final call.</div>
-<div><b>Tools</b><ul>{"".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, _, t, _ in TOOLS)}</ul></div>
+<div><b>Tools</b><ul>{"".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, _, t, _ in TOOLS)}<li><a href="/diesel-prices/">Diesel prices this week</a></li></ul></div>
 <div><b>About</b><ul><li><a href="/about/">About and sources</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:info@sahirgur.com">Contact</a></li></ul></div>
 </div></footer>
 </body>
@@ -357,6 +360,7 @@ def build():
         shutil.copy(f, DIST / f.name)
     shutil.copy(SRC / "static" / ".htaccess", DIST / ".htaccess")
     pages = dict([freight_class(), pallet(), cbm(), dim()])
+    dz = diesel.build(pages, page, intro, others, SRC.parent / "data", CHECKED)
 
     cards = "".join(f'<a class="card" href="{u}"><div class="tool-ico">{ICONS[k]}</div><h3>{e(t)}</h3><p>{e(d)}</p></a>' for u, k, t, d in TOOLS)
     soon = "".join(f"<li>{e(s)}</li>" for s in SOON)
@@ -364,6 +368,7 @@ def build():
                  "Calculators for shippers, owner-operators and importers, kept current with the rules carriers and agencies actually use, "
                  "starting with the 2025 freight class change.")
     body += f"""<section style="padding-top:0"><div class="wrap"><div class="hero-tools">{cards}</div></div></section>
+{f'<section style="padding-bottom:0"><div class="wrap"><a class="card" href="/diesel-prices/" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div><div class="note">U.S. diesel, week of {dz["week"]}</div><div style="font-size:30px;font-weight:800">${dz["price"]:.3f}<span class="note"> per gallon</span></div></div><span class="go" style="margin:0 0 0 auto">See prices by region</span></a></div></section>' if dz else ""}
 <section><div class="wrap"><div class="notice"><p><b>Freight class changed on July 19, 2025.</b> About 2,000 NMFC items moved to a 13-tier density scale, and classes 50 and 55 now exist for very dense freight. Calculators built before then can put dense shipments in class 60 when they now rate 55 or 50. <a href="/freight-class-calculator/">Check your class</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="prose">
 <h2>Coming next</h2><p>Each of these is built on published data and updated automatically:</p><ul>{soon}</ul>
@@ -379,6 +384,7 @@ def build():
 <h2>Sources</h2>
 <ul><li><b>Freight class:</b> the 13-subprovision density scale adopted in NMFTA Docket 2025-1, effective July 19, 2025. We do not publish NMFC item numbers, which are licensed by NMFTA.</li>
 <li><b>Dimensional weight:</b> divisors published by UPS, FedEx and USPS, including the USPS change to 139 on July 12, 2026; IATA’s 6,000 cm³/kg ratio for air cargo.</li>
+<li><b>Diesel prices:</b> the U.S. Energy Information Administration’s weekly retail on-highway diesel prices, collected automatically every week.</li>
 <li><b>Containers:</b> typical inside dimensions of ISO containers; exact sizes vary by line.</li></ul>
 <p>Rules were last checked on {CHECKED}.</p>
 <h2>What it can’t tell you</h2>
