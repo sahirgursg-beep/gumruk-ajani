@@ -12,6 +12,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: python tools/check_links.py > links.json
-      - run: python -c "import json;[print(r['status'],r['slug'],r.get('final',''),r.get('error','')) for r in json.load(open('links.json')) if r['status']!=200]"
+      - run: python -c "import json;[print('LINK', json.dumps(r, ensure_ascii=False)) for r in json.load(open('links.json'))]"
       - uses: actions/upload-artifact@v4
         with: {name: links, path: links.json}
