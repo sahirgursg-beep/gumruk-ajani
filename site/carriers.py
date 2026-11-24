@@ -11,7 +11,7 @@ function card(dot,c){var dk=c[7].map(function(d){return esc(d[0]+'-'+d[1])+(d[2]
 return '<div class="result" style="position:static;margin-top:16px"><div class="k">USDOT '+dot+'</div><div class="v" style="font-size:clamp(24px,4vw,34px)">'+esc(c[0])+'</div>'+(c[1]?'<div class="k">Doing business as '+esc(c[1])+'</div>':'')+'<div class="bar"></div>'+
 '<dl><dt>Location</dt><dd>'+esc([c[2],c[3]].filter(Boolean).join(', '))+'</dd><dt>USDOT status</dt><dd>Active</dd><dt>MC / MX / FF numbers</dt><dd>'+dk+'</dd>'+
 '<dt>Operation</dt><dd>'+esc(c[6]||'–')+(c[11]?', for hire':'')+'</dd><dt>Power units</dt><dd>'+(c[4]==null?'–':c[4])+'</dd><dt>Drivers</dt><dd>'+(c[5]==null?'–':c[5])+'</dd>'+
-'<dt>Hazmat</dt><dd>'+(c[8]?'Yes':'No')+'</dd><dt>Safety rating</dt><dd>'+({S:'Satisfactory',C:'Conditional',U:'Unsatisfactory'}[c[9]]||'Not rated')+'</dd><dt>Last MCS-150 update</dt><dd>'+esc(c[10]||'–')+'</dd></dl>'+
+'<dt>Hazmat flag (FMCSA)</dt><dd>'+(c[8]?'Yes':'No')+'</dd><dt>Safety rating</dt><dd>'+({S:'Satisfactory',C:'Conditional',U:'Unsatisfactory'}[c[9]]||'Not rated')+'</dd><dt>Last MCS-150 update</dt><dd>'+esc(c[10]||'–')+'</dd></dl>'+
 '<p class="msg">Check operating authority and insurance on <a href="SAFER'+dot+'" rel="noopener">FMCSA SAFER</a> before you book or pay.</p></div>';}
 function show(dot){return get('/data/carriers/dot/'+Math.floor(dot/1000)+'.json').then(function(s){var c=s[dot];
 o.innerHTML=c?card(dot,c):'<p class="notice" style="margin-top:16px">No active for-hire carrier, broker or forwarder with USDOT '+dot+' in this week’s FMCSA file. It may be inactive, private or intrastate-only. <a href="SAFER'+dot+'" rel="noopener">Search FMCSA SAFER</a>.</p>';});}
@@ -58,6 +58,7 @@ def build(pages, page, intro, others, root, dist, checked):
 <ul><li><b>USDOT number:</b> every company that runs commercial vehicles in interstate commerce, or hauls hazardous materials, must register with the Federal Motor Carrier Safety Administration (FMCSA) and gets a USDOT number.</li>
 <li><b>MC number:</b> a docket number for operating authority. For-hire carriers that move regulated goods across state lines need one, and so do freight brokers. <b>FF</b> numbers belong to freight forwarders and <b>MX</b> numbers to Mexico-domiciled carriers.</li>
 <li><b>MCS-150:</b> the registration form carriers must update every two years. An old date can mean the record is out of date.</li>
+<li><b>Hazmat flag:</b> set when the carrier has told FMCSA it carries hazardous materials. It is reported separately from the operation type, so the two can disagree.</li>
 <li><b>Safety rating:</b> Satisfactory, Conditional or Unsatisfactory after an FMCSA compliance review. Most carriers have never been rated.</li></ul>
 <h2>Before you book a carrier</h2>
 <p>This lookup shows the registration data FMCSA publishes in its Company Census File, refreshed weekly. It does not show insurance on file or whether operating authority is active today. Always confirm both on FMCSA’s SAFER and Licensing and Insurance systems before you tender a load or pay an invoice; fraudsters often copy the names and numbers of real carriers.</p>
