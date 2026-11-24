@@ -1,0 +1,17 @@
+name: Check forwarder links
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 4 1 * *"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python tools/check_links.py > links.json
+      - run: python -c "import json;[print(r['status'],r['slug'],r.get('final',''),r.get('error','')) for r in json.load(open('links.json')) if r['status']!=200]"
+      - uses: actions/upload-artifact@v4
+        with: {name: links, path: links.json}
