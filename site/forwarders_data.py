@@ -146,6 +146,8 @@ COMPANIES = [
 
 # Office finder or contact page, taken from each company's own website.
 FIND = {
+    "fox-brasil": "https://foxbrasil.com/contact/", "jt-express": "https://jet.co.id/finddroppoint",
+    "sal": "https://sal.sa/contact", "naqel": "https://naqelexpress.com/en/sa/contactus/",
     "ceva-logistics": "https://www.cevalogistics.com/en/contact-us", "aramex": "https://www.aramex.com/find-aramex-office",
     "ekol": "https://www.ekol.com/iletisim/",
     "kuehne-nagel": "https://www.kuehne-nagel.com/company/locations", "dsv": "https://www.dsv.com/en/support/find-dsv",
