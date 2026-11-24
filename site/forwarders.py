@@ -41,7 +41,7 @@ c.m.map(function(m){return '<span class="chip">'+M[m]+'</span>';}).join(' ')+'</
 function run(){var q=F.q.value.trim().toLowerCase(),co=F.c.value,m=F.m.value,k=F.k.value;
 var r=D.filter(function(c){return (!q||c.n.toLowerCase().indexOf(q)>=0||c.d.toLowerCase().indexOf(q)>=0)&&(!m||c.m.indexOf(m)>=0)&&(!k||c.k===k)&&(!co||c.hq===co||c.k==='global');});
 if(co)r.sort(function(a,b){return (b.hq===co)-(a.hq===co);});
-C.textContent=r.length+(r.length===1?' company':' companies')+(co?' with offices or headquarters in '+N[co]:'');
+var h=co?r.filter(function(c){return c.hq===co;}).length:0;C.textContent=co?h+' headquartered in '+N[co]+', plus '+(r.length-h)+' global networks (check their office finders for local branches)':r.length+(r.length===1?' company':' companies');
 O.innerHTML=r.length?r.map(card).join(''):'<p class="notice">No company matches. Clear a filter or try a shorter name.</p>';}
 ['input','change'].forEach(function(t){F.addEventListener(t,run);});F.addEventListener('submit',function(ev){ev.preventDefault();run();});
 var p=new URLSearchParams(location.search);if(p.get('q'))F.q.value=p.get('q');if(p.get('country'))F.c.value=p.get('country');run();})();</script>"""
