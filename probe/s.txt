@@ -1,0 +1,5 @@
+cols 200
+sample 200
+counts 200
+c2 200
+ifta 200 124947
