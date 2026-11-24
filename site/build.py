@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
-import diesel, carriers, forwarders, ifta, hts
+import diesel, carriers, forwarders, ifta, hts, guides
 from html import escape as e
 from pathlib import Path
 
@@ -58,7 +58,7 @@ SOON = []
 
 
 def page(path, title, desc, body, current=""):
-    nav = [(u, t.replace(" calculator", "").replace("CBM and container", "CBM").replace("Dimensional weight", "Dim weight").replace("DOT and MC number lookup", "DOT lookup").replace("Freight forwarder directory", "Forwarders").replace("IFTA fuel tax", "IFTA").replace("HTS code lookup", "HTS codes").replace("Import duty", "Duty"), u) for u, _, t, _ in TOOLS] + [("/diesel-prices/", "Diesel prices", "/diesel-prices/"), ("/about/", "About", "/about/")]
+    nav = [(u, t.replace(" calculator", "").replace("CBM and container", "CBM").replace("Dimensional weight", "Dim weight").replace("DOT and MC number lookup", "DOT lookup").replace("Freight forwarder directory", "Forwarders").replace("IFTA fuel tax", "IFTA").replace("HTS code lookup", "HTS codes").replace("Import duty", "Duty"), u) for u, _, t, _ in TOOLS] + [("/diesel-prices/", "Diesel prices", "/diesel-prices/"), ("/guides/", "Guides", "/guides/"), ("/about/", "About", "/about/")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{e(t)}</a>' for h, t, k in nav)
     robots = "" if INDEX else '<meta name="robots" content="noindex">\n'
     return f"""<!doctype html>
@@ -375,6 +375,7 @@ def build():
     forwarders.build(pages, page, intro, others)
     ifta.build(pages, page, intro, others, SRC.parent / "data" / "ifta")
     hts.build(pages, page, intro, others, SRC.parent / "hts", DIST)
+    guides.build(pages, page, intro, others)
 
     cards = "".join(f'<a class="card" href="{u}"><div class="tool-ico">{ICONS[k]}</div><h3>{e(t)}</h3><p>{e(d)}</p></a>' for u, k, t, d in TOOLS)
     soon = "".join(f"<li>{e(s)}</li>" for s in SOON)
@@ -385,12 +386,13 @@ def build():
 {f'<section style="padding-bottom:0"><div class="wrap"><a class="card" href="/diesel-prices/" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div><div class="note">U.S. diesel, week of {dz["week"]}</div><div style="font-size:30px;font-weight:800">${dz["price"]:.3f}<span class="note"> per gallon</span></div></div><span class="go" style="margin:0 0 0 auto">See prices by region</span></a></div></section>' if dz else ""}
 <section><div class="wrap"><div class="notice"><p><b>Freight class changed on July 19, 2025.</b> About 2,000 NMFC items moved to a 13-tier density scale, and classes 50 and 55 now exist for very dense freight. Calculators built before then can put dense shipments in class 60 when they now rate 55 or 50. <a href="/freight-class-calculator/">Check your class</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="prose">
+<h2>Guides</h2><ul>{"".join(f'<li><a href="/guides/{g["slug"]}/">{e(g["title"])}</a></li>' for g in guides.GUIDES)}</ul>
 {f'<h2>Coming next</h2><ul>{soon}</ul>' if soon else ''}
 <h2>How LoadAndDuty works</h2>
 <p>Every calculator states the rule it follows, where the rule comes from and when it was last checked. Results are estimates for planning and quoting; the carrier, the tax authority or customs makes the final decision on your shipment.</p>
 </div></div></section>"""
-    pages["/"] = page("/", "LoadAndDuty: freight class, pallet, CBM and dim weight calculators",
-                      "Free freight calculators kept current: freight class on the 2025 13-tier density scale, pallet, CBM and container, and dimensional weight with 2026 divisors.", body)
+    pages["/"] = page("/", "LoadAndDuty: freight, IFTA, HTS and import duty calculators",
+                      "Free freight and customs tools kept current: freight class, dim weight, CBM, IFTA fuel tax, HTS codes and U.S. import duty, DOT lookup and diesel prices.", body)
 
     about = intro("About and sources", "What LoadAndDuty is, where its rules come from and what it can’t tell you.", [("/", "LoadAndDuty"), ("/about/", "About")])
     about += f"""<section><div class="wrap"><div class="prose">

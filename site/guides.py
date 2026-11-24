@@ -1,0 +1,244 @@
+"""Long-form guides: /guides/ and /guides/<slug>/."""
+from html import escape as e
+
+REVIEWED = "2026-11-24"
+
+GUIDES = [
+    {
+        "slug": "freight-class-density-scale",
+        "title": "Freight class in 2026: how the 13-tier density scale works",
+        "short": "Freight class explained",
+        "desc": "How LTL freight class is set by density since July 19, 2025, how to measure a shipment, and the classic mistakes that cause reclasses.",
+        "tool": ("/freight-class-calculator/", "Freight class calculator"),
+        "body": """
+<p>Freight class decides what you pay for less-than-truckload (LTL) freight. Since <b>July 19, 2025</b>, the National Motor Freight Classification (NMFC) uses a single 13-tier density scale for density-rated items, and many items that used to have a fixed class are now rated by density. If your quotes still use a class from an old bill of lading, they may be wrong in either direction.</p>
+<h2>The scale</h2>
+<p>Density is pounds per cubic foot. The lower the density, the higher the class and the higher the rate per hundredweight.</p>
+<div class="tablewrap"><table><thead><tr><th>Density (lb/ft³)</th><th>Class</th></tr></thead><tbody>
+<tr><td>Less than 1</td><td>400</td></tr><tr><td>1 to less than 2</td><td>300</td></tr><tr><td>2 to less than 4</td><td>250</td></tr>
+<tr><td>4 to less than 6</td><td>175</td></tr><tr><td>6 to less than 8</td><td>125</td></tr><tr><td>8 to less than 10</td><td>100</td></tr>
+<tr><td>10 to less than 12</td><td>92.5</td></tr><tr><td>12 to less than 15</td><td>85</td></tr><tr><td>15 to less than 22.5</td><td>70</td></tr>
+<tr><td>22.5 to less than 30</td><td>65</td></tr><tr><td>30 to less than 35</td><td>60</td></tr><tr><td>35 to less than 50</td><td>55</td></tr>
+<tr><td>50 or more</td><td>50</td></tr></tbody></table></div>
+<p>Classes 55 and 50 at the dense end are what changed most for heavy freight: shipments that used to stop at class 60 can now rate lower.</p>
+<h2>How to measure a shipment</h2>
+<ol><li>Measure the <b>whole handling unit</b>: the pallet or skid included, at the longest and widest points, including any overhang.</li>
+<li>Measure height from the floor to the highest point. If the load cannot be stacked, carriers may treat the space above it as used.</li>
+<li>Multiply length × width × height in inches and divide by 1,728 to get cubic feet.</li>
+<li>Divide the total weight in pounds, pallet included, by the cubic feet.</li></ol>
+<p>Example: a pallet 48 × 40 × 50 inches weighing 600 lb is 55.6 ft³, so its density is 10.8 lb/ft³ and it rates class 92.5.</p>
+<h2>Why shipments get reclassed</h2>
+<ul><li><b>Measuring the boxes, not the pallet.</b> The carrier measures the handling unit as it arrives on the dock.</li>
+<li><b>Rounding down.</b> Carriers usually round each dimension up to the next inch.</li>
+<li><b>Using an old item class.</b> If the commodity moved to density rating in 2025, a fixed class on your paperwork is out of date.</li>
+<li><b>Ignoring overhang and odd shapes.</b> A crate on a smaller pallet is measured at the crate’s size.</li></ul>
+<h2>What density does not decide</h2>
+<p>Some commodities still have a class set by their NMFC item regardless of density, for example because of how easily they are damaged or how they must be handled. The item number and its class are in the NMFC, which is licensed by the National Motor Freight Traffic Association. Your carrier or a freight broker can confirm the item for your product.</p>
+""",
+        "sources": [("National Motor Freight Traffic Association (NMFTA)", "https://nmfta.org/")],
+    },
+    {
+        "slug": "dimensional-weight-2026",
+        "title": "Dimensional weight in 2026: UPS, FedEx and USPS all divide by 139",
+        "short": "Dimensional weight explained",
+        "desc": "What dimensional (DIM) weight is, the 2026 divisors for UPS, FedEx, USPS and international air, and how to cut billable weight.",
+        "tool": ("/dim-weight-calculator/", "Dimensional weight calculator"),
+        "body": """
+<p>Parcel carriers charge for the space a package takes, not just its weight. They work out a dimensional (DIM) weight from the box size and bill whichever is greater: DIM weight or actual weight. That number is the billable weight.</p>
+<h2>The formula</h2>
+<p>Length × width × height in inches, divided by a divisor, gives DIM weight in pounds. Carriers round each dimension and the result up to the next whole number.</p>
+<div class="tablewrap"><table><thead><tr><th>Service</th><th>Divisor</th></tr></thead><tbody>
+<tr><td>UPS daily rates, FedEx</td><td>139 in³/lb</td></tr><tr><td>UPS retail rates</td><td>166 in³/lb</td></tr>
+<tr><td>USPS, packages over 1 cubic foot (since July 12, 2026)</td><td>139 in³/lb</td></tr>
+<tr><td>International express</td><td>5,000 cm³/kg</td></tr><tr><td>Air cargo (IATA)</td><td>6,000 cm³/kg</td></tr></tbody></table></div>
+<h2>The USPS change</h2>
+<p>On July 12, 2026 USPS lowered its divisor from 166 to 139 for Priority Mail Express, Priority Mail, Ground Advantage and Parcel Select packages larger than one cubic foot (1,728 cubic inches), and started rounding fractional inches up. The same box now bills about 19% heavier at USPS than before, and the three big carriers price space the same way.</p>
+<h2>Example</h2>
+<p>A 20 × 16 × 12 inch box weighing 9 lb is 3,840 in³. Divided by 139 that is 27.6, rounded up to <b>28 lb</b> billable, three times its real weight.</p>
+<h2>How to lower billable weight</h2>
+<ul><li>Use the smallest box that protects the product; every inch on each side counts three ways.</li>
+<li>Measure the packed box, bulges included, and round up yourself so invoices hold no surprises.</li>
+<li>For light, bulky items, compare a poly mailer or a custom box against a stock carton.</li>
+<li>For international air, remember the metric divisors: express services usually use 5,000 and air cargo 6,000.</li></ul>
+""",
+        "sources": [("USPS Notice 123 price list", "https://pe.usps.com/text/dmm300/Notice123.htm")],
+    },
+    {
+        "slug": "ifta-quarterly-return",
+        "title": "IFTA explained: who files, how the tax is worked out and when it is due",
+        "short": "IFTA filing explained",
+        "desc": "A plain-English guide to the International Fuel Tax Agreement: qualified vehicles, fleet MPG, taxable gallons, credits, surcharges, due dates and records.",
+        "tool": ("/ifta-calculator/", "IFTA fuel tax calculator"),
+        "body": """
+<p>The International Fuel Tax Agreement (IFTA) lets interstate carriers report fuel tax once a quarter to their home state or province instead of to every jurisdiction they drive through. The 48 contiguous U.S. states and 10 Canadian provinces take part.</p>
+<h2>Who needs an IFTA license</h2>
+<p>A qualified motor vehicle travels in two or more member jurisdictions and</p>
+<ul><li>has two axles and a gross vehicle weight or registered weight over 26,000 lb (11,797 kg), or</li>
+<li>has three or more axles, whatever the weight, or</li>
+<li>is used in a combination whose weight is over 26,000 lb.</li></ul>
+<p>You get the license and two decals per vehicle from your base jurisdiction, usually where your vehicles are registered and your records are kept.</p>
+<h2>How the tax is worked out</h2>
+<ol><li><b>Fleet miles per gallon.</b> Total miles of all qualified vehicles in the quarter, in every jurisdiction including non-IFTA ones, divided by total fuel used.</li>
+<li><b>Taxable gallons per jurisdiction.</b> Taxable miles in that jurisdiction divided by fleet MPG.</li>
+<li><b>Tax due.</b> Taxable gallons × the jurisdiction’s rate for that quarter. Kentucky and Virginia also charge a surcharge on the same gallons.</li>
+<li><b>Credit.</b> Gallons you bought there with tax paid at the pump × the same rate. Surcharges get no credit.</li>
+<li><b>Net.</b> The total of all jurisdictions is what you pay, or the credit you carry forward or claim back.</li></ol>
+<p>Your base jurisdiction collects the net amount and settles with the others. Rates change every quarter, and several states had fuel tax holidays in late 2026, which means two rates in one quarter for those states.</p>
+<h2>Due dates</h2>
+<div class="tablewrap"><table><thead><tr><th>Quarter</th><th>Return due</th></tr></thead><tbody>
+<tr><td>January–March</td><td>April 30</td></tr><tr><td>April–June</td><td>July 31</td></tr><tr><td>July–September</td><td>October 31</td></tr><tr><td>October–December</td><td>January 31</td></tr></tbody></table></div>
+<p>A return is due even for a quarter with no travel. When the date falls on a weekend or holiday, the next business day applies.</p>
+<h2>Records to keep</h2>
+<p>Keep trip records (dates, routes, odometer or GPS distance by jurisdiction) and fuel receipts for every qualified vehicle for four years. Audits ask for distance by jurisdiction that can be traced back to the source records, not just totals.</p>
+""",
+        "sources": [("IFTA, Inc. (governing body)", "https://www.iftach.org/"), ("New York State IFTA rate sheets", "https://www.tax.ny.gov/forms/highway_use_fuel_use_tax.htm")],
+    },
+    {
+        "slug": "find-hts-code-import-duty",
+        "title": "How to find your HTS code and estimate U.S. import duty",
+        "short": "HTS codes and import duty",
+        "desc": "How U.S. tariff classification works, how to read an HTS line, and how duty, MPF and HMF add up on an entry.",
+        "tool": ("/hts-code-lookup/", "HTS code lookup"),
+        "body": """
+<p>Every product imported into the United States is classified under a 10-digit code in the Harmonized Tariff Schedule of the United States (HTS). The code sets the duty rate, the statistics the shipment counts toward, and which other agency rules apply. Getting it right is the importer’s legal responsibility, even when a broker files the entry.</p>
+<h2>Reading the code</h2>
+<ul><li><b>Digits 1–2: chapter</b>, for example 87 for vehicles.</li><li><b>Digits 1–4: heading</b>, for example 8712 for bicycles.</li>
+<li><b>Digits 1–6: subheading</b>, the international Harmonized System code shared by more than 200 countries.</li>
+<li><b>Digits 7–8:</b> the U.S. rate line.</li><li><b>Digits 9–10:</b> the statistical suffix you declare.</li></ul>
+<h2>How to classify a product</h2>
+<ol><li>Describe the product precisely: what it is, what it is made of and what it is used for.</li>
+<li>Find the heading whose wording covers it. Section and chapter notes can include or exclude products, so read them.</li>
+<li>Work down the indented lines. “Other” catches whatever the lines above it do not.</li>
+<li>Look for a CBP ruling on a similar product in the CROSS database. For certainty before you import, you can ask CBP for a binding ruling.</li></ol>
+<h2>Reading the rate columns</h2>
+<ul><li><b>General:</b> the normal trade relations rate for most countries. It can be a percentage of value, an amount per unit (for example 4.4¢/kg), or both.</li>
+<li><b>Special:</b> lower rates under free trade agreements and preference programs, shown with program codes in brackets.</li>
+<li><b>Column 2:</b> the rate for the few countries without normal trade relations.</li></ul>
+<h2>What an entry costs</h2>
+<ul><li><b>Duty:</b> the rate applied to the customs value, which is usually the price paid for the goods, not including international freight and insurance.</li>
+<li><b>Merchandise processing fee:</b> 0.3464% of value on formal entries (over $2,500), at least $34.58 and at most $670.86 from October 1, 2026.</li>
+<li><b>Harbor maintenance fee:</b> 0.125% of value for goods arriving by ship.</li>
+<li><b>Additional duties:</b> Chapter 99 of the HTS holds extra duties, such as Section 232 and Section 301 tariffs, that apply on top for certain products and countries. A note like “See 9903.88.15” on a line points to one. Antidumping and countervailing duties are separate again.</li></ul>
+""",
+        "sources": [("USITC Harmonized Tariff Schedule", "https://hts.usitc.gov/"), ("CBP CROSS rulings database", "https://rulings.cbp.gov/"), ("CBP: merchandise processing fees (FY2027 notice)", "https://www.federalregister.gov/d/2026-15530")],
+    },
+    {
+        "slug": "check-carrier-before-booking",
+        "title": "How to check a trucking company before you book a load",
+        "short": "Vetting a carrier",
+        "desc": "The checks shippers and brokers run on a carrier’s USDOT number, MC authority, insurance and identity to avoid fraud and double brokering.",
+        "tool": ("/dot-number-lookup/", "DOT and MC number lookup"),
+        "body": """
+<p>Cargo theft and double brokering often start with a carrier that is not who it claims to be. A few public records, checked in the right order, catch most problems before a truck is dispatched.</p>
+<h2>1. Confirm the USDOT number and the name</h2>
+<p>Every interstate motor carrier has a USDOT number. Look it up and check that the legal name, the city and the fleet size match what the carrier told you. A company with two trucks offering coast-to-coast capacity on short notice deserves a second look.</p>
+<h2>2. Check operating authority</h2>
+<p>For-hire carriers moving regulated freight across state lines need active operating authority, shown as an MC number; brokers need broker authority and freight forwarders FF authority. Check that the authority is <b>active</b> today in FMCSA’s Licensing and Insurance system, and how long it has been active. Very new authority is not a red flag on its own, but it is a reason to check everything else carefully.</p>
+<h2>3. Verify insurance directly</h2>
+<p>A certificate of insurance can be forged. Compare it with the insurance on file at FMCSA, and call the insurer or agent listed, using a number you looked up yourself, to confirm the policy is in force and covers the equipment and commodity. Brokers must also keep a $75,000 surety bond or trust fund (BMC-84 or BMC-85) on file.</p>
+<h2>4. Look at safety and paperwork</h2>
+<ul><li><b>Safety rating:</b> most carriers are not rated; an “Unsatisfactory” rating means the carrier may not operate.</li>
+<li><b>MCS-150 date:</b> carriers must update their registration every two years. An old date suggests records may be stale.</li>
+<li><b>Out-of-service rates</b> and crash history on FMCSA’s SAFER snapshot.</li></ul>
+<h2>5. Watch for identity theft</h2>
+<ul><li>The email domain or phone number does not match the one on the carrier’s FMCSA record or website.</li>
+<li>Last-minute requests to change payment details or to send the load to a different carrier.</li>
+<li>A rate well below the market, or pressure to skip your normal checks.</li></ul>
+<p>When something does not match, call the carrier back on the phone number listed on its FMCSA registration, not the one in the email.</p>
+""",
+        "sources": [("FMCSA SAFER company snapshot", "https://safer.fmcsa.dot.gov/CompanySnapshot.aspx"), ("FMCSA Licensing and Insurance", "https://li-public.fmcsa.dot.gov/")],
+    },
+    {
+        "slug": "fuel-surcharge-formula",
+        "title": "Fuel surcharge per mile: the formula and how to set it up",
+        "short": "Fuel surcharge formula",
+        "desc": "How a per-mile fuel surcharge is calculated from the weekly EIA diesel price, how to choose the base price and MPG, and common contract terms.",
+        "tool": ("/fuel-surcharge-calculator/", "Fuel surcharge calculator"),
+        "body": """
+<p>A fuel surcharge moves the cost of diesel above an agreed base price from the carrier to the shipper, so linehaul rates do not have to be renegotiated every time fuel moves. Most U.S. truckload contracts use the same simple formula.</p>
+<h2>The formula</h2>
+<p><b>Surcharge per mile = (current diesel price − base price) ÷ miles per gallon</b></p>
+<p>Example: diesel at $3.90, a base of $1.25 and 6.5 mpg give (3.90 − 1.25) ÷ 6.5 = <b>$0.408 per mile</b>. On a 1,000-mile load that is $407.69.</p>
+<h2>Which diesel price</h2>
+<p>Contracts usually use the U.S. Energy Information Administration’s weekly retail on-highway diesel price, dated each Monday and released on Tuesday, either the national average or a regional one such as the Gulf Coast or California. The contract should say which series and which week applies to a load, typically the price published on or before the pickup date.</p>
+<h2>Choosing the base and MPG</h2>
+<ul><li><b>Base price:</b> the fuel price already built into the linehaul rate. $1.25 is a long-standing convention; a higher base means a lower surcharge.</li>
+<li><b>MPG:</b> 6 to 6.5 is common for dry van truckload. A lower MPG raises the surcharge.</li>
+<li><b>Steps:</b> some schedules use tables in steps of 5 or 10 cents rather than the exact formula. The result is close but not identical.</li></ul>
+<h2>Percentage surcharges</h2>
+<p>LTL carriers and parcel companies usually apply a percentage of the linehaul or base charge instead, from a table that rises with the diesel price. Those tables are set by each carrier and change often, so check the carrier’s current table rather than converting from a per-mile figure.</p>
+""",
+        "sources": [("EIA weekly retail on-highway diesel prices", "https://www.eia.gov/petroleum/gasdiesel/")],
+    },
+    {
+        "slug": "cbm-container-loading",
+        "title": "CBM, revenue tons and how much fits in a container",
+        "short": "CBM and container loading",
+        "desc": "How to calculate cubic meters, how LCL ocean freight and air freight are charged, and realistic loading figures for 20ft, 40ft and high cube containers.",
+        "tool": ("/cbm-calculator/", "CBM and container calculator"),
+        "body": """
+<p>Ocean and air freight are priced on space as well as weight. Knowing the cubic meters (CBM) of a shipment tells you how it will be charged and whether a full container is cheaper than sharing one.</p>
+<h2>Calculating CBM</h2>
+<p>Length × width × height in meters gives the volume of one carton; multiply by the number of cartons. In centimeters, divide the result by 1,000,000. A carton 60 × 40 × 40 cm is 0.096 m³, so 100 cartons are 9.6 CBM.</p>
+<h2>How LCL is charged</h2>
+<p>Less-than-container-load (LCL) ocean freight is charged per <b>revenue ton</b> (also called W/M): the greater of the volume in cubic meters and the weight in metric tons, comparing 1 m³ with 1,000 kg. 9.6 CBM weighing 2,400 kg is charged as 9.6 revenue tons; 3 CBM weighing 4,500 kg as 4.5.</p>
+<h2>How air is charged</h2>
+<p>Air cargo uses a chargeable weight: the greater of the actual weight and the volume in cubic centimeters divided by 6,000. Express services usually divide by 5,000. The same 9.6 CBM is 1,600 kg chargeable as air cargo.</p>
+<h2>Container sizes</h2>
+<div class="tablewrap"><table><thead><tr><th>Container</th><th>Inside (L × W × H, m)</th><th>Volume</th></tr></thead><tbody>
+<tr><td>20' standard</td><td>5.90 × 2.35 × 2.39</td><td>about 33 m³</td></tr><tr><td>40' standard</td><td>12.03 × 2.35 × 2.39</td><td>about 67.5 m³</td></tr>
+<tr><td>40' high cube</td><td>12.03 × 2.35 × 2.69</td><td>about 76 m³</td></tr><tr><td>45' high cube</td><td>13.56 × 2.35 × 2.69</td><td>about 85.7 m³</td></tr></tbody></table></div>
+<p>Inside dimensions vary a little by manufacturer. Cartons never fill every corner, so plan on loading noticeably less than the full volume, especially with mixed carton sizes or palletized cargo, and check the maximum payload, which limits heavy cargo long before the box is full.</p>
+<h2>LCL or FCL?</h2>
+<p>As a rough rule, once a shipment reaches about half the volume of a 20' container, compare a full container (FCL) quote with LCL: the full box can cost less and avoids handling at consolidation warehouses.</p>
+""",
+        "sources": [("IATA cargo (volumetric weight standard)", "https://www.iata.org/en/programs/cargo/")],
+    },
+    {
+        "slug": "forwarder-broker-carrier",
+        "title": "Freight forwarder, broker, carrier, NVOCC: who does what",
+        "short": "Forwarder vs broker vs carrier",
+        "desc": "The difference between carriers, freight brokers, freight forwarders, NVOCCs and customs brokers, and which licenses each needs in the United States.",
+        "tool": ("/freight-forwarders/", "Freight forwarder directory"),
+        "body": """
+<p>Shipping a load can involve several companies, and the names are often used loosely. The legal role matters: it decides who is liable for the cargo and which license the company needs.</p>
+<h2>Carrier</h2>
+<p>The company that physically moves the freight: a trucking company, railroad, airline or shipping line. In the United States, an interstate for-hire motor carrier needs a USDOT number and operating authority (an MC number) from FMCSA, plus insurance on file.</p>
+<h2>Freight broker</h2>
+<p>A broker arranges transportation by a carrier for a shipper but does not move the freight or take legal responsibility for it as a carrier. U.S. property brokers need FMCSA broker authority and a $75,000 bond or trust fund.</p>
+<h2>Freight forwarder</h2>
+<p>A forwarder takes responsibility for the shipment from origin to destination, often consolidating shipments and using other carriers for the actual moves. For U.S. domestic surface freight, forwarders register with FMCSA (FF numbers). International forwarders also handle documents, customs and insurance across several modes.</p>
+<h2>NVOCC and ocean forwarder</h2>
+<p>For ocean freight to or from the United States, intermediaries are licensed by the Federal Maritime Commission as ocean transportation intermediaries. A non-vessel-operating common carrier (NVOCC) issues its own bills of lading and buys space from shipping lines; an ocean freight forwarder books and handles shipments on behalf of shippers.</p>
+<h2>Customs broker</h2>
+<p>A licensed customs broker files import entries and pays duties on the importer’s behalf. In the United States, customs brokers are licensed by CBP. Many forwarders have a customs brokerage arm, but the license belongs to the broker, and the importer remains responsible for what is declared.</p>
+<h2>Choosing one</h2>
+<ul><li>Ask which role the company plays on your shipment and whose bill of lading or contract you will receive.</li>
+<li>Check its license or registration with the agency that issues it.</li>
+<li>Ask what cargo liability it accepts and how much; it is often limited by law or contract to far less than the cargo’s value.</li></ul>
+""",
+        "sources": [("FMCSA registration", "https://www.fmcsa.dot.gov/registration"), ("Federal Maritime Commission: OTI licensing", "https://www.fmc.gov/"), ("CBP: customs brokers", "https://www.cbp.gov/trade/programs-administration/customs-brokers")],
+    },
+]
+
+
+def build(pages, page, intro, others):
+    idx = "/guides/"
+    crumbs = [("/", "LoadAndDuty"), (idx, "Guides")]
+    cards = "".join(f'<a class="card" href="{idx}{g["slug"]}/"><h3>{e(g["title"])}</h3><p class="note" style="margin:0">{e(g["desc"])}</p><span class="go">Read</span></a>' for g in GUIDES)
+    body = intro("Freight and customs guides", "Plain-English explanations of the rules behind our calculators: freight class, dimensional weight, IFTA, tariffs and carrier checks.", crumbs)
+    body += f'<section><div class="wrap"><div class="grid">{cards}</div></div></section>'
+    pages[idx] = page(idx, "Freight and Customs Guides: freight class, DIM weight, IFTA, HTS | LoadAndDuty",
+                      "Plain-English guides to freight class, dimensional weight, IFTA, HTS codes and import duty, fuel surcharges, container loading and carrier checks.", body, idx)
+    for i, g in enumerate(GUIDES):
+        u = f"{idx}{g['slug']}/"
+        src = "".join(f'<li><a href="{s}" rel="noopener">{e(t)}</a></li>' for t, s in g["sources"])
+        more = "".join(f'<li><a href="{idx}{x["slug"]}/">{e(x["title"])}</a></li>' for x in GUIDES if x is not g)
+        body = intro(g["title"], e(g["desc"]), crumbs + [(u, g["short"])])
+        body += f"""<section><div class="wrap"><div class="prose">{g["body"]}
+<p><a class="btn" href="{g["tool"][0]}">{e(g["tool"][1])}</a></p>
+<h2>Sources</h2><ul>{src}</ul>
+<p class="note">Last reviewed {REVIEWED}. This guide is general information, not legal or tax advice.</p>
+<h2>More guides</h2><ul>{more}</ul></div></div></section>"""
+        pages[u] = page(u, f"{g['title']} | LoadAndDuty", g["desc"], body, idx)
+    return len(GUIDES)
