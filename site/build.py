@@ -8,6 +8,15 @@ SRC = Path(__file__).resolve().parent
 DIST = SRC.parent / "dist"
 SITE = "https://loadandduty.com"
 INDEX = True
+GA_ID = "G-DLYW819E6R"
+# Consent Mode v2: storage denied by default for the UK, EEA and Switzerland until a consent message is shown.
+CONSENT_REGIONS = ["GB", "IS", "LI", "NO", "CH", "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT",
+                   "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]
+TAGS = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:" + json.dumps(CONSENT_REGIONS) + "});"
+        "gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});"
+        "gtag('js',new Date());gtag('config','" + GA_ID + "');</script>"
+        '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>')
 CSS = " ".join(l.strip() for l in (SRC / "assets" / "site.css").read_text().splitlines())
 MARK = ('<svg viewBox="200 770 460 390" aria-hidden="true"><g fill="none" stroke="#FF5236" stroke-width="37" stroke-linecap="round" stroke-linejoin="round">'
         '<path d="M238 1035L340 933C356 917 378 915 394 928L398 931C406 938 414 938 422 930L546 806"/>'
@@ -52,6 +61,7 @@ def page(path, title, desc, body, current=""):
 <meta property="og:url" content="{SITE}{path}">
 <meta name="theme-color" content="#18171C">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+{TAGS}
 <style>{CSS}</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1543873596510156" crossorigin="anonymous"></script>
 </head>
@@ -379,9 +389,11 @@ def build():
     privacy = intro("Privacy", "What LoadAndDuty collects about visitors.")
     privacy += """<section><div class="wrap"><div class="prose">
 <p>LoadAndDuty has no accounts. Every calculator runs in your browser: the sizes and weights you type are not sent anywhere. Our hosting provider keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
+<h2>Analytics</h2>
+<p>We use Google Analytics to see which pages are read and how visitors find the site. Google may set cookies and process your IP address and device information to do this. You can block it in any browser with <a href="https://tools.google.com/dlpage/gaoptout">Google’s opt-out add-on</a>.</p>
 <h2>Advertising</h2>
 <p>LoadAndDuty shows ads served by Google AdSense, which keeps the tools free. Google and its partners use cookies to show ads and measure them, and may personalise ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com">Google’s Ad Settings</a> and learn more in <a href="https://policies.google.com/technologies/ads">how Google uses cookies in advertising</a>.</p>
-<p>Visitors in the United Kingdom, the European Economic Area and Switzerland are asked for consent before any advertising cookies are used.</p>
+<p>Visitors in the United Kingdom, the European Economic Area and Switzerland are asked for consent before any advertising or analytics cookies are used.</p>
 <p>Questions: <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
 </div></div></section>"""
     pages["/privacy/"] = page("/privacy/", "Privacy | LoadAndDuty", "What LoadAndDuty collects about visitors.", privacy)
