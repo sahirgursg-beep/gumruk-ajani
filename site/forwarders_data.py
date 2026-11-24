@@ -73,7 +73,7 @@ COMPANIES = [
      "Hong Kong-listed logistics group, majority-owned by SF Holding; renamed from Kerry Logistics in 2025."),
     ("Toll Group", "toll-group", "AU", "global", "air ocean road warehousing", "https://www.tollgroup.com/",
      "Australian logistics company, owned by Japan Post."),
-    ("UPS Supply Chain Solutions", "ups-supply-chain-solutions", "US", "global", "air ocean road customs", "https://www.ups.com/us/en/supplychain/home.page",
+    ("UPS Supply Chain Solutions", "ups-supply-chain-solutions", "US", "global", "air ocean road customs", "https://www.ups.com/us/en/supplychain/home",
      "Forwarding, brokerage and logistics arm of UPS."),
     # national and regional
     ("Flexport", "flexport", "US", "regional", "air ocean customs", "https://www.flexport.com/", "San Francisco-based digital freight forwarder."),
@@ -91,9 +91,8 @@ COMPANIES = [
     ("H.Essers", "h-essers", "BE", "regional", "road rail warehousing", "https://www.essers.com/", "Belgian transport and logistics company based in Genk."),
     ("Katoen Natie", "katoen-natie", "BE", "regional", "ocean warehousing project", "https://www.katoennatie.com/", "Belgian port, logistics and warehousing group based in Antwerp."),
     ("Moldtrans", "moldtrans", "ES", "national", "road air ocean customs", "https://www.moldtrans.com/", "Spanish transport and logistics group."),
-    ("TIBA", "tiba", "ES", "regional", "ocean air road customs", "https://www.tibagroup.com/", "Spanish forwarder of the Romeu group."),
     ("Savino Del Bene", "savino-del-bene", "IT", "global", "air ocean road customs", "https://www.savinodelbene.com/", "Italian freight forwarder headquartered near Florence."),
-    ("Arcese", "arcese", "IT", "regional", "road air ocean", "https://www.arcese.com/", "Italian transport and logistics group."),
+    ("Arcese", "arcese", "IT", "regional", "road air ocean", "https://arcese.com/", "Italian transport and logistics group."),
     ("Fercam", "fercam", "IT", "regional", "road rail air ocean warehousing", "https://www.fercam.com/", "Italian transport and logistics company based in Bolzano."),
     ("Planzer", "planzer", "CH", "national", "road rail warehousing", "https://www.planzer.ch/", "Swiss transport and logistics company."),
     ("Gebrüder Weiss", "gebruder-weiss", "AT", "regional", "road air ocean warehousing", "https://www.gw-world.com/", "Austrian transport and logistics company based in Lauterach."),
@@ -110,10 +109,8 @@ COMPANIES = [
     ("Aramex", "aramex", "AE", "global", "courier air ocean road customs", "https://www.aramex.com/", "Dubai-based courier and logistics company."),
     ("Al-Futtaim Logistics", "al-futtaim-logistics", "AE", "national", "air ocean road warehousing customs", "https://www.aflogistics.com/en", "UAE logistics arm of the Al-Futtaim group."),
     ("GAC", "gac", "AE", "global", "ocean air road warehousing project", "https://www.gac.com/", "Shipping, logistics and marine services group headquartered in Dubai."),
-    ("Almajdouie Logistics", "almajdouie", "SA", "national", "road ocean warehousing project", "https://www.almajdouie.com/", "Saudi logistics company based in Dammam."),
     ("Imperial Logistics", "imperial", "ZA", "regional", "road warehousing", "https://www.imperiallogistics.com/", "South African logistics group, part of DP World."),
     ("SIFAX Group", "sifax", "NG", "national", "ocean road warehousing", "https://www.sifaxgroup.com/", "Nigerian port, aviation and logistics group."),
-    ("Red Star Express", "red-star-express", "NG", "national", "courier air road", "https://www.redstarplc.com/", "Nigerian courier and freight company; FedEx licensee in Nigeria."),
     ("Siginon Group", "siginon", "KE", "regional", "road ocean warehousing customs", "https://www.siginon.com/", "Kenyan logistics group."),
     ("Allcargo Logistics", "allcargo", "IN", "global", "ocean air customs", "https://www.allcargologistics.com/", "Indian logistics company; owner of the ECU Worldwide LCL network."),
     ("TCI (Transport Corporation of India)", "tci", "IN", "national", "road rail ocean warehousing", "https://www.tcil.com/", "Indian multimodal logistics company."),
@@ -131,7 +128,6 @@ COMPANIES = [
     ("SCGJWD", "scgjwd", "TH", "regional", "road warehousing", "https://www.scgjwd.com/", "Thai logistics company."),
     ("Gemadept", "gemadept", "VN", "national", "ocean road warehousing", "https://www.gemadept.com.vn/", "Vietnamese port and logistics company."),
     ("Transimex", "transimex", "VN", "national", "ocean air road warehousing customs", "https://www.transimex.com.vn/", "Vietnamese logistics company based in Ho Chi Minh City."),
-    ("Samudera Indonesia", "samudera", "ID", "regional", "ocean road warehousing", "https://www.samudera.id/", "Indonesian shipping and logistics group."),
     ("2GO", "2go", "PH", "national", "ocean road courier", "https://2go.com.ph/", "Philippine shipping and logistics company."),
     ("LBC Express", "lbc-express", "PH", "national", "courier air ocean", "https://www.lbcexpress.com/", "Philippine courier and cargo company."),
     ("Linfox", "linfox", "AU", "regional", "road warehousing", "https://www.linfox.com/", "Australian logistics company."),
@@ -142,6 +138,8 @@ COMPANIES = [
 
 # Office finder or contact page, taken from each company's own website.
 FIND = {
+    "ceva-logistics": "https://www.cevalogistics.com/en/contact-us", "aramex": "https://www.aramex.com/find-aramex-office",
+    "ekol": "https://www.ekol.com/iletisim/",
     "kuehne-nagel": "https://www.kuehne-nagel.com/company/locations", "dsv": "https://www.dsv.com/en/support/find-dsv",
     "expeditors": "https://www.expeditors.com/locations/", "ch-robinson": "https://www.chrobinson.com/en-us/contact/find-an-office/",
     "nippon-express": "https://www.nipponexpress.com/location/", "geodis": "https://geodis.com/us-en/agency-locator",

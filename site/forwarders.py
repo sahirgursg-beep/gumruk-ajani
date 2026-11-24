@@ -31,7 +31,7 @@ CSS = """<style>.fwlist{display:grid;gap:14px}@media(min-width:760px){.fwlist{gr
 .fw p{margin:0 0 8px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:13px;background:#F2F3F5;border-radius:999px;padding:3px 10px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px!important}.btn.ghost{background:#fff;color:#C2381F;border:1.5px solid #C2381F}
 .fwf{display:grid;gap:10px}@media(min-width:760px){.fwf{grid-template-columns:2fr 1.4fr 1.4fr 1.2fr}}
-.clist{columns:2;gap:24px;padding:0;list-style:none}@media(min-width:760px){.clist{columns:4}}.clist li{margin:0 0 6px;break-inside:avoid}</style>"""
+.clist{columns:2;gap:24px;padding:0;list-style:none}@media(min-width:760px){.clist{columns:4}}.clist li{margin:0 0 6px;break-inside:avoid}.panel dl.rows dt{font-weight:700;margin-top:10px}.panel dl.rows dt:first-child{margin-top:0}.panel dl.rows dd{margin:2px 0 0;overflow-wrap:anywhere}</style>"""
 
 SEARCH_JS = r"""<script>(function(){var D=JSON.parse(document.getElementById('fwdata').textContent),F=document.getElementById('fwf'),O=document.getElementById('fwout'),C=document.getElementById('fwcount');
 var M=__MODES__,K=__KIND__,N=__CN__,S=__CS__;
