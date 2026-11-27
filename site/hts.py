@@ -98,6 +98,7 @@ def build(pages, page, intro, others, src, dist):
     body += f"""{CSS}<section><div class="wrap"><form class="panel" id="hs" role="search"><h2>Find an HTS code</h2>
 <div class="row lkrow"><label class="f">Product or code<input name="q" autocomplete="off" placeholder="e.g. bicycle tires or 8471.30"></label><button class="btn" type="submit">Search</button></div></form>
 <p class="note" id="hsn" aria-live="polite" style="margin-top:10px"></p><ul class="sres" id="hsr"></ul>
+<p style="margin-top:20px"><a href="/hts/popular-imports/">HTS codes for common imports: furniture, electronics, clothing, car parts and more</a></p>
 <h2 style="margin-top:32px">Browse by chapter</h2>{grid}
 <div class="prose" style="margin-top:28px"><h2>How HTS codes work</h2>
 <p>The first six digits are the international Harmonized System code, shared by more than 200 countries. The United States adds two digits for the duty rate (the 8-digit subheading) and two more for statistics (the 10-digit line you declare on the entry).</p>
@@ -143,6 +144,46 @@ F.addEventListener('submit',function(ev){{ev.preventDefault();find();}});var p=n
     pages[url] = page(url, "U.S. Import Duty Calculator: duty, MPF and HMF by HTS code | LoadAndDuty",
                       f"Free U.S. import duty calculator: duty from the {meta['release']} plus merchandise processing fee and harbor maintenance fee.", body, tool)
 
+
+    # ---- hub of common imports, linking into the heading pages
+    POPULAR = [
+        ("Furniture and home", [("9403", "Furniture (beds, tables, cabinets)"), ("9401", "Seats and chairs"), ("9404", "Mattresses and bedding"), ("9405", "Lamps and lighting"), ("6302", "Bed, table and kitchen linen"), ("6911", "Porcelain tableware")]),
+        ("Electronics", [("8471", "Computers and laptops"), ("8517", "Phones and network equipment"), ("8528", "Monitors and TVs"), ("8518", "Speakers, headphones and microphones"), ("8504", "Power supplies and transformers"), ("8541", "Solar cells and semiconductors")]),
+        ("Clothing and shoes", [("6109", "T-shirts, knitted"), ("6110", "Sweaters and pullovers"), ("6203", "Men’s suits, trousers and shorts"), ("6204", "Women’s suits, dresses and skirts"), ("6403", "Leather footwear"), ("4202", "Bags, luggage and cases")]),
+        ("Vehicles and parts", [("8703", "Cars"), ("8708", "Car parts and accessories"), ("8711", "Motorcycles and e-bikes with motors"), ("8712", "Bicycles"), ("4011", "New rubber tires"), ("8507", "Batteries")]),
+        ("Machinery and tools", [("8481", "Valves and taps"), ("8467", "Power tools"), ("8414", "Pumps, fans and compressors"), ("8415", "Air conditioners"), ("8418", "Refrigerators and freezers"), ("8450", "Washing machines")]),
+        ("Toys, sports and personal", [("9503", "Toys"), ("9506", "Sports and fitness equipment"), ("3304", "Cosmetics and skin care"), ("9004", "Sunglasses and spectacles"), ("7113", "Jewelry")]),
+        ("Building materials", [("6907", "Ceramic tiles"), ("7208", "Steel sheet, hot-rolled"), ("7610", "Aluminum structures"), ("4418", "Wooden doors, windows and builders’ joinery"), ("3925", "Plastic building parts")]),
+    ]
+    heads = {h[0][0]: h for hs in hall.values() for h in hs}
+    def rate_of(code):
+        h = heads.get(code)
+        if not h:
+            return None
+        def key(x):
+            if x == "Free":
+                return 0.0
+            try:
+                return float(x.rstrip("%")) if x.endswith("%") else 999.0
+            except ValueError:
+                return 999.0
+        g = sorted({r[3] for r in h[1] if r[3]}, key=key)
+        if not g:
+            return None
+        if len(g) == 1:
+            return g[0]
+        simple = [x for x in g if key(x) < 999]
+        return f"{simple[0]} to {simple[-1]}" if len(simple) >= 2 else f"{len(g)} different rates"
+    secs = ""
+    for title, items in POPULAR:
+        lis = "".join(f'<li><a href="/hts/{c}/"><b>{c}</b> {e(n)}</a>{f" <span class=note>General duty: {e(rate_of(c))}</span>" if rate_of(c) else ""}</li>' for c, n in items if c in heads)
+        secs += f"<h2>{e(title)}</h2><ul class=hl>{lis}</ul>"
+    pu = "/hts/popular-imports/"
+    body = intro("HTS codes for common imports", f"Quick links to the tariff headings for products most often imported into the United States, with the general duty rate range for each. Rates from the {rel}.", crumbs + [(pu, "Common imports")])
+    body += f"""{CSS}<section><div class="wrap">{secs}<div style="margin-top:20px">{WARN}</div>
+<p class="note">A heading groups many products; the exact 10-digit line, and so the duty, depends on material, use and other details. Open the heading to find your line.</p></div></section>"""
+    pages[pu] = page(pu, "HTS Codes for Common Imports: furniture, electronics, clothing, auto parts | LoadAndDuty",
+                     "HTS headings and U.S. general duty rates for commonly imported products: furniture, laptops, phones, clothing, shoes, car parts, bicycles, toys and building materials.", body, tool)
     # ---- chapter and heading pages
     chs = list(chapters)
     for i, ch in enumerate(chs):
