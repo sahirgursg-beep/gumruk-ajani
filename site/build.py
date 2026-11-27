@@ -90,7 +90,7 @@ def page(path, title, desc, body, current=""):
 <footer class="foot"><div class="wrap">
 <div><b>LoadAndDuty</b>Freight, trucking and import calculators built on published rules and official data. Estimates only: the carrier, tax authority or customs makes the final call.</div>
 <div><b>Tools</b><ul>{"".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, _, t, _ in TOOLS)}<li><a href="/diesel-prices/">Diesel prices this week</a></li></ul></div>
-<div><b>About</b><ul><li><a href="/about/">About and sources</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:info@sahirgur.com">Contact</a></li></ul></div>
+<div><b>About</b><ul><li><a href="/about/">About and sources</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 </div></footer>
 </body>
 </html>
@@ -419,6 +419,26 @@ def build():
 <p>Questions: <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
 </div></div></section>"""
     pages["/privacy/"] = page("/privacy/", "Privacy | LoadAndDuty", "What LoadAndDuty collects about visitors.", privacy)
+
+    # ---- trust pages
+    contact = intro("Contact", "How to reach the people behind LoadAndDuty.", [("/", "LoadAndDuty"), ("/contact/", "Contact")])
+    contact += """<section><div class="wrap prose">
+<p>LoadAndDuty is an independent site published by Sahir Gür (<a href="https://sahirgur.com/">sahirgur.com</a>). It is not affiliated with any government agency.</p>
+<h2>Email</h2><p><a href="mailto:info@sahirgur.com">info@sahirgur.com</a>. We read every message and usually reply within two working days.</p>
+<h2>Corrections</h2><p>If a number, rule or link on the site is wrong or out of date, please tell us the page address and what you found, with a link to the official source if you have one. We check every report against the source and fix confirmed errors, usually the same week.</p>
+<h2>What we cannot help with</h2><p>We cannot give advice on individual cases, file applications or contact agencies on your behalf. For that, please speak to a qualified professional.</p>
+</div></section>"""
+    pages["/contact/"] = page("/contact/", "Contact | LoadAndDuty", "How to contact LoadAndDuty and report a correction.", contact)
+    ed = intro("Editorial policy", "How LoadAndDuty collects, checks and updates the information it publishes.", [("/", "LoadAndDuty"), ("/editorial-policy/", "Editorial policy")])
+    ed += """<section><div class="wrap prose">
+<h2>What we publish</h2><p>Free calculators and data tools for freight, fuel tax and U.S. customs, and guides that explain the rules behind them.</p>
+<h2>Where the information comes from</h2><p>Rules and figures come from the agencies and organisations that set them: the U.S. International Trade Commission (tariff schedule), U.S. Customs and Border Protection (fees), FMCSA (carrier data), the U.S. Energy Information Administration (diesel prices), IFTA member jurisdictions (fuel tax rates) and carriers’ published tariffs. Each page names its source and links to it. When sources disagree, we follow the official one and say so.</p>
+<h2>How it is kept current</h2><p>Data feeds are refreshed automatically: diesel prices and carrier data weekly, IFTA rates when each quarter is published, and the tariff schedule whenever USITC publishes a revision. Each update is checked automatically for missing or implausible values before it goes live, and failed checks leave the previous data in place. Pages that explain rules show the date they were last reviewed.</p>
+<h2>Independence</h2><p>The site is funded by advertising. Advertisers and companies mentioned on the site have no say over what we publish, nobody pays to be listed, and we do not accept payment for links or reviews.</p>
+<h2>Corrections</h2><p>We fix confirmed errors as soon as we can and do not hide them. To report one, see the <a href="/contact/">contact page</a>.</p>
+<h2>Not professional advice</h2><p>Everything on the site is general information to help you understand official data and rules. It is not legal, tax or professional advice for your situation.</p>
+</div></section>"""
+    pages["/editorial-policy/"] = page("/editorial-policy/", "Editorial policy | LoadAndDuty", "How LoadAndDuty collects, checks, updates and corrects its information.", ed)
     pages["/404.html"] = page("/404.html", "Page not found | LoadAndDuty", "Page not found.", intro("Page not found", 'Try the <a href="/">home page</a>.'))
 
     for path, content in pages.items():
