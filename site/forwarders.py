@@ -70,9 +70,9 @@ def build(pages, page, intro, others):
     js = (SEARCH_JS.replace("__MODES__", json.dumps(MODES)).replace("__KIND__", json.dumps(KIND))
           .replace("__CN__", json.dumps(CNAME)).replace("__CS__", json.dumps(CSLUG)))
     about = f"""<div class="prose"><h2>About this directory</h2>
-<p>The directory lists large international freight forwarders and the leading logistics companies headquartered in each country, with links to their official websites and to the office finder or contact page on those websites. It is not a ranking, nobody pays to be listed, and LoadAndDuty is not affiliated with any company shown.</p>
+<p>The directory lists large international freight forwarders and the leading logistics companies headquartered in each country, with links to their official websites and to the office finder or contact page on those websites. It is not a ranking, nobody pays to be listed, no country is excluded, and LoadAndDuty is not affiliated with any company shown.</p>
 <p>Global networks have their own offices or partner agents in most countries; use the company’s office finder to see the branches near you. Each website and office link was checked on {CHECKED}, and the links are re-checked every month.</p>
-<p class="note">Spot a mistake or a company that should be listed? Write to info@sahirgur.com.</p></div>"""
+<p class="note">See <a href="/editorial-policy/#directory">how companies are listed</a>. Spot a mistake or want to suggest a company? Use the <a href="/contact/">contact page</a>.</p></div>"""
 
     url = "/freight-forwarders/"
     body = intro("Freight forwarder directory", f"Find major freight forwarders and logistics companies by country and service, with their official websites and office finders. {len(data)} companies, {len(countries)} countries.",
