@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
-import diesel, carriers, forwarders, ifta, hts, guides
+import diesel, carriers, forwarders, ifta, hts, guides, refund
 from html import escape as e
 from pathlib import Path
 
@@ -39,6 +39,7 @@ ICONS = {  # small white line icons for tool cards
     "class": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
     "pallet": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="7" height="6"/><rect x="13" y="3" width="7" height="6"/><rect x="4" y="11" width="16" height="6"/><path d="M2 19h20M5 19v2M12 19v2M19 19v2"/></svg>',
     "cbm": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M6 6v12M10 6v12M14 6v12M18 6v12"/></svg>',
+    "refund": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4"/><path d="M12 8v8M14.2 9.8c-.5-.7-1.3-1-2.2-1-1.2 0-2.1.6-2.1 1.6 0 2.2 4.4 1 4.4 3.3 0 1-1 1.6-2.3 1.6-1 0-1.9-.4-2.4-1.1"/></svg>',
     "dim": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="13" rx="1"/><path d="M4 4h14M4 3v2M18 3v2M21 7v13M20 7h2M20 20h2"/></svg>',
 }
 
@@ -50,6 +51,7 @@ TOOLS = [
     ("/dot-number-lookup/", "dot", "DOT and MC number lookup", "Find a carrier or broker by USDOT or MC number: name, location, fleet and safety rating."),
     ("/freight-forwarders/", "dir", "Freight forwarder directory", "Major forwarders and logistics companies in 40 countries with their websites, services and office finders."),
     ("/hts-code-lookup/", "hts", "HTS code lookup", "Search the U.S. tariff schedule by product or code and see the duty rate for every line."),
+    ("/tariff-refund-calculator/", "refund", "IEEPA tariff refund calculator", "Estimate your IEEPA tariff refund with interest and see which CBP refund route applies to your entries."),
     ("/import-duty-calculator/", "duty", "Import duty calculator", "U.S. duty for any HTS code, plus merchandise processing and harbor maintenance fees."),
     ("/ifta-calculator/", "ifta", "IFTA fuel tax calculator", "Fleet MPG, taxable gallons, tax and credits by state and province, with this quarter’s rates."),
     ("/fuel-surcharge-calculator/", "fuel", "Fuel surcharge calculator", "Per-mile surcharge from this week’s EIA diesel price, national or by region."),
@@ -58,7 +60,7 @@ SOON = []
 
 
 def page(path, title, desc, body, current=""):
-    nav = [(u, t.replace(" calculator", "").replace("CBM and container", "CBM").replace("Dimensional weight", "Dim weight").replace("DOT and MC number lookup", "DOT lookup").replace("Freight forwarder directory", "Forwarders").replace("IFTA fuel tax", "IFTA").replace("HTS code lookup", "HTS codes").replace("Import duty", "Duty"), u) for u, _, t, _ in TOOLS] + [("/diesel-prices/", "Diesel prices", "/diesel-prices/"), ("/guides/", "Guides", "/guides/"), ("/about/", "About", "/about/")]
+    nav = [(u, t.replace(" calculator", "").replace("CBM and container", "CBM").replace("Dimensional weight", "Dim weight").replace("DOT and MC number lookup", "DOT lookup").replace("Freight forwarder directory", "Forwarders").replace("IFTA fuel tax", "IFTA").replace("HTS code lookup", "HTS codes").replace("Import duty", "Duty").replace("IEEPA tariff refund", "Tariff refund"), u) for u, _, t, _ in TOOLS] + [("/diesel-prices/", "Diesel prices", "/diesel-prices/"), ("/guides/", "Guides", "/guides/"), ("/about/", "About", "/about/")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{e(t)}</a>' for h, t, k in nav)
     robots = "" if INDEX else '<meta name="robots" content="noindex">\n'
     return f"""<!doctype html>
@@ -376,6 +378,7 @@ def build():
     ifta.build(pages, page, intro, others, SRC.parent / "data" / "ifta")
     hts.build(pages, page, intro, others, SRC.parent / "hts", DIST)
     guides.build(pages, page, intro, others)
+    refund.build(pages, page, intro, others)
 
     cards = "".join(f'<a class="card" href="{u}"><div class="tool-ico">{ICONS[k]}</div><h3>{e(t)}</h3><p>{e(d)}</p></a>' for u, k, t, d in TOOLS)
     soon = "".join(f"<li>{e(s)}</li>" for s in SOON)
