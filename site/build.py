@@ -48,7 +48,7 @@ TOOLS = [
     ("/cbm-calculator/", "cbm", "CBM and container calculator", "Cubic meters, sea and air chargeable weight, and how full a 20', 40' or 40' HC gets."),
     ("/dim-weight-calculator/", "dim", "Dimensional weight calculator", "Billable weight for UPS, FedEx and USPS (139 divisor) and international air and express."),
     ("/dot-number-lookup/", "dot", "DOT and MC number lookup", "Find a carrier or broker by USDOT or MC number: name, location, fleet and safety rating."),
-    ("/freight-forwarders/", "dir", "Freight forwarder directory", "Major forwarders in 40 countries with their websites, services and office finders."),
+    ("/freight-forwarders/", "dir", "Freight forwarder directory", "Major forwarders and logistics companies in 40 countries with their websites, services and office finders."),
     ("/hts-code-lookup/", "hts", "HTS code lookup", "Search the U.S. tariff schedule by product or code and see the duty rate for every line."),
     ("/import-duty-calculator/", "duty", "Import duty calculator", "U.S. duty for any HTS code, plus merchandise processing and harbor maintenance fees."),
     ("/ifta-calculator/", "ifta", "IFTA fuel tax calculator", "Fleet MPG, taxable gallons, tax and credits by state and province, with this quarter’s rates."),
