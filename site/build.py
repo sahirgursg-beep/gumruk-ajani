@@ -59,10 +59,15 @@ TOOLS = [
 SOON = []
 
 
+def thin(path):
+    """Short company profiles: kept for visitors, out of the index (the country pages carry the content)."""
+    return path.startswith("/freight-forwarders/company/")
+
+
 def page(path, title, desc, body, current=""):
     nav = [(u, t.replace(" calculator", "").replace("CBM and container", "CBM").replace("Dimensional weight", "Dim weight").replace("DOT and MC number lookup", "DOT lookup").replace("Freight forwarder directory", "Forwarders").replace("IFTA fuel tax", "IFTA").replace("HTS code lookup", "HTS codes").replace("Import duty", "Duty").replace("IEEPA tariff refund", "Tariff refund"), u) for u, _, t, _ in TOOLS] + [("/diesel-prices/", "Diesel prices", "/diesel-prices/"), ("/guides/", "Guides", "/guides/"), ("/about/", "About", "/about/")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{e(t)}</a>' for h, t, k in nav)
-    robots = "" if INDEX else '<meta name="robots" content="noindex">\n'
+    robots = ('<meta name="robots" content="noindex, follow">\n' if thin(path) else "") if INDEX else '<meta name="robots" content="noindex">\n'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -456,7 +461,7 @@ def build():
         out = DIST / "404.html" if path == "/404.html" else DIST / path.strip("/") / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(content, encoding="utf-8")
-    urls = [p for p in pages if p != "/404.html"]
+    urls = [p for p in pages if p != "/404.html" and not thin(p)]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (DIST / "robots.txt").write_text("User-agent: *\n" + ("Allow: /\n" if INDEX else "Disallow: /\n") + f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
