@@ -1,15 +1,20 @@
-import re, urllib.request
-UA = {"User-Agent": "Mozilla/5.0 (LoadAndDuty data check)"}
-for u in ["https://www.fda.gov/industry/import-basics/harmonized-tariff-schedule-and-fd-flags",
-          "https://www.cpsc.gov/eFiling-Document-Library"]:
-    try:
-        h = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read().decode("utf-8", "replace")
-        print("OK", u, len(h))
-        for m in re.finditer(r'href="([^"]+)"[^>]*>(.*?)</a>', h, re.S):
-            t = re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip()
-            if re.search(r"(?i)\.(xlsx?|csv|pdf|zip)|/media/|download", m.group(1)) and re.search(r"(?i)hts|flag|tariff|list|efiling", m.group(1) + t):
-                print("  LINK", m.group(1), "|", t[:110])
-        for m in re.finditer(r"(?i)(content current as of|last updated|updated)[^<]{0,40}", h):
-            print("  DATE", re.sub(r"\s+", " ", m.group(0))[:80]); break
-    except Exception as ex:
-        print("ERR", u, ex)
+import io, re, urllib.request, zipfile
+U = "https://www.cpsc.gov/s3fs-public/CPSCGuidanceHTSListforFilingElectronicCertificates10012026.xlsx"
+b = urllib.request.urlopen(urllib.request.Request(U, headers={"User-Agent": "Mozilla/5.0 (LoadAndDuty data check)"}), timeout=60).read()
+print("BYTES", len(b))
+z = zipfile.ZipFile(io.BytesIO(b))
+wb = z.read("xl/workbook.xml").decode()
+print("SHEETS", re.findall(r'<sheet [^>]*name="([^"]+)"', wb))
+ss = re.findall(r"<si>(.*?)</si>", z.read("xl/sharedStrings.xml").decode(), re.S) if "xl/sharedStrings.xml" in z.namelist() else []
+ss = [re.sub(r"<[^>]+>", "", s) for s in ss]
+for name in sorted(n for n in z.namelist() if n.startswith("xl/worksheets/sheet")):
+    x = z.read(name).decode()
+    rows = re.findall(r"<row[^>]*>(.*?)</row>", x, re.S)
+    print("SHEET", name, "rows", len(rows))
+    for r in rows[:6] + rows[-2:]:
+        out = []
+        for c in re.findall(r"<c ([^>]*)>(.*?)</c>", r, re.S):
+            v = re.search(r"<v>(.*?)</v>", c[1]); t = re.search(r"<t[^>]*>(.*?)</t>", c[1])
+            val = (ss[int(v.group(1))] if 't="s"' in c[0] and v else (v.group(1) if v else (t.group(1) if t else "")))
+            out.append(val[:50])
+        print("   ", out)
