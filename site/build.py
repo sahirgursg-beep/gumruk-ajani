@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
-import diesel, carriers, forwarders, ifta, hts, guides, refund
+import diesel, carriers, forwarders, ifta, hts, guides, refund, pga
 from html import escape as e
 from pathlib import Path
 
@@ -30,6 +30,7 @@ ROUTE = ('<svg class="route" viewBox="0 0 520 300" aria-hidden="true"><g fill="n
 CHECKED = "November 23, 2026"
 
 ICONS = {  # small white line icons for tool cards
+    "req": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>',
     "hts": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/><path d="M7.5 5l9 4"/></svg>',
     "duty": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h8"/></svg>',
     "ifta": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M2 21h15M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>',
@@ -51,6 +52,7 @@ TOOLS = [
     ("/dot-number-lookup/", "dot", "DOT and MC number lookup", "Find a carrier or broker by USDOT or MC number: name, location, fleet and safety rating."),
     ("/freight-forwarders/", "dir", "Freight forwarder directory", "Major forwarders and logistics companies in 40 countries with their websites, services and office finders."),
     ("/hts-code-lookup/", "hts", "HTS code lookup", "Search the U.S. tariff schedule by product or code and see the duty rate for every line."),
+    ("/import-requirements/", "req", "Import requirements by HTS code", "See which agencies, such as FDA, USDA, EPA or CPSC, may need documents or permits for your product."),
     ("/tariff-refund-calculator/", "refund", "IEEPA tariff refund calculator", "Estimate your IEEPA tariff refund with interest and see which CBP refund route applies to your entries."),
     ("/import-duty-calculator/", "duty", "Import duty calculator", "U.S. duty for any HTS code, plus merchandise processing and harbor maintenance fees."),
     ("/ifta-calculator/", "ifta", "IFTA fuel tax calculator", "Fleet MPG, taxable gallons, tax and credits by state and province, with this quarter’s rates."),
@@ -381,7 +383,8 @@ def build():
     cz = carriers.build(pages, page, intro, others, SRC.parent, DIST, CHECKED)
     forwarders.build(pages, page, intro, others)
     ifta.build(pages, page, intro, others, SRC.parent / "data" / "ifta")
-    hts.build(pages, page, intro, others, SRC.parent / "hts", DIST)
+    cpsc = pga.build(pages, page, intro, SRC.parent / "data")
+    hts.build(pages, page, intro, others, SRC.parent / "hts", DIST, cpsc)
     guides.build(pages, page, intro, others)
     refund.build(pages, page, intro, others)
 

@@ -1,5 +1,6 @@
 """HTS code lookup, heading pages and import duty calculator, from hts/ (built by pipelines/usitc_hts.py)."""
-import json, shutil
+import json
+import pga, shutil
 from html import escape as e
 from pathlib import Path
 
@@ -79,7 +80,7 @@ def short(t, n=70):
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 
-def build(pages, page, intro, others, src, dist):
+def build(pages, page, intro, others, src, dist, cpsc=None):
     meta, chapters = load(src)
     tool = "/hts-code-lookup/"
     crumbs = [("/", "LoadAndDuty"), (tool, "HTS code lookup")]
@@ -227,6 +228,7 @@ F.addEventListener('input',go);F.addEventListener('change',go);var h=location.ha
 <p class="note" style="margin-top:8px">Special rates apply under the trade programs whose codes are listed in brackets (for example A for GSP, AU for Australia, MX and CA for USMCA). Statistical (10-digit) lines use the rate of the 8-digit line above them.</p>
 <p>{nav}</p></div></section>
 {f'<section style="padding-top:0"><div class="wrap">{calc}<div style="margin-top:16px">{WARN}</div></div></section>' if calc else ''}
+{pga.section(h[0], cpsc)}
 <section style="padding-top:0"><div class="wrap"><p class="note">Source: U.S. International Trade Commission, Harmonized Tariff Schedule ({rel}), public domain. <a href="{tool}">Search all HTS codes</a></p></div></section>"""
             g = sorted({r[3] for r in rated if r[3]})
             gtxt = (g[0] if len(g) == 1 else f"{len(g)} rates") if g else "see lines"
