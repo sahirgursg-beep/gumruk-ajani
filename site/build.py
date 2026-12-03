@@ -100,7 +100,9 @@ def page(path, title, desc, body, current=""):
 <div><b>LoadAndDuty</b>Freight, trucking and import calculators built on published rules and official data. Estimates only: the carrier, tax authority or customs makes the final call.</div>
 <div><b>Tools</b><ul>{"".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, _, t, _ in TOOLS)}<li><a href="/diesel-prices/">Diesel prices this week</a></li></ul></div>
 <div><b>About</b><ul><li><a href="/about/">About and sources</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/contact/">Contact</a></li></ul></div>
-</div></footer>
+</div>
+<div class="wrap" style="margin-top:18px;font-size:13px;opacity:.8">LoadAndDuty is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom.</div>
+</footer>
 </body>
 </html>
 """
@@ -421,6 +423,8 @@ def build():
     pages["/about/"] = page("/about/", "About and sources | LoadAndDuty", "Where LoadAndDuty’s rules come from and how they are kept current.", about, "/about/")
     privacy = intro("Privacy", "What LoadAndDuty collects about visitors.")
     privacy += """<section><div class="wrap"><div class="prose">
+<h2>Who we are</h2>
+<p>LoadAndDuty is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom. We are the controller of the personal data described on this page.</p>
 <p>LoadAndDuty has no accounts. Every calculator runs in your browser: the sizes and weights you type are not sent anywhere. Our hosting provider keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
 <h2>Analytics</h2>
 <p>We use Google Analytics to see which pages are read and how visitors find the site. Google may set cookies and process your IP address and device information to do this. You can block it in any browser with <a href="https://tools.google.com/dlpage/gaoptout">Google’s opt-out add-on</a>.</p>
@@ -434,10 +438,12 @@ def build():
     # ---- trust pages
     contact = intro("Contact", "How to reach the people behind LoadAndDuty.", [("/", "LoadAndDuty"), ("/contact/", "Contact")])
     contact += """<section><div class="wrap prose">
-<p>LoadAndDuty is an independent site published by Sahir Gür (<a href="https://sahirgur.com/">sahirgur.com</a>). It is not affiliated with any government agency.</p>
+<p>LoadAndDuty is an independent site published by ZAL Enterprise Ltd (Zync AI Labs) and edited by Sahir Gür (<a href="https://sahirgur.com/">sahirgur.com</a>). It is not affiliated with any government agency.</p>
 <h2>Email</h2><p><a href="mailto:info@sahirgur.com">info@sahirgur.com</a>. We read every message and usually reply within two working days.</p>
 <h2>Corrections</h2><p>If a number, rule or link on the site is wrong or out of date, please tell us the page address and what you found, with a link to the official source if you have one. We check every report against the source and fix confirmed errors, usually the same week.</p>
 <h2>What we cannot help with</h2><p>We cannot give advice on individual cases, file applications or contact agencies on your behalf. For that, please speak to a qualified professional.</p>
+<h2>Company details</h2>
+<p>LoadAndDuty is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom.</p>
 </div></section>"""
     pages["/contact/"] = page("/contact/", "Contact | LoadAndDuty", "How to contact LoadAndDuty and report a correction.", contact)
     ed = intro("Editorial policy", "How LoadAndDuty collects, checks and updates the information it publishes.", [("/", "LoadAndDuty"), ("/editorial-policy/", "Editorial policy")])
