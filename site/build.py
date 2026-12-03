@@ -59,6 +59,12 @@ TOOLS = [
     ("/fuel-surcharge-calculator/", "fuel", "Fuel surcharge calculator", "Per-mile surcharge from this week’s EIA diesel price, national or by region."),
 ]
 SOON = []
+NAV = [  # short top menu; every tool is also on the home page cards
+    ("/import-duty-calculator/", "Duty calculator"), ("/hts-code-lookup/", "HTS codes"), ("/import-requirements/", "Import rules"),
+    ("/freight-class-calculator/", "Freight class"), ("/dim-weight-calculator/", "Dim weight"), ("/cbm-calculator/", "CBM"),
+    ("/dot-number-lookup/", "DOT lookup"), ("/ifta-calculator/", "IFTA"), ("/diesel-prices/", "Diesel prices"),
+    ("/freight-forwarders/", "Forwarders"), ("/guides/", "Guides"),
+]
 
 
 def thin(path):
@@ -67,7 +73,7 @@ def thin(path):
 
 
 def page(path, title, desc, body, current=""):
-    nav = [(u, t.replace(" calculator", "").replace("CBM and container", "CBM").replace("Dimensional weight", "Dim weight").replace("DOT and MC number lookup", "DOT lookup").replace("Freight forwarder directory", "Forwarders").replace("IFTA fuel tax", "IFTA").replace("HTS code lookup", "HTS codes").replace("Import duty", "Duty").replace("IEEPA tariff refund", "Tariff refund"), u) for u, _, t, _ in TOOLS] + [("/diesel-prices/", "Diesel prices", "/diesel-prices/"), ("/guides/", "Guides", "/guides/"), ("/about/", "About", "/about/")]
+    nav = [(u, t, u) for u, t in NAV]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{e(t)}</a>' for h, t, k in nav)
     robots = ('<meta name="robots" content="noindex, follow">\n' if thin(path) else "") if INDEX else '<meta name="robots" content="noindex">\n'
     return f"""<!doctype html>
