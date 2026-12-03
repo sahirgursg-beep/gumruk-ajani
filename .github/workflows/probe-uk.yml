@@ -1,0 +1,8 @@
+name: Probe UK tariff API
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/probe_uk.py
