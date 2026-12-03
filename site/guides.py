@@ -1,7 +1,7 @@
 """Long-form guides: /guides/ and /guides/<slug>/."""
 from html import escape as e
 
-REVIEWED = "2026-11-24"
+REVIEWED = "2026-12-03"
 
 GUIDES = [
     {
@@ -218,6 +218,43 @@ GUIDES = [
 <li>Ask what cargo liability it accepts and how much; it is often limited by law or contract to far less than the cargo’s value.</li></ul>
 """,
         "sources": [("FMCSA registration", "https://www.fmcsa.dot.gov/registration"), ("Federal Maritime Commission: OTI licensing", "https://www.fmc.gov/"), ("CBP: customs brokers", "https://www.cbp.gov/trade/programs-administration/customs-brokers")],
+    },
+    {
+        "slug": "how-to-import-into-the-us",
+        "title": "How to import goods into the United States: a step-by-step guide",
+        "short": "Importing into the U.S.",
+        "desc": "The steps of a commercial import into the U.S. in order: classification, duty, other agency rules, the customs bond, ISF, entry and release, with the 2026 changes to low-value shipments.",
+        "tool": ("/import-requirements/", "Check import requirements by HTS code"),
+        "sources": [("CBP: Importing into the United States", "https://www.cbp.gov/trade/basic-import-export/importer-exporter-tips"),
+                    ("CBP: Importer Security Filing (10+2)", "https://www.cbp.gov/border-security/ports-entry/cargo-security/importer-security-filing-102"),
+                    ("Federal Register: indefinite suspension of the de minimis exemption (June 24, 2026)", "https://www.federalregister.gov/documents/2026/06/24/2026-12670/indefinite-suspension-of-the-de-minimis-exemption-for-merchandise-arriving-through-all-modes-other"),
+                    ("USITC: Harmonized Tariff Schedule", "https://hts.usitc.gov/")],
+        "body": """
+<p>Every commercial import into the United States follows the same path: you work out what the goods are for customs purposes, what they will cost to bring in, which agencies have a say, and then file the right data at the right time. Getting the early steps right is what keeps a shipment from sitting at the port.</p>
+<h2>1. Classify the goods</h2>
+<p>Everything starts with the 10-digit code in the Harmonized Tariff Schedule (HTS). The code sets the duty rate, decides which other agencies are involved and drives the statistics CBP collects. The importer is responsible for the classification, even when a broker files the entry. <a href="/guides/find-hts-code-import-duty/">How to find the right HTS code</a>, or search directly with the <a href="/hts-code-lookup/">HTS code lookup</a>.</p>
+<h2>2. Estimate the landed cost</h2>
+<p>Duty is usually a percentage of the customs value, plus fees such as the merchandise processing fee and, for ocean shipments, the harbor maintenance fee. Additional duties under Section 301 or Section 232 can apply on top for some products and origins. The <a href="/import-duty-calculator/">import duty calculator</a> adds these up for a single line.</p>
+<h2>3. Check other agency rules</h2>
+<p>Many products need data, permits or certificates from agencies other than CBP: FDA for food, drugs, cosmetics and medical devices; USDA for plants, animals and meat; EPA for chemicals, pesticides and engines; CPSC for consumer products; and others. These are the requirements most likely to hold a shipment. <a href="/import-requirements/">Check your HTS code for agency requirements</a>.</p>
+<h2>4. Get set up as an importer</h2>
+<ul><li><b>Importer of record number.</b> Usually your IRS employer identification number (EIN), registered with CBP.</li>
+<li><b>Customs broker.</b> Not required by law, but most importers use a licensed broker to file entries. The broker needs a power of attorney from you.</li>
+<li><b>Customs bond.</b> Required for formal entries. A single-transaction bond covers one entry; a continuous bond covers all entries for a year and is usually cheaper if you import regularly. Ocean importers also need a bond for the Importer Security Filing.</li></ul>
+<h2>5. File the Importer Security Filing (ocean only)</h2>
+<p>For goods arriving by ocean vessel, the Importer Security Filing, known as “10+2”, must reach CBP no later than 24 hours before the cargo is loaded at the foreign port. Late, inaccurate or missing filings can lead to liquidated damages of $5,000 per violation, so it is usually handled by your forwarder or broker as soon as the booking is made.</p>
+<h2>6. Entry, release and entry summary</h2>
+<ol><li><b>Entry.</b> Entry documents are filed within 15 calendar days of arrival. CBP and other agencies review them and may hold the goods for examination.</li>
+<li><b>Release.</b> Once cleared, the goods are released for delivery.</li>
+<li><b>Entry summary.</b> The entry summary (CBP Form 7501 data) and estimated duties are filed within 10 working days of release.</li>
+<li><b>Liquidation.</b> CBP finalizes the duty, usually about 314 days after entry. Until then CBP can adjust the amount, and you can claim refunds through a post-summary correction or protest.</li></ol>
+<h2>Formal or informal entry</h2>
+<p>Shipments valued over $2,500 generally need a formal entry with a bond. Shipments of $2,500 or less can usually use the simpler informal entry, although some goods need a formal entry whatever their value.</p>
+<h2>The end of duty-free de minimis</h2>
+<p>Until 2025, shipments worth $800 or less could enter duty-free under the de minimis exemption. An executive order suspended it for all countries from August 2025, and CBP has since made the suspension indefinite by rule: from June 24, 2026 for non-postal shipments and from July 24, 2026 for mail. Low-value shipments must now go through formal or informal entry and pay any duty owed, and the exemption is due to be repealed by law from July 1, 2027. Online sellers shipping parcels to U.S. customers should price duty into every order.</p>
+<h2>Moving the goods</h2>
+<p>Once released, the goods still have to reach you. <a href="/guides/forwarder-broker-carrier/">Forwarders, brokers and carriers explained</a> covers who does what, and our <a href="/freight-forwarders/">directory of forwarders</a> lists the major companies by country.</p>
+""",
     },
 ]
 
