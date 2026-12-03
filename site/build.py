@@ -60,9 +60,9 @@ TOOLS = [
 ]
 SOON = []
 NAV = [  # short top menu; every tool is also on the home page cards
-    ("/import-duty-calculator/", "Duty calculator"), ("/hts-code-lookup/", "HTS codes"), ("/import-requirements/", "Import rules"),
+    ("/import-duty-calculator/", "Duty"), ("/hts-code-lookup/", "HTS codes"), ("/import-requirements/", "Import rules"),
     ("/freight-class-calculator/", "Freight class"), ("/dim-weight-calculator/", "Dim weight"), ("/cbm-calculator/", "CBM"),
-    ("/dot-number-lookup/", "DOT lookup"), ("/ifta-calculator/", "IFTA"), ("/diesel-prices/", "Diesel prices"),
+    ("/dot-number-lookup/", "DOT lookup"), ("/ifta-calculator/", "IFTA"), ("/diesel-prices/", "Diesel"),
     ("/freight-forwarders/", "Forwarders"), ("/guides/", "Guides"),
 ]
 
