@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
-import diesel, carriers, forwarders, ifta, hts, guides, refund, pga
+import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo
 from html import escape as e
 from pathlib import Path
 
@@ -72,6 +72,9 @@ def thin(path):
     return path.startswith("/freight-forwarders/company/")
 
 
+DATASETS = {}  # path -> schema.org Dataset fields (filled in build())
+
+
 def page(path, title, desc, body, current=""):
     nav = [(u, t, u) for u, t in NAV]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{e(t)}</a>' for h, t, k in nav)
@@ -90,7 +93,7 @@ def page(path, title, desc, body, current=""):
 <meta name="theme-color" content="#18171C">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 {TAGS}
-<style>{CSS}</style>
+{seo.script(seo.graph(path, body, SITE, "LoadAndDuty", "Free freight and trade calculators with official data: HTS codes and U.S. import duty, IFTA fuel tax rates, weekly diesel prices, freight class, dimensional weight and CBM.", guides.GUIDES, guides.REVIEWED, DATASETS))}<style>{CSS}</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1543873596510156" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -378,6 +381,36 @@ units(go);F.addEventListener('input',go);go();}})();</script>"""
                      "Free DIM weight calculator with 2026 divisors: UPS and FedEx 139, USPS 139 since July 12, 2026, UPS retail 166, international express 5,000 and air cargo 6,000.", body, url)
 
 
+def datasets():
+    """schema.org Dataset descriptions for the main data pages, dated from the data files themselves."""
+    data = SRC.parent / "data"
+    def load(f):
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    dz = load(data / "diesel" / "state.json")
+    qs = sorted((data / "ifta").glob("*.json"))
+    iq = load(qs[-1]) if qs else {}
+    hm = load(SRC.parent / "hts" / "meta.json")
+    if dz:
+        DATASETS["/diesel-prices/"] = {
+            "name": "Weekly U.S. retail on-highway diesel prices by region",
+            "description": "Weekly average retail on-highway diesel prices for the United States and its PADD regions, from the U.S. Energy Information Administration, kept as a weekly history for fuel surcharge calculations.",
+            "sources": [diesel.SOURCE], "spatialCoverage": "United States", "dateModified": dz.get("latest", ""),
+            "keywords": ["diesel prices", "EIA", "on-highway diesel", "fuel surcharge"], "variableMeasured": ["Diesel price (USD per gallon)"]}
+    if iq:
+        DATASETS["/ifta-fuel-tax-rates/"] = {
+            "name": f"IFTA fuel tax rates by jurisdiction, {iq.get('quarter', '')}",
+            "description": "Quarterly International Fuel Tax Agreement (IFTA) tax rates for diesel and gasoline in every U.S. state and Canadian province, with surcharges, from the IFTA-105 rate sheet published by New York State.",
+            "sources": [iq["source"]] if iq.get("source") else [], "spatialCoverage": "United States and Canada",
+            "temporalCoverage": iq.get("period", ""), "version": iq.get("quarter", ""),
+            "keywords": ["IFTA rates", "fuel tax", "IFTA-105", "diesel tax by state"]}
+    if hm:
+        DATASETS["/hts-code-lookup/"] = {
+            "name": "Harmonized Tariff Schedule of the United States: codes and duty rates",
+            "description": "The Harmonized Tariff Schedule of the United States published by the U.S. International Trade Commission: every heading and statistical line with its description and general, special and Column 2 duty rates, searchable by keyword or code.",
+            "sources": ["https://hts.usitc.gov/"], "spatialCoverage": "United States", "version": str(hm.get("release", "")),
+            "keywords": ["HTS code", "tariff schedule", "import duty", "USITC"]}
+
+
 def build():
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -386,6 +419,7 @@ def build():
     for f in (SRC / "static").glob("*"):
         shutil.copy(f, DIST / f.name)
     shutil.copy(SRC / "static" / ".htaccess", DIST / ".htaccess")
+    datasets()
     pages = dict([freight_class(), pallet(), cbm(), dim()])
     dz = diesel.build(pages, page, intro, others, SRC.parent / "data", CHECKED)
     cz = carriers.build(pages, page, intro, others, SRC.parent, DIST, CHECKED)
