@@ -52,7 +52,9 @@ def build(pages, page, intro, others, root, dist, checked):
          "Free MC number lookup: find the USDOT number, name, location, fleet and safety rating behind any active MC, MX or FF docket number."),
     ]:
         body = intro(h1, lede, [("/", "LoadAndDuty"), (url, h1)])
-        body += f"""<section><div class="wrap">{form(default)}<p class="note" style="margin-top:12px">{e(status)} Updated weekly.</p></div></section>
+        alt = ('<a href="/mc-number-lookup/">Search by MC, MX or FF number instead</a>' if t == "dot" else '<a href="/dot-number-lookup/">Search by USDOT number instead</a>')
+        body += f"""<section><div class="wrap">{form(default)}<p class="note" style="margin-top:12px">{e(status)} Updated weekly.</p>
+<p>{alt} · <a href="/guides/check-carrier-before-booking/">How to check a carrier before booking</a></p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="prose">
 <h2>What the numbers mean</h2>
 <ul><li><b>USDOT number:</b> every company that runs commercial vehicles in interstate commerce, or hauls hazardous materials, must register with the Federal Motor Carrier Safety Administration (FMCSA) and gets a USDOT number.</li>

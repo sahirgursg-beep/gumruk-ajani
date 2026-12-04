@@ -176,7 +176,9 @@ def build(pages, page, intro, others, data_dir):
 <div class="prose"><h2>Using these rates</h2>
 <p>On an IFTA return, miles driven in {e(name)} are turned into taxable gallons using your fleet’s miles per gallon, then multiplied by the rate for the quarter. Fuel bought in the {where} with tax paid at the pump earns a credit at the same rate{"; the surcharge is charged on taxable gallons but gets no credit" if sz else ""}.</p>
 <p><a class="btn" href="/ifta-calculator/">Calculate your IFTA return</a></p>
-<p class="note">Source: New York State Department of Taxation and Finance, IFTA-105 rate sheets. <a href="{rurl}">All jurisdictions</a></p></div></div></section>"""
+<p class="note">Source: New York State Department of Taxation and Finance, IFTA-105 rate sheets. <a href="{rurl}">All jurisdictions</a></p>
+<h2>Other jurisdictions</h2><p>{" · ".join(f'<a href="{rurl}{re_slug(n2)}/">{e(n2)}</a>' for j2, (n2, _, _) in allj.items() if j2 != j)}</p>
+<p><a href="/guides/ifta-quarterly-return/">How to file an IFTA quarterly return</a> · <a href="/diesel-prices/">This week’s diesel prices</a></p></div></div></section>"""
         pages[ju] = page(ju, f"{name} IFTA Fuel Tax Rate {label(latest)}: diesel and gasoline | LoadAndDuty",
                          f"{name} IFTA fuel tax rates by quarter: diesel, gasoline, biodiesel, propane, CNG and ethanol per gallon, with surcharges.", b, "/ifta-calculator/")
 

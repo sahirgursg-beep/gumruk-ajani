@@ -161,6 +161,8 @@ def build(pages, page, intro, others, data_dir, checked):
 <div><h2>By year</h2><div class="tablewrap"><table><thead><tr><th>Year</th><th class="num">Average</th><th class="num">Low</th><th class="num">High</th></tr></thead><tbody>{yrows}</tbody></table></div></div>
 </div>
 <p style="margin-top:16px"><a class="btn" href="/fuel-surcharge-calculator/">Fuel surcharge calculator</a> <a class="btn ghost" href="/diesel-prices/">All regions</a></p>
+<h2 style="margin-top:22px">Other regions</h2><p>{" · ".join(f'<a href="/diesel-prices/{x}/">{regs[x]["name"]}</a>' for x in ORDER if x not in ("us", k) and x in series)}</p>
+<p><a href="/guides/fuel-surcharge-formula/">How fuel surcharges are calculated</a> · <a href="/ifta-fuel-tax-rates/">IFTA fuel tax rates by state</a></p>
 <p class="note">Source: U.S. Energy Information Administration, weekly retail on-highway diesel prices including taxes. Updated automatically every Tuesday.</p></div></section>"""
         pages[u] = page(u, f"{n} Diesel Prices This Week: ${s[-1][1]:.3f} ({h(s[-1][0])}) | LoadAndDuty",
                         f"Weekly on-highway diesel price for {n}: ${s[-1][1]:.3f} in the week of {h(s[-1][0])}, change on the week and year, two-year chart and yearly averages.", body, "/diesel-prices/")

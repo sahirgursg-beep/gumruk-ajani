@@ -229,7 +229,8 @@ F.addEventListener('input',go);F.addEventListener('change',go);var h=location.ha
 <p>{nav}</p></div></section>
 {f'<section style="padding-top:0"><div class="wrap">{calc}<div style="margin-top:16px">{WARN}</div></div></section>' if calc else ''}
 {pga.section(h[0], cpsc)}
-<section style="padding-top:0"><div class="wrap"><p class="note">Source: U.S. International Trade Commission, Harmonized Tariff Schedule ({rel}), public domain. <a href="{tool}">Search all HTS codes</a></p></div></section>"""
+<section style="padding-top:0"><div class="wrap"><p class="note">Source: U.S. International Trade Commission, Harmonized Tariff Schedule ({rel}), public domain. <a href="{tool}">Search all HTS codes</a></p>
+<p><a href="/guides/find-hts-code-import-duty/">How to find the right HTS code</a> · <a href="/import-duty-calculator/">Import duty calculator</a> · <a href="/guides/how-to-import-into-the-us/">How to import into the U.S.</a> · <a href="/hts/popular-imports/">HTS codes for common imports</a></p></div></section>"""
             g = sorted({r[3] for r in rated if r[3]})
             gtxt = (g[0] if len(g) == 1 else f"{len(g)} rates") if g else "see lines"
             pages[hu] = page(hu, f"HTS {h[0]}: {short(h[2], 55)} – duty rate | LoadAndDuty",
