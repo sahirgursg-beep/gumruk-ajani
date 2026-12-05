@@ -394,7 +394,7 @@ def datasets():
         DATASETS["/diesel-prices/"] = {
             "name": "Weekly U.S. retail on-highway diesel prices by region",
             "description": "Weekly average retail on-highway diesel prices for the United States and its PADD regions, from the U.S. Energy Information Administration, kept as a weekly history for fuel surcharge calculations.",
-            "sources": [diesel.SOURCE], "spatialCoverage": "United States", "dateModified": dz.get("latest", ""),
+            "sources": [diesel.SOURCE], "license": seo.PD_US, "spatialCoverage": "United States", "dateModified": dz.get("latest", ""),
             "keywords": ["diesel prices", "EIA", "on-highway diesel", "fuel surcharge"], "variableMeasured": ["Diesel price (USD per gallon)"]}
     if iq:
         DATASETS["/ifta-fuel-tax-rates/"] = {
@@ -407,7 +407,7 @@ def datasets():
         DATASETS["/hts-code-lookup/"] = {
             "name": "Harmonized Tariff Schedule of the United States: codes and duty rates",
             "description": "The Harmonized Tariff Schedule of the United States published by the U.S. International Trade Commission: every heading and statistical line with its description and general, special and Column 2 duty rates, searchable by keyword or code.",
-            "sources": ["https://hts.usitc.gov/"], "spatialCoverage": "United States", "version": str(hm.get("release", "")),
+            "sources": ["https://hts.usitc.gov/"], "license": seo.PD_US, "spatialCoverage": "United States", "version": str(hm.get("release", "")),
             "keywords": ["HTS code", "tariff schedule", "import duty", "USITC"]}
 
 
