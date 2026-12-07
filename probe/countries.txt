@@ -1,0 +1,192 @@
+== NZ https://www.customs.govt.nz/business/tariffs/tariff-classifications-and-rates -> 200 text/html; charset=utf-8 562154
+   /business/tariffs/
+   /business/tariffs/consolidated-list-of-approvals/
+   /business/tariffs/non-tariff-barriers/
+   /business/tariffs/preferential-tariffs/
+   /business/tariffs/tariff-classifications-and-rates/
+   /business/tariffs/tariff-concession-notices/
+   /business/tariffs/tariff-concessions/
+   /business/tariffs/tariff-ruling-request/
+   /business/tariffs/working-tariff-document/
+   /media/0nmaamqd/tariff.tar.gz
+   /media/y1dmuyec/tariff-and-concession-readme.pdf
+== NO1 https://data.toll.no/dataset/a8e6c32e-76ac-468b-a678-29ada2c1147f/resource/ae8554b5-0c1c-4ecc-a251-5e8fc4cf033f/download/tollavgiftssats.json -> ERR HTTP Error 404: Not Found
+== NO2 https://data.toll.no/dataset/c35808a0-6d4e-4db8-8020-41e559ac318b/resource/1cff873e-9919-41a0-a2f2-a06944247651/download/propertydescription_customstariffstructure.csv -> ERR HTTP Error 404: Not Found
+== NO3 https://data.toll.no/ -> 200 text/html; charset=utf-8 1626
+== ZA https://www.sars.gov.za/legal-counsel/primary-legislation/schedules-to-the-customs-and-excise-act-1964/ -> 200 text/html; charset=UTF-8 291539
+   https://www.sars.gov.za/legal-counsel/primary-legislation/schedules-to-the-customs-and-excise-act-1964/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p1a-schedule-no-10-part-1a/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p1b-schedule-no-10-part-1b/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p1bannexich1to20-schedule-no-10-part-1b-annex-i-ch-1-to-20/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p1bannexich20to39-schedule-no-10-part-1b-annex-i-ch-20-to-39/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p1bannexich39to64-schedule-no-10-part-1b-annex-i-ch-39-to-64/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p1bannexich64to84-schedule-no-10-part-1b-annex-i-ch-64-to84/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p1bannexich84to97-schedule-no-10-part-1b-annex-i-ch-84-to-97/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p1bannexiich1to37-schedule-no-10-part-1b-annex-ii-ch-1-to-37/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p1bannexiich37to72-schedule-no-10-part-1b-annex-ii-ch-37-to-72/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p1bannexiich72to99-schedule-no-10-part-1b-annex-ii-ch-72-to-99/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p1bannexiv-schedule-no-10-part-1b-annex-iv/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p1c-schedule-no-10-part-1c/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p2-schedule-no-10-part-2/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p3-schedule-no-10-part-3/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p4-schedule-no-10-part-4/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p5-schedule-no-10-part-5/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p6-schedule-no-10-part-6/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p6b-schedule-no-10-part-6b/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p6c-schedule-no-10-part-6c/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p6d-schedule-no-10-part-6d/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p6e-schedule-no-10-part-6e/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p7-schedule-no-10-part-7/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p7annexi-schedule-no-10-part-7-annex-i/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p7annexii-schedule-no-10-part-7-annex-ii/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p7annexiv-schedule-no-10-part-7-annex-iv/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p7annexv-schedule-no-10-part-7-annex-v/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p7annexvi-schedule-no-10-part-7-annex-vi/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p7annexvii-schedule-no-10-part-7-annex-vii/
+   https://www.sars.gov.za/legal-lprim-ce-sch10p8-schedule-no-10-part-8/
+   https://www.sars.gov.za/legal-lprim-ce-sch1gen-general-notes-to-schedules-to-customs-and-excise-act/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p1chpt1-to-99-schedule-no-1-part-1-chapters-1-to-99/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p2a-schedule-no-1-part-2a/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p2b-schedule-no-1-part-2b/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p3-schedule-no-1-part-3/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p3a-schedule-no-1-part-3a/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p3b-schedule-no-1-part-3b/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p3c-schedule-no-1-part-3c/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p3d-schedule-no-1-part-3d/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p3e-schedule-no-1-part-3e/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p3f-schedule-no-1-part-3f/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p5a-schedule-no-1-part-5a/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p5b-schedule-no-1-part-5b/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p6-schedule-no-1-part-6/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p7-schedule-no-1-part-7/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p7a-schedule-no-1-part-7a/
+   https://www.sars.gov.za/legal-lprim-ce-sch1p8-schedule-no-1-part-8/
+   https://www.sars.gov.za/legal-lprim-ce-sch2-schedule-no-2/
+   https://www.sars.gov.za/legal-lprim-ce-sch3-schedule-no-3/
+   https://www.sars.gov.za/legal-lprim-ce-sch4-schedule-no-4/
+   https://www.sars.gov.za/legal-lprim-ce-sch5-schedule-no-5/
+   https://www.sars.gov.za/legal-lprim-ce-sch6-schedule-no-6/
+   https://www.sars.gov.za/legal-lprim-ce-sch8-schedule-no-8/
+   https://www.sars.gov.za/legal-lprim-ce-schtb-index-to-tariff-book/
+   https://www.sars.gov.za/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.sars.gov.za%2Flegal-counsel%2Fprimary-legislation%2Fschedules-to-the-customs-and-excise-act-1964%2F
+   https://www.sars.gov.za/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.sars.gov.za%2Flegal-counsel%2Fprimary-legislation%2Fschedules-to-the-customs-and-excise-act-1964%2F&format=xml
+== NG https://customs.gov.ng/ -> ERR HTTP Error 403: Forbidden
+== AU https://www.abf.gov.au/importing-exporting-and-manufacturing/tariff-classification/current-tariff/schedule-3 -> ERR HTTP Error 403: Forbidden
+== BR https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes -> 200 text/html;charset=utf-8 198895
+   http://www.facebook.com/sharer.php?u=https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes/tarifas-vigentes
+   https://api.whatsapp.com/send?text=https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes/tarifas-vigentes
+   https://twitter.com/share?text=Tarifas%20Vigentes&url=https://www.gov.br/mdic/resolveuid/7660b4acaf9c44edb3e3efc7a37c8460
+   https://www.gov.br/mdic/pt-br/assuntos/camex/estrategia-comercial/arquivos-listas/25-11-2026-anexos-i-a-x-resolucao-gecex-272-21.xlsx
+   https://www.gov.br/mdic/pt-br/assuntos/camex/estrategia-comercial/arquivos-listas/Tabela_de_Correlacao_NCM_2017_2022_Atualizada.pdf
+   https://www.gov.br/mdic/pt-br/assuntos/camex/estrategia-comercial/arquivos-listas/anexo-unico-lessin.xlsx
+   https://www.gov.br/mdic/pt-br/assuntos/camex/estrategia-comercial/arquivos-listas/ex-tarifarios-bit-e-bk/pleitos_de_bk_e_bit_indeferidos.xlsx
+   https://www.gov.br/mdic/pt-br/assuntos/camex/estrategia-comercial/tarifas/arquivos-e-imagens/tabela-de-correlacao-ncm-2022-2017.xlsx
+   https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/lista-de-bens-sem-similar-nacional-lessin/documentos/lessin_16_09_26.xlsx
+   https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas
+   https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes
+   https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes/lista-de-bens-sem-similar-nacional-para-efeitos-da-resolucao-13-2012-do-senado-federal
+   https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes/tarifas-vigentes
+   https://www.gov.br/mdic/pt-br/assuntos/competitividade-industrial/setor-automotivo/bk-autopropulsado/ex-tarifarios-vigentes
+   https://www.gov.br/mdic/pt-br/assuntos/sdic/ex-tarifario
+   https://www.gov.br/mdic/pt-br/assuntos/sdic/ex-tarifario/estatisticas/ex-tarifarios-vigentes
+   https://www.linkedin.com/shareArticle?mini=true&url=https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes/tarifas-vigentes&title=Tarifas%20Vigentes
+== AE https://www.dubaicustoms.gov.ae/en/CustomsInformation/Pages/IntegratedCustomsTariff.aspx -> 200 text/html; charset=utf-8 94403
+   /SiteAssets/IntegratedTariff/IntegratedTariff.css?v=1
+   /en/PoliciesAndNotices/Documents/Phase_1_Types_of_Declarations_en.pdf
+   https://www.dubaicustoms.gov.ae/en/CustomsInformation/Pages/IntegratedCustomsTariff.aspx
+   https://www.dubaicustoms.gov.ae/en/CustomsInformation/_layouts/15/Authenticate.aspx?Source=%2Fen%2FCustomsInformation%2FPages%2FIntegratedCustomsTariff%2Easpx
+   https://www.dubaicustoms.gov.ae/en/PoliciesAndNotices/Documents/12-digits-HS-Codes-Implementation-phasis.pdf
+   https://www.dubaicustoms.gov.ae/en/PoliciesAndNotices/Documents/HSCodeMaster-v3.3customers.xlsx
+   https://www.dubaicustoms.gov.ae/en/PoliciesAndNotices/Documents/IntegratedCustomsTariffv4.pdf
+== CH1 https://opendata.swiss/en/perma/BAZG_TN@eidgenoessische_zollverwaltung_ezv -> 200 text/html; charset=utf-8 49766
+   /de/dataset/waren-aussenhandel-stammdaten-tarifnummern
+   /en/dataset/waren-aussenhandel-stammdaten-tarifnummern
+   /en/dataset/waren-aussenhandel-stammdaten-tarifnummern/resource/15a828aa-9868-4569-9de8-baf237e8aba1
+   /en/dataset/waren-aussenhandel-stammdaten-tarifnummern/resource/b09aef9c-d2d3-4b33-8211-69890ad9ad70
+   /en/dataset/waren-aussenhandel-stammdaten-tarifnummern/resource/c58dbb71-58b9-45bc-8bd6-474b76259655
+   /en/dataset/waren-aussenhandel-stammdaten-tarifnummern/resource/f828a251-f044-4878-acb9-2986d024e2ed
+   /en/dataset?keywords_en=customs-tariff
+   /en/dataset?keywords_en=tariff-number
+   /fr/dataset/waren-aussenhandel-stammdaten-tarifnummern
+   /it/dataset/waren-aussenhandel-stammdaten-tarifnummern
+   https://ckan.opendata.swiss/api/3/action/package_show?id=waren-aussenhandel-stammdaten-tarifnummern
+   https://ckan.opendata.swiss/dataset/waren-aussenhandel-stammdaten-tarifnummern.xml
+   https://ocean.bazg.admin.ch/open-data-reports/TN_CONTROLCODE_STRUCTURE_v1/TN_CONTROLCODE_STRUCTURE_v1.csv
+   https://ocean.bazg.admin.ch/open-data-reports/TN_STRUCTURE_v1/TN_STRUCTURE_v1.csv
+   https://ocean.bazg.admin.ch/open-data-reports/schema/TN_STRUCTURE_schema/part-00000-86e34ffc-abe4-42fc-b932-38f41be3ad06-c000.json
+   https://ocean.bazg.admin.ch/open-data-reports/staging/schema/TN_CONTROLCODE_STRUCTURE_schema/part-00000-9c2c2462-a5e7-438b-8e4d-6757da569c42-c000.json
+   https://www.bazg.admin.ch/bazg/de/home/services/services-firmen/services-firmen_einfuhr-ausfuhr-durchfuhr/zolltarif-tares.html
+== CH2 https://www.ezv.admin.ch/ezv/en/home/information-companies/customs-tariff---tares/datenlieferungen.html -> 200 text/html;charset=utf-8 451268
+   /_nuxt/builds/meta/d42bd770-3b94-48d8-9aeb-27cda5ab394a.json
+   /de/zolltarif-tares-services-firmen
+== LK https://www.customs.gov.lk/customs-tiff/import-tariff/ -> 200 text/html; charset=UTF-8 284235
+   #downloads
+   https://www.customs.gov.lk/customs-tariff/
+   https://www.customs.gov.lk/customs-tariff/import-tariff/
+   https://www.customs.gov.lk/downloads/
+   https://www.customs.gov.lk/wp-content/uploads/2026/09/Conslidate-List-2025-Updated-01.04.2026.xlsx.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Complete-SCL-Chart-03.11.2026.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/1. Preamble/Preamble intergrated.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/10.Tariff 2022 Section IX Final Printable (Chapter 44-46)/Tariff 2022 Section IX Final_Chap_44.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/10.Tariff 2022 Section IX Final Printable (Chapter 44-46)/Tariff 2022 Section IX Final_Chap_45.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/10.Tariff 2022 Section IX Final Printable (Chapter 44-46)/Tariff 2022 Section IX Final_Chap_46.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/11.Tariff 2022 Section X Final Printable (Chapter 47-49)/Tariff 2022 Section X Final ed_Chap_47.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/11.Tariff 2022 Section X Final Printable (Chapter 47-49)/Tariff 2022 Section X Final ed_Chap_48.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/11.Tariff 2022 Section X Final Printable (Chapter 47-49)/Tariff 2022 Section X Final ed_Chap_49.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_50.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_51.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_52.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_53.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_54.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_55.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_56.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_57.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_58.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_59.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_60.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_61.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_62.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/12.Tariff 2022 Section XI Final Printable (Chapter 50-63)/Tariff 2022 Section XI Final_Chap_63.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/13.Tariff 2022 Section XII Final Printable (Chapter 64-67)/Tariff 2022 Section XII Final_Chap_64.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/13.Tariff 2022 Section XII Final Printable (Chapter 64-67)/Tariff 2022 Section XII Final_Chap_65.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/13.Tariff 2022 Section XII Final Printable (Chapter 64-67)/Tariff 2022 Section XII Final_Chap_66.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/13.Tariff 2022 Section XII Final Printable (Chapter 64-67)/Tariff 2022 Section XII Final_Chap_67.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/14.Tariff 2022 Section XIII Final Printable (Chapter 68-70)/Tariff 2022 Section XIII Final._Chap_68.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/14.Tariff 2022 Section XIII Final Printable (Chapter 68-70)/Tariff 2022 Section XIII Final._Chap_69.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/14.Tariff 2022 Section XIII Final Printable (Chapter 68-70)/Tariff 2022 Section XIII Final._Chap_70.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/15.Tariff 2022 Section XIV Final Printable (Chapter 71)/Tariff 2022 Section XIV Final._Chap_71.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/16.Tariff 2022 Section XV Final Printable (Chapter 72-83)/Tariff 2022 Section XV Final(n)Ed_Chap_72.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/16.Tariff 2022 Section XV Final Printable (Chapter 72-83)/Tariff 2022 Section XV Final(n)Ed_Chap_73.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/16.Tariff 2022 Section XV Final Printable (Chapter 72-83)/Tariff 2022 Section XV Final(n)Ed_Chap_74.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/16.Tariff 2022 Section XV Final Printable (Chapter 72-83)/Tariff 2022 Section XV Final(n)Ed_Chap_75.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/16.Tariff 2022 Section XV Final Printable (Chapter 72-83)/Tariff 2022 Section XV Final(n)Ed_Chap_76.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/16.Tariff 2022 Section XV Final Printable (Chapter 72-83)/Tariff 2022 Section XV Final(n)Ed_Chap_78.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/16.Tariff 2022 Section XV Final Printable (Chapter 72-83)/Tariff 2022 Section XV Final(n)Ed_Chap_79.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/16.Tariff 2022 Section XV Final Printable (Chapter 72-83)/Tariff 2022 Section XV Final(n)Ed_Chap_80.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/16.Tariff 2022 Section XV Final Printable (Chapter 72-83)/Tariff 2022 Section XV Final(n)Ed_Chap_81.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/16.Tariff 2022 Section XV Final Printable (Chapter 72-83)/Tariff 2022 Section XV Final(n)Ed_Chap_82.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/16.Tariff 2022 Section XV Final Printable (Chapter 72-83)/Tariff 2022 Section XV Final(n)Ed_Chap_83.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/17.Tariff 2022 Section XVI Final Printable (Chapter 84-85)/Tariff 2022 Section XVI  Final Ed_Chap_84.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/17.Tariff 2022 Section XVI Final Printable (Chapter 84-85)/Tariff 2022 Section XVI  Final Ed_Chap_85.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/18.Tariff 2022 Section XVII Final Printable (Chapter 86-89)/Tariff 2022 Section XVII Final Ed_Chap_86.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/18.Tariff 2022 Section XVII Final Printable (Chapter 86-89)/Tariff 2022 Section XVII Final Ed_Chap_87N.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/18.Tariff 2022 Section XVII Final Printable (Chapter 86-89)/Tariff 2022 Section XVII Final Ed_Chap_88.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/18.Tariff 2022 Section XVII Final Printable (Chapter 86-89)/Tariff 2022 Section XVII Final Ed_Chap_89.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/19.Tariff 2022 Section XVIII Final Printable (Chapter 90-92)/Tariff 2022 Section XVIII  Final Ed_Chap_90.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/19.Tariff 2022 Section XVIII Final Printable (Chapter 90-92)/Tariff 2022 Section XVIII  Final Ed_Chap_91.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/19.Tariff 2022 Section XVIII Final Printable (Chapter 90-92)/Tariff 2022 Section XVIII  Final Ed_Chap_92.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/2.Tariff 2022 Section I Final Printable (Chapter 1-5)/Tariff 2022 Section I Final_Chap_01.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/2.Tariff 2022 Section I Final Printable (Chapter 1-5)/Tariff 2022 Section I Final_Chap_02.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/2.Tariff 2022 Section I Final Printable (Chapter 1-5)/Tariff 2022 Section I Final_Chap_03.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/2.Tariff 2022 Section I Final Printable (Chapter 1-5)/Tariff 2022 Section I Final_Chap_04.pdf
+   https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff Guide  Updated 03.11.2026/2.Tariff 2022 Section I Final Printable (Chapter 1-5)/Tariff 2022 Section I Final_Chap_05.pdf
+== BD https://nbr.gov.bd/budget/tariff-schedule/ -> ERR HTTP Error 404: Not Found
+== IN https://www.cbic.gov.in/ -> ERR <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
+== SA https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/Integrated-Tarrifs.aspx -> 200 text/html; charset=utf-8 245602
+   /ar/RulesRegulations/Agreements/Documents/International%20Convention%20on%20the%20Harmonized%20System.pdf
+   /ar/RulesRegulations/Taxes/Documents/Added_Items.pdf
+   /ar/RulesRegulations/Taxes/Documents/Canceled_Items.pdf
+   /ar/RulesRegulations/Taxes/Documents/Included_Items_IntegratedTariffs.pdf
+   /ar/RulesRegulations/Taxes/Documents/NewAddedItems.pdf
+   https://eservices.zatca.gov.sa/sites/sc/en/tariff/Pages/TariffPages/TariffProcedures.aspx
+   https://eservices.zatca.gov.sa/sites/sc/en/tariff/Pages/TariffPages/TariffSearch.aspx
