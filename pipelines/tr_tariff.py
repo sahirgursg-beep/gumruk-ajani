@@ -278,6 +278,11 @@ def main():
         del tgtc[h]
     print(f"dropped headings without any rate: {' '.join(dropped)}")
     lines, covered = merge(tgtc, rates, igv)
+    tg_codes = {ln["code"] for v in tgtc.values() for ln in v["lines"]}
+    no_rate = sorted(tg_codes - set(rates))
+    rate_only = sorted(set(rates) - tg_codes)
+    print(f"TGTC lines without a rate ({len(no_rate)}): {' '.join(no_rate[:60])}")
+    print(f"rate codes not in TGTC ({len(rate_only)}): {' '.join(rate_only[:60])}")
     with_igv = sum(1 for h in tgtc.values() for ln in h["lines"] if "igv" in ln)
     print(f"headings={len(tgtc)} lines={lines} with_duty={covered} with_igv={with_igv} rate_codes={len(rates)}")
     if len(tgtc) < 1000 or lines < 12000:
@@ -292,6 +297,9 @@ def main():
                       "igv": "Karar 3351 (İlave Gümrük Vergisi)"},
         "not_included": ["V sayılı liste (askıya alma)", "VI/VII sayılı liste (nihai kullanım)",
                          "anti-damping", "KDV", "ÖTV"],
+        "igv_consolidated_through": "Karar 11508 (Resmî Gazete 11.07.2026, 33307)",
+        "lines_without_rate": no_rate,
+        "rate_codes_not_in_tgtc": rate_only,
         "fetched": date.today().isoformat(),
         "headings": dict(sorted(tgtc.items())),
     }
