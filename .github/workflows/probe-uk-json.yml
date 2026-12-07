@@ -1,0 +1,10 @@
+name: Probe UK tariff JSON
+on: { workflow_dispatch: {}, push: { branches: [probe-uk-json] } }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/probe_uk_json.py
+      - uses: actions/upload-artifact@v4
+        with: { name: uk-probe, path: probe/ }
