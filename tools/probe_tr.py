@@ -15,7 +15,7 @@ for key, url in FILES.items():
     rep.append(f"=== {key} {len(blob)} bytes")
     z = zipfile.ZipFile(io.BytesIO(blob))
     for info in z.infolist():
-        name = info.filename.encode("cp437").decode("utf-8", "replace") if info.flag_bits & 0x800 == 0 else info.filename
+        name = info.filename
         rep.append(f"--- file {name} {info.file_size}")
         if not name.lower().endswith((".xls", ".xlsx")):
             continue
