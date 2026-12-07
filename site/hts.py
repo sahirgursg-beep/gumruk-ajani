@@ -1,6 +1,7 @@
 """HTS code lookup, heading pages and import duty calculator, from hts/ (built by pipelines/usitc_hts.py)."""
 import json
 import uk_compare
+import world_compare
 import pga, shutil
 from html import escape as e
 from pathlib import Path
@@ -81,7 +82,7 @@ def short(t, n=70):
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 
-def build(pages, page, intro, others, src, dist, cpsc=None, uk=None):
+def build(pages, page, intro, others, src, dist, cpsc=None, uk=None, world=None):
     meta, chapters = load(src)
     tool = "/hts-code-lookup/"
     crumbs = [("/", "LoadAndDuty"), (tool, "HTS code lookup")]
@@ -231,6 +232,7 @@ F.addEventListener('input',go);F.addEventListener('change',go);var h=location.ha
 {f'<section style="padding-top:0"><div class="wrap">{calc}<div style="margin-top:16px">{WARN}</div></div></section>' if calc else ''}
 {pga.section(h[0], cpsc)}
 {uk_compare.section(h[0], rows, uk)}
+{world_compare.section(h[0], uk_compare.us_rates_by_hs6(rows), world or {})}
 <section style="padding-top:0"><div class="wrap"><p class="note">Source: U.S. International Trade Commission, Harmonized Tariff Schedule ({rel}), public domain. <a href="{tool}">Search all HTS codes</a></p>
 <p><a href="/guides/find-hts-code-import-duty/">How to find the right HTS code</a> · <a href="/import-duty-calculator/">Import duty calculator</a> · <a href="/guides/how-to-import-into-the-us/">How to import into the U.S.</a> · <a href="/hts/popular-imports/">HTS codes for common imports</a></p></div></section>"""
             g = sorted({r[3] for r in rated if r[3]})
