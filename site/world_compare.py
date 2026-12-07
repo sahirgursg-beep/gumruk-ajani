@@ -13,7 +13,7 @@ import re
 from html import escape as e
 from pathlib import Path
 
-MARKETS = [("uk", "United Kingdom"), ("eu", "European Union"), ("ca", "Canada"), ("tr", "Türkiye")]
+MARKETS = [("uk", "United Kingdom"), ("eu", "European Union"), ("ca", "Canada"), ("jp", "Japan"), ("tr", "Türkiye")]
 
 
 def load(data_dir):
@@ -99,5 +99,5 @@ def section(heading, us_by_hs6, docs):
 <h2>Import duty for heading {heading} in {len(present) + 1} markets</h2>
 <p>The normal (non-preferential) duty on the same goods in the United States and {len(present)} other markets, side by side for each 6-digit subheading. Where the lines in a subheading have different rates, the range is shown.</p>
 <div class="tablewrap"><table class="hts wc"><thead><tr><th>Subheading</th><th>United States</th>{head}</tr></thead><tbody>{trs}</tbody></table></div>
-<p class="note" style="margin-top:8px">United States: HTS general rate. United Kingdom: UK Global Tariff. European Union: Common Customs Tariff third-country duty. Canada: MFN tariff. Türkiye: duty for “other countries” under the Import Regime Decree, plus the additional customs duty (İGV) where it applies. Trade agreements, preference programs, anti-dumping duties, Section 232/301 duties, surtaxes and VAT are not included. Data as of: {dates}. Sources: USITC; UK Trade Tariff (OGL v3.0); CBSA; T.C. Ticaret Bakanlığı.</p>
+<p class="note" style="margin-top:8px">United States: HTS general rate. United Kingdom: UK Global Tariff. European Union: Common Customs Tariff third-country duty. Canada: MFN tariff. Japan: rate for WTO members (WTO, temporary or general rate as applied). Türkiye: duty for “other countries” under the Import Regime Decree, plus the additional customs duty (İGV) where it applies. Trade agreements, preference programs, anti-dumping duties, Section 232/301 duties, surtaxes and VAT are not included. Data as of: {dates}. Sources: USITC; UK Trade Tariff (OGL v3.0); CBSA; Japan Customs; T.C. Ticaret Bakanlığı.</p>
 </div></section>"""

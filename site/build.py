@@ -433,7 +433,7 @@ def build():
     hts.build(pages, page, intro, others, SRC.parent / "hts", DIST, cpsc, uk_compare.load(SRC.parent / "data"),
               world_compare.load(SRC.parent / "data"))
     # Tariff files re-shaped from official sources, read by app.loadandduty.com
-    for key in ("tr", "eu", "ca", "uk"):
+    for key in ("tr", "eu", "ca", "uk", "jp"):
         f = SRC.parent / "data" / f"{key}-tariff" / "headings.json"
         if f.exists():
             (DIST / "data" / key).mkdir(parents=True, exist_ok=True)
