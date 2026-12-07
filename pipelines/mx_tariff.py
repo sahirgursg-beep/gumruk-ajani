@@ -96,7 +96,7 @@ def parse_rows(rows):
 
 def parse_html(text):
     rows = [cells(r) for r in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.S)]
-    m = REFORM.search(re.sub(r"<[^>]+>", " ", text))
+    m = REFORM.search(H.unescape(re.sub(r"<[^>]+>", " ", text)))
     return parse_rows(rows), (m.group(1) if m else "")
 
 

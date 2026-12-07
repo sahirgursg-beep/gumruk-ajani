@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
-import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh
+import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es
 from html import escape as e
 from pathlib import Path
 
@@ -433,6 +433,7 @@ def build():
     hts.build(pages, page, intro, others, SRC.parent / "hts", DIST, cpsc, uk_compare.load(SRC.parent / "data"),
               world_compare.load(SRC.parent / "data"))
     zh.build(pages, page, intro, SRC.parent / "hts", world_compare.load(SRC.parent / "data").get("cn"), SITE)
+    es.build(pages, page, intro, SRC.parent / "hts", world_compare.load(SRC.parent / "data").get("mx"), SITE)
     # Tariff files re-shaped from official sources, read by app.loadandduty.com
     for key in ("tr", "eu", "ca", "uk", "jp", "cn", "vn", "mx"):
         f = SRC.parent / "data" / f"{key}-tariff" / "headings.json"

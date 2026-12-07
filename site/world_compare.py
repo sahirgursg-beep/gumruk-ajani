@@ -77,6 +77,8 @@ def by_hs6(key, doc, heading):
         elif key in ("cn", "vn", "mx"):
             r = ln.get("duty", "")
             r = f"{r}%" if re.fullmatch(r"\d+(?:\.\d+)?", r or "") else r
+            if key == "mx" and not r:
+                r = "Prohibited" if (ln.get("igi") or "").startswith("Prohib") else ln.get("igi", "")
         else:
             r = ln.get("duty", "")
         out.setdefault(digits[:6], []).append(r)
