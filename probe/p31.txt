@@ -1,0 +1,31 @@
+== [УКТ ЗЕД] 4c9d8ea6-5ffc-42fd-afab-d8e100725afd | Коди товарів згідно з УКТ ЗЕД, на переміщення яких через митний кордон України у відповідному напрямку встановлено обмеження | org=Державна митна служба України | modified=2026-09-02T08:58:08.535507
+    CSV restrictions https://data.gov.ua/dataset/42e93932-a17a-4d8d-bead-e16b3ed48eaf/resource/b26bce00-6d6b-4a02-af24-a4621eeb9105/download/restrictions.csv 2026-09-02T07:24:57.717736
+== [УКТ ЗЕД] scsu-product-codes-are-prohibited-from-being-moved | Коди товарів згідно з УКТ ЗЕД, на переміщення яких через митний кордон України у відповідному напрямку встановлено заборону законом або міжнародним договором України, згода на обов’язковість якого надана Верховною Радою України, або відповідно до закону чи міжнародного договору України, згода на обов’язковість якого надана Верховною Радою України | org=Державна митна служба України | modified=2026-09-02T07:35:58.559307
+    CSV prohibitions https://data.gov.ua/dataset/0b96e44e-01a5-4168-91fc-3ee94292b9a4/resource/74e0ec23-61bc-432d-99ef-e3d578c43d80/download/prohibitions.csv 2026-09-02T07:34:10.208939
+== [митний тариф] ad50d761-a3cf-42be-8070-6cf557ed14c8 | Ставки ввізного та вивізного мита | org=Державна фіскальна служба України | modified=2019-04-10T07:24:25.838141
+    ZIP Tarif https://data.gov.ua/dataset/ea6ec71f-a15a-42ea-8471-84e0c0e44228/resource/11ed01d8-42fb-4ae4-9246-23c7d511d6b2/download/tarif.zip 2019-01-02T14:49:33.095354
+    ZIP stavku.zip https://data.gov.ua/dataset/ea6ec71f-a15a-42ea-8471-84e0c0e44228/resource/feaade7e-65dd-4600-82ab-d4501e0f3818/download/stavku.zip 2019-04-08T11:56:35.464237
+== [ставки ввізного мита] ad50d761-a3cf-42be-8070-6cf557ed14c8 | Ставки ввізного та вивізного мита | org=Державна фіскальна служба України | modified=2019-04-10T07:24:25.838141
+    ZIP Tarif https://data.gov.ua/dataset/ea6ec71f-a15a-42ea-8471-84e0c0e44228/resource/11ed01d8-42fb-4ae4-9246-23c7d511d6b2/download/tarif.zip 2019-01-02T14:49:33.095354
+    ZIP stavku.zip https://data.gov.ua/dataset/ea6ec71f-a15a-42ea-8471-84e0c0e44228/resource/feaade7e-65dd-4600-82ab-d4501e0f3818/download/stavku.zip 2019-04-08T11:56:35.464237
+== [ставки ввізного мита] duty-rates | Ставки ввізного та вивізного мита | org=Державна митна служба України | modified=2026-09-18T05:28:54.010927
+    CSV dutyRates https://data.gov.ua/dataset/094e07c8-aa6c-42eb-9f68-edd0661e4fcb/resource/e006a64a-98f9-4074-9c3d-08da9db38e7a/download/dutyrates.csv 2026-09-18T05:27:58.474136
+== [ставки ввізного мита] 978f5881-3463-4540-9796-6ffebbec6ae3 | Перелік товарів, реекспорт яких з митної території України або з митної території третіх країн потребує дозволу Мінекономіки | org=Міністерство економіки та довкілля України | modified=2023-05-08T08:43:58.335982
+    HTML Перелік товарів, реекспорт яких з митної території України або з митної території третіх країн потребує дозволу Мінекономіки https://zakon.rada.gov.ua/rada/show/v0222665-09 2019-05-29T11:31:12.915700
+== [ставки ввізного мита] scsu-dictionary-classificators | Відомчі класифікатори інформації з питань державної митної справи, які використовуються у процесі оформлення митних декларацій | org=Державна митна служба України | modified=2026-10-22T06:23:46.919576
+    CSV transportTypes https://data.gov.ua/dataset/eb5e64c6-b31b-439c-b4be-00c404c40367/resource/aa1b8c95-1e85-4ed9-8bea-a3fc839c50e0/download/transporttypes.csv 2026-09-18T10:54:04.923446
+    CSV packagingTypes https://data.gov.ua/dataset/eb5e64c6-b31b-439c-b4be-00c404c40367/resource/481f1dcb-5ab1-4b9d-a5ba-be350eef6806/download/packagingtypes.csv 2026-09-18T10:56:47.764816
+    CSV documents https://data.gov.ua/dataset/eb5e64c6-b31b-439c-b4be-00c404c40367/resource/e21eece7-cb91-46e3-84d7-1ec674a40d03/download/documents.csv 2026-09-18T11:06:31.561170
+    CSV guaranteeMeasures https://data.gov.ua/dataset/eb5e64c6-b31b-439c-b4be-00c404c40367/resource/a742623c-3368-4a69-ac2e-fd172de353f1/download/guaranteemeasures.csv 2026-09-18T12:00:55.708568
+    CSV customsRegimes https://data.gov.ua/dataset/eb5e64c6-b31b-439c-b4be-00c404c40367/resource/1ee082cd-784a-4ac6-aed0-5dc71954ce2d/download/customsregimes.csv 2026-09-18T10:44:26.271444
+    CSV measurementUnits https://data.gov.ua/dataset/eb5e64c6-b31b-439c-b4be-00c404c40367/resource/c617f56b-7d2e-4018-b29b-0013feab0739/download/measurementunits.csv 2026-09-18T12:05:54.418188
+== https://www.ecowas.int/?s=common+external+tariff
+  /?s=common+external+tariff&#038;lang=en
+  /?s=common+external+tariff&#038;lang=fr
+  /?s=common+external+tariff&#038;lang=pt-pt
+  https://www.ecowas.int/directors-general-of-customs-in-the-region-hold-meeting-on-common-external-tariff/
+  https://www.ecowas.int/jobs/po-common-external-tariff-and-trade-safeguard-measures/
+  https://www.ecowas.int/page/2/?s=common+external+tariff
+  https://www.ecowas.int/page/3/?s=common+external+tariff
+  https://www.ecowas.int/search/common+external+tariff/feed/rss2/
+!! https://www.eac.int/customs/common-external-tariff <HTTPError 404: 'Not Found'>
