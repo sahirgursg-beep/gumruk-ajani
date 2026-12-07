@@ -1,0 +1,69 @@
+     </span>
+                </span>
+            </div>
+    </div>
+    <div class="ecl-container" id="outer-container">
+        <div class="form-content">
+            <form name="publications_form" method="post" enctype="multipart/form-data"
+                  style="text-align:left;">
+                <input type="hidden" name="message" value="extract"/>
+                <table class="ecl-table ecl-table--zebra table-result">
+                    <thead class="ecl-table__head">
+                        <tr class="ecl-table__row">
+                            <th class="ecl-table__header">
+                                Publication date
+                            <th class="ecl-table__header">
+                                Publication file
+                            <th class="ecl-table__header">&nbsp;</th>
+                        </tr>
+                    </thead>
+                    <tbody class="ecl-table__body">
+                        
+                        
+                        
+                            <tr class="ecl-table__row">
+                                <td class="ecl-table__cell"
+                                    data-ecl-table-header="Publication date">
+                                    2026-12-04 19:23
+                                </td>
+                                <td class="ecl-table__cell"
+                                    data-ecl-table-header="Publication file">
+                                    
+                                    TARIC_20261204_1923.zip
+                                </td>
+                                <td class="ecl-table__cell" style="text-align:right">
+                                    <a class="ecl-link ecl-link--standalone"
+                                       href="taric_management.jsp?publicationDate=2026-12-04 19:23&message=extract"
+                                       onclick="submitForm('extract')">Download</a>
+                                </td>
+                            </tr>
+                        
+                        
+                            <tr class="ecl-table__row">
+                                <td class="ecl-table__cell"
+                                    data-ecl-table-header="Publication date">
+                                    2026-12-03 19:25
+      
+FORMS: <form action="https://ec.europa.eu/search" id="search-form-id" data-ecl-search-form="true"
+								  class="ecl-site-header-core__search ecl-search-form" role="search"> || <form name="publications_form" method="post" enctype="multipart/form-data"
+                  style="text-align:left;">
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=bg
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=cs
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=da
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=de
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=et
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=el
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=en
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=es
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=fr
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=hr
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=it
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=lv
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=lt
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=hu
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=nl
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=pl
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=pt
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=ro
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=sk
+CAND daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=sl
