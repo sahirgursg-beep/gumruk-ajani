@@ -21,6 +21,7 @@ TGTC_ROWS = [
     ["01.02", " Canlı büyükbaş hayvanlar:", NAN, NAN],
     ["0102.21.10.00.00", "  - - - Düveler (doğurmamış dişi", " Baş", "10 "],
     [NAN, "sığırlar)", NAN, NAN],
+    ["0501.00.00.00.00", "İnsan saçı (işlenmemiş)", "-", "25"],
 ]
 
 SANAYI_ROWS = [
@@ -30,6 +31,7 @@ SANAYI_ROWS = [
     [NAN, NAN, NAN, NAN, NAN, "4", "5", "6", NAN],
     ["850110100000", NAN, "0", "4.7", "0", "0", "0", "0", "4.7"],
     ["850110910000", NAN, "0", "2.7", "0", "0", "0", "0", "2.7"],
+    ["870321101000", NAN, "0(1) (2)", "10", "0", "0", "0", "0", "10(3)"],
 ]
 
 TARIM_ROWS = [
@@ -52,7 +54,9 @@ class TgtcTest(unittest.TestCase):
         self.out = t.parse_tgtc(TGTC_ROWS)
 
     def test_headings_and_lines(self):
-        self.assertEqual(sorted(self.out), ["0101", "0102"])
+        self.assertEqual(sorted(self.out), ["0101", "0102", "0501"])
+        self.assertEqual(self.out["0501"]["desc"], "İnsan saçı (işlenmemiş)")
+        self.assertEqual(self.out["0501"]["lines"][0]["code"], "050100000000")
         codes = [ln["code"] for ln in self.out["0101"]["lines"]]
         self.assertEqual(codes, ["010121000000", "010129100000", "010130009000"])
 
@@ -72,6 +76,11 @@ class RatesTest(unittest.TestCase):
     def test_sanayi_column_7_is_du(self):
         r = t.parse_rates(SANAYI_ROWS, "II")
         self.assertEqual(r["850110100000"], {"du": 4.7, "eu": 0.0, "list": "II"})
+
+    def test_footnotes(self):
+        r = t.parse_rates(SANAYI_ROWS, "II")["870321101000"]
+        self.assertEqual((r["du"], r["eu"], r["notes"]), (10.0, 0.0, ["1", "2", "3"]))
+        self.assertEqual(t.rate("T2"), "T2")
 
     def test_tarim_leading_zero_and_du(self):
         r = t.parse_rates(TARIM_ROWS, "I")
@@ -94,7 +103,7 @@ class RatesTest(unittest.TestCase):
         tg = t.parse_tgtc(TGTC_ROWS)
         n, cov = t.merge(tg, {"010129100000": {"du": 30.0, "eu": 0.0, "list": "I"}},
                          {"010129100000": [{"annex": "EK-1", "du": 25.0}]})
-        self.assertEqual((n, cov), (4, 1))
+        self.assertEqual((n, cov), (5, 1))
         ln = tg["0101"]["lines"][1]
         self.assertEqual(ln["du"], 30.0)
         self.assertEqual(ln["igv"][0]["du"], 25.0)

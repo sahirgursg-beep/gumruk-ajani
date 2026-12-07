@@ -57,14 +57,19 @@ def code12(v):
 
 
 def rate(v):
+    """Rate as a number; '10(3)' -> 10.0 (footnote kept by rate_notes); other text kept as is ('T2')."""
     s = cell(v).replace(",", ".")
     if s == "":
         return None
-    try:
-        f = float(s)
-        return round(f, 2)
-    except ValueError:
-        return s  # e.g. "T2" (tarım payı table reference)
+    m = re.match(r"^(\d+(?:\.\d+)?)\s*((?:\(\s*\d+\s*\)\s*)*)$", s)
+    if m:
+        return round(float(m.group(1)), 2)
+    return s  # e.g. "T2" (tarım payı table reference)
+
+
+def rate_notes(v):
+    """Footnote numbers attached to a rate cell: '0(1) (2)' -> ['1', '2']."""
+    return re.findall(r"\((\d+)\)", cell(v))
 
 
 def depth(text):
@@ -112,6 +117,11 @@ def parse_tgtc(rows):
             continue
         stack = [s for s in stack if s[0] < lvl]
         c = code12(raw_code)
+        if c and c[:4] != head:
+            # heading without subdivisions: the line itself opens it ('0501.00.00.00.00')
+            head = c[:4]
+            out.setdefault(head, {"desc": desc, "lines": []})
+            stack = []
         if c:
             line = {"code": c, "desc": desc, "path": [s[1] for s in stack], "unit": unit or None, "base": rate(base)}
             out[head]["lines"].append(line)
@@ -158,6 +168,9 @@ def parse_rates(rows, label):
             continue
         get = lambda j: rate(r[j]) if j is not None and j < len(r) else None  # noqa: E731
         rec = {"du": get(du[0]), "eu": get(eu), "list": label}
+        notes = sorted(set(rate_notes(r[du[0]]) + (rate_notes(r[eu]) if eu is not None and eu < len(r) else [])))
+        if notes:
+            rec["notes"] = notes
         if len(du) > 1:
             rec["emy"] = get(du[1])
         if rec["du"] is None:
