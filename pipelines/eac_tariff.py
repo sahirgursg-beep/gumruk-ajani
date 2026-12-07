@@ -89,6 +89,15 @@ def parse_schedule1(text):
             continue
         s = raw.strip()
         indent = len(raw) - len(raw.lstrip())
+        if isinstance(last, dict) and re.search(r"(?:\bor|USD|\$)\s*$", last["rate"]):
+            tail = [c.group(0) for c in re.finditer(r"\S+(?: \S+)*", raw) if c.start() >= 95]
+            if tail:  # a compound rate continues under itself ("25% or" / "USD 200/MT")
+                last["rate"] = (last["rate"] + " " + " ".join(tail)).strip()
+                raw = raw[:95]
+                s = raw.strip()
+                indent = len(raw) - len(raw.lstrip())
+                if not s:
+                    continue
         if s.startswith("-") and indent > 12:  # a grouping row
             lvl = len(re.match(r"-+", s).group(0))
             groups = [g for g in groups if g[0] < lvl] + [[lvl, s.lstrip("- ").rstrip(":")]]
