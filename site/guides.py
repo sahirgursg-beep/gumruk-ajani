@@ -1,7 +1,7 @@
 """Long-form guides: /guides/ and /guides/<slug>/."""
 from html import escape as e
 
-REVIEWED = "2026-12-03"
+REVIEWED = "2026-12-07"
 
 GUIDES = [
     {
@@ -254,6 +254,46 @@ GUIDES = [
 <p>Until 2025, shipments worth $800 or less could enter duty-free under the de minimis exemption. An executive order suspended it for all countries from August 2025, and CBP has since made the suspension indefinite by rule: from June 24, 2026 for non-postal shipments and from July 24, 2026 for mail. Low-value shipments must now go through formal or informal entry and pay any duty owed, and the exemption is due to be repealed by law from July 1, 2027. Online sellers shipping parcels to U.S. customers should price duty into every order.</p>
 <h2>Moving the goods</h2>
 <p>Once released, the goods still have to reach you. <a href="/guides/forwarder-broker-carrier/">Forwarders, brokers and carriers explained</a> covers who does what, and our <a href="/freight-forwarders/">directory of forwarders</a> lists the major companies by country.</p>
+""",
+    },
+    {
+        "slug": "export-to-turkey-import-duty-igv",
+        "title": "Shipping U.S. goods to Türkiye: import duty, additional duty (İGV) and VAT",
+        "short": "Exporting to Türkiye",
+        "desc": "What a Turkish buyer pays on goods made in the United States: the customs duty for “other countries”, the additional customs duty (İGV) that EU goods avoid, 20% VAT and excise, with worked examples and how to look up any GTİP code.",
+        "tool": ("/hts-code-lookup/", "Compare duty in five markets by HTS code"),
+        "sources": [("T.C. Ticaret Bakanlığı: İthalat Rejimi Kararı (Karar 3350), consolidated lists", "https://ticaret.gov.tr/ithalat/ithalat-mevzuati/ithalat-rejimi-karari-igv-karari-ve-ithalat-tebligleri"),
+                    ("T.C. Ticaret Bakanlığı: İthalatta İlave Gümrük Vergisi Uygulanmasına İlişkin Karar (Karar 3351), consolidated", "https://ticaret.gov.tr/ithalat/ithalat-mevzuati/ithalat-rejimi-karari-igv-karari-ve-ithalat-tebligleri/2-ithalatta-ilave-gumruk-vergisi-uygulanmasina-iliskin-karar-karar-sayisi-3351-karar-metni-ve-tablolar-konsolide-edilmis-olup-gunceldir"),
+                    ("Resmî Gazete: 2026 Türk Gümrük Tarife Cetveli (Karar 10781)", "https://www.resmigazete.gov.tr/eskiler/2025/12/20251230M1-2.pdf"),
+                    ("Gelir İdaresi Başkanlığı: Katma Değer Vergisi", "https://www.gib.gov.tr/"),
+                    ("USITC: Harmonized Tariff Schedule", "https://hts.usitc.gov/")],
+        "body": """
+<p>Türkiye is in a customs union with the European Union for industrial goods and has free trade agreements with many other countries, but not with the United States. Goods made in the U.S. therefore pay the duty for <b>“other countries”</b> (Diğer Ülkeler) and, for thousands of products, an <b>additional customs duty</b> (ilave gümrük vergisi, İGV) on top. The same goods made in the EU usually pay neither. That gap is the first thing to check before quoting a Turkish buyer.</p>
+<h2>1. Find the Turkish code (GTİP)</h2>
+<p>Türkiye uses a 12-digit code, the GTİP. The first 6 digits are the international Harmonized System subheading, the same as the first 6 digits of the U.S. HTS code; the remaining 6 digits are Turkish. Start from your HTS code: on each HTS heading page on LoadAndDuty you will find the Turkish duty for the same 6-digit subheading next to the U.S., UK, EU and Canadian rates. The final 12-digit code should be confirmed by the importer’s customs broker (gümrük müşaviri) in Türkiye.</p>
+<h2>2. Customs duty</h2>
+<p>The applied duty comes from the lists attached to the Import Regime Decree (İthalat Rejimi Kararı). Industrial goods are in list II, agricultural goods in lists I and III, and fish in list IV. Each list has a column per country group; U.S.-origin goods use the last column, “DÜ” (other countries). Many industrial goods are duty-free or low, because Türkiye applies the EU’s common external tariff to them, but clothing, footwear and many foods carry high rates.</p>
+<h2>3. Additional customs duty (İGV)</h2>
+<p>The İGV decree (Karar 3351) adds a second duty for goods that are not of EU or free-trade-partner origin. It covers more than 4,500 tariff lines, including furniture, textiles, footwear, cosmetics, home appliances and many consumer goods, at rates commonly between 5% and 40%. Goods of EU origin shipped with an A.TR movement certificate, and goods with proven preferential origin from a free-trade partner, do not pay it; U.S. goods do. The tables were last consolidated by the Ministry of Trade after Karar 11508 of 11 July 2026.</p>
+<h2>4. VAT and excise</h2>
+<ul><li><b>VAT (KDV)</b> is charged at import on the customs value plus all duties. The standard rate is 20%; some goods have reduced rates of 10% or 1%.</li>
+<li><b>Special consumption tax (ÖTV)</b> applies to cars and other vehicles, fuel, tobacco, alcohol, mobile phones and some luxury goods, and can be the largest tax on those products.</li></ul>
+<p>Türkiye values imports on a <b>CIF basis</b>: the duty is calculated on the price of the goods plus freight and insurance to the Turkish border, not on the FOB price that U.S. Customs uses.</p>
+<h2>Worked examples</h2>
+<p>Rates for U.S.-origin goods from the December 2026 Turkish data. Amounts are for a shipment with a CIF value of US$10,000, before ÖTV and port charges.</p>
+<div class="tablewrap"><table><thead><tr><th>Goods (GTİP)</th><th class="num">Duty</th><th class="num">İGV</th><th class="num">Duty + İGV</th><th class="num">VAT 20%</th><th class="num">Total taxes</th></tr></thead><tbody>
+<tr><td>Wooden dining-room furniture (9403.60.10)</td><td class="num">0%</td><td class="num">30%</td><td class="num">$3,000</td><td class="num">$2,600</td><td class="num">$5,600</td></tr>
+<tr><td>Men’s cotton T-shirts, knitted (6109.10)</td><td class="num">12%</td><td class="num">39%</td><td class="num">$5,100</td><td class="num">$3,020</td><td class="num">$8,120</td></tr>
+<tr><td>Make-up preparations, blush (3304.99)</td><td class="num">0%</td><td class="num">25%</td><td class="num">$2,500</td><td class="num">$2,500</td><td class="num">$5,000</td></tr>
+<tr><td>Laptop computers (8471.30)</td><td class="num">0%</td><td class="num">–</td><td class="num">$0</td><td class="num">$2,000</td><td class="num">$2,000</td></tr></tbody></table></div>
+<p class="note">VAT is 20% of the CIF value plus duty and İGV. For EU-origin goods with an A.TR certificate, the furniture, T-shirt and blush lines above would pay no duty and no İGV, only VAT. Rates change several times a year; always check the current code.</p>
+<h2>5. Other requirements</h2>
+<ul><li><b>Broker and importer.</b> Imports are declared through Türkiye’s customs system by a licensed customs broker on behalf of an importer with a Turkish tax number.</li>
+<li><b>Origin.</b> A certificate of origin is commonly asked for. Since U.S. goods already pay the “other countries” rates, origin proof matters most where country-specific measures, quotas or anti-dumping duties apply.</li>
+<li><b>Product safety and standards.</b> Many consumer and industrial products need conformity checks through the risk-based TAREKS system, CE marking where EU rules apply, and Turkish-language labelling.</li>
+<li><b>Anti-dumping.</b> Türkiye applies anti-dumping duties to some products from some countries; your buyer’s broker can check the code against them.</li></ul>
+<h2>What this means for pricing</h2>
+<p>For products where İGV applies, a U.S. supplier is often competing against EU or Turkish suppliers who pay 25% to 40% less tax at the border. Where both the duty and İGV are zero, as for many machines and electronics, U.S. goods compete on price and lead time alone. Check the HTS heading page for your product before quoting: the five-market table shows the Turkish duty and İGV for each subheading.</p>
 """,
     },
 ]
