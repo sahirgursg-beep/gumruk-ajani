@@ -17,6 +17,7 @@ on:
 permissions:
   contents: write
   actions: read
+  issues: write
 
 concurrency:
   group: build-site
@@ -68,7 +69,7 @@ jobs:
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python pipelines/tariff_status.py
+        run: python pipelines/tariff_status.py --issue
       - name: Build
         run: python site/build.py
       - name: Publish to the site branch (Hostinger deploys it)

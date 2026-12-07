@@ -436,6 +436,9 @@ def build():
     es.build(pages, page, intro, SRC.parent / "hts", world_compare.load(SRC.parent / "data").get("mx"), SITE)
     products.build(pages, page, intro, SRC.parent / "hts", SRC.parent / "data")
     # Tariff files re-shaped from official sources, read by app.loadandduty.com
+    if (SRC.parent / "data" / "status.json").exists():  # feed status, read by app.loadandduty.com
+        (DIST / "data").mkdir(parents=True, exist_ok=True)
+        shutil.copy(SRC.parent / "data" / "status.json", DIST / "data" / "status.json")
     for key in ("tr", "eu", "ca", "uk", "jp", "cn", "vn", "mx", "kr", "br", "gcc", "za", "nz", "no"):
         f = SRC.parent / "data" / f"{key}-tariff" / "headings.json"
         if f.exists():

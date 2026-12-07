@@ -102,7 +102,7 @@ def status_table(status):
     for m in status.get("markets", []):
         k = m["key"]
         checked = (m.get("last_ok") or "")[:10] or "–"
-        state = "Behind schedule" if m.get("stale") else "Up to date"
+        state = "Behind schedule" if m.get("stale") else ("Partly from the previous read" if m.get("carried_over") else "Up to date")
         name = NAMES.get(k, m.get("name", k))
         src = f'<a href="{e(m["source"])}" rel="noopener">official source</a>' if m.get("source") else ""
         rows += (f'<tr><td>{e(name)}</td><td class="num">{m.get("lines", 0):,}</td><td>{e(checked)}</td>'
