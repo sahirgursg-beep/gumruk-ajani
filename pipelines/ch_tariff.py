@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from datetime import date, datetime
 from pathlib import Path
@@ -34,10 +35,19 @@ LINK = re.compile(r"https://www\.bazg\.admin\.ch/dam/en/sd-web/[\w-]+/(?:duty_ra
 NORMAL, EU = "100000", "100001"
 
 
-def get(url, timeout=600):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+def get(url, timeout=600, tries=5):
+    import http.client
+    import time
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except (http.client.IncompleteRead, ConnectionError, TimeoutError, urllib.error.URLError) as ex:
+            if i == tries - 1:
+                raise
+            print(f"retry {url}: {ex!r}")
+            time.sleep(10 * (i + 1))
 
 
 def as_date(v):
