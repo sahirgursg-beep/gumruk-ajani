@@ -199,6 +199,36 @@ def igv_annex(filename, sheet):
 
 # ---------- merge ----------
 
+def add_new_splits(tgtc, rates):
+    """Codes split after the TGTC Excel was published (e.g. Karar 11507, 11.07.2026) exist in the
+    İthalat Rejimi lists but not in TGTC. Add each under its heading with the description of the
+    TGTC line it was split from (longest shared prefix, at least 8 digits) and mark it; the old,
+    now unrated parent line is replaced. Returns the number of codes added."""
+    by_code = {ln["code"]: (h, ln) for h, v in tgtc.items() for ln in v["lines"]}
+    added, replaced = 0, set()
+    for c in sorted(set(rates) - set(by_code)):
+        best = None
+        for n in range(11, 7, -1):
+            cands = [k for k in by_code if k[:n] == c[:n] and k not in rates]
+            if cands:
+                best = min(cands)
+                break
+        if not best:
+            continue
+        h, parent = by_code[best]
+        if h != c[:4]:
+            continue
+        ln = {"code": c, "desc": parent["desc"], "path": parent["path"], "unit": parent["unit"],
+              "base": parent["base"], "split_from": best}
+        tgtc[h]["lines"].append(ln)
+        replaced.add(best)
+        added += 1
+    for h in tgtc:
+        tgtc[h]["lines"] = sorted((ln for ln in tgtc[h]["lines"] if ln["code"] not in replaced),
+                                  key=lambda ln: ln["code"])
+    return added
+
+
 def merge(tgtc, rates, igv):
     lines = covered = 0
     for h in tgtc.values():
@@ -277,6 +307,7 @@ def main():
     for h in dropped:
         del tgtc[h]
     print(f"dropped headings without any rate: {' '.join(dropped)}")
+    print(f"new splits added from İthalat Rejimi: {add_new_splits(tgtc, rates)}")
     lines, covered = merge(tgtc, rates, igv)
     tg_codes = {ln["code"] for v in tgtc.values() for ln in v["lines"]}
     no_rate = sorted(tg_codes - set(rates))

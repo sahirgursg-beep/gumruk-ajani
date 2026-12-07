@@ -101,6 +101,15 @@ class RatesTest(unittest.TestCase):
         self.assertEqual(t.igv_annex("İGV/EK 2 -3.xlsx", "Nihai İGV Ek 3"), "EK-3")
         self.assertIsNone(t.igv_annex("İGV/EK 2 -3.xlsx", "Çalışma İGV Ek 3 "))
 
+    def test_new_splits(self):
+        tg = t.parse_tgtc(TGTC_ROWS)
+        rates = {"010129100011": {"du": 30.0}, "010129100019": {"du": 20.0}}
+        self.assertEqual(t.add_new_splits(tg, rates), 2)
+        codes = [ln["code"] for ln in tg["0101"]["lines"]]
+        self.assertNotIn("010129100000", codes)
+        new = [ln for ln in tg["0101"]["lines"] if ln["code"] == "010129100011"][0]
+        self.assertEqual((new["desc"], new["split_from"]), ("Kesimlik atlar", "010129100000"))
+
     def test_merge(self):
         tg = t.parse_tgtc(TGTC_ROWS)
         n, cov = t.merge(tg, {"010129100000": {"du": 30.0, "eu": 0.0, "list": "I"}},
