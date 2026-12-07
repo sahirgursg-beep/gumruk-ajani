@@ -1,0 +1,45 @@
+name: VN tariff
+
+on:
+  schedule:
+    # The compiled workbook is updated after amending decrees; check weekly.
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "pipelines/vn_tariff.py"
+      - ".github/workflows/vn-tariff.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas xlrd openpyxl
+      - name: Tests
+        run: python -m unittest tests.test_vn_tariff -v
+      - name: Fetch
+        run: python pipelines/vn_tariff.py
+      - name: Record changes
+        run: python pipelines/tariff_changes.py vn
+      - name: Commit data
+        run: |
+          git config user.name "loadandduty-bot"
+          git config user.email "loadandduty-bot@users.noreply.github.com"
+          git add data/vn-tariff
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -qm "VN tariff update"
+          git pull -q --rebase
+          git push -q
