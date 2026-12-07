@@ -52,12 +52,13 @@ th{font-size:13px;font-weight:650;color:var(--text-2);background:#FAFAFB;white-s
 tr:last-child td{border-bottom:0}
 .num{text-align:right;white-space:nowrap}
 abbr.sm{display:none;text-decoration:none;cursor:help}
-table.wc td.r{white-space:nowrap}
 table.wc th:first-child,table.wc td:first-child,table.hts th:first-child,table.hts td:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:inset -1px 0 0 var(--line)}
-table.wc th:first-child,table.hts th:first-child{background:#FAFAFB}
+table.hts th:first-child{background:#F2F3F5}
+table.wc td.r{white-space:normal}
+.nw{white-space:nowrap}
 table.wc th{white-space:normal;vertical-align:bottom}
 @media(max-width:760px){table.wc .lg{display:none}table.wc abbr.sm{display:inline}}
-@media(max-width:560px){th,td{padding:8px 10px}table{font-size:14px}}
+@media(max-width:560px){th,td{padding:8px 10px}table{font-size:14px}th{white-space:normal}table.hts td.r{white-space:normal;min-width:4.2em}}
 tr.hit td{background:#FFF1EC;font-weight:650}
 tr.hit td:first-child{box-shadow:inset 4px 0 0 var(--signal)}
 .calc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}

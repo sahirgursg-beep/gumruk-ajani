@@ -86,6 +86,11 @@ def by_hs6(key, doc, heading):
     return {k: summarize(v) for k, v in out.items()}
 
 
+def _cell(v):
+    """Rates stay on one line each; a cell may break only between them."""
+    return "&nbsp;/ ".join(f'<span class="nw">{e(x)}</span>' for x in str(v).split(" / "))
+
+
 def section(heading, us_by_hs6, docs):
     """us_by_hs6: {'940360': ['Free']} from uk_compare.us_rates_by_hs6."""
     present = [(k, n) for k, n in MARKETS if k in docs]
@@ -98,8 +103,8 @@ def section(heading, us_by_hs6, docs):
     head = "".join(f'<th><span class="lg">{e(n)}</span><abbr class="sm" title="{e(n)}">{SHORT[k]}</abbr></th>' for k, n in present)
     trs = ""
     for s in subs:
-        cells = "".join(f'<td class="r">{e(cols[k].get(s, "–"))}</td>' for k, _ in present)
-        trs += f'<tr><td class="c">{s[:4]}.{s[4:]}</td><td class="r">{e(summarize(us_by_hs6.get(s, [])))}</td>{cells}</tr>'
+        cells = "".join(f'<td class="r">{_cell(cols[k].get(s, "–"))}</td>' for k, _ in present)
+        trs += f'<tr><td class="c">{s[:4]}.{s[4:]}</td><td class="r">{_cell(summarize(us_by_hs6.get(s, [])))}</td>{cells}</tr>'
     dates = " · ".join(f"{n} {e(docs[k].get('fetched', ''))}" for k, n in present)
     return f"""<section style="padding-top:0"><div class="wrap">
 <h2>Import duty for heading {heading} in {len(present) + 1} markets</h2>
