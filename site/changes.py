@@ -15,10 +15,10 @@ from pathlib import Path
 NAMES = {"tr": "Türkiye", "eu": "European Union", "uk": "United Kingdom", "ca": "Canada", "jp": "Japan",
          "kr": "South Korea", "cn": "China", "vn": "Vietnam", "mx": "Mexico", "br": "Brazil",
          "gcc": "Gulf Cooperation Council (GCC)", "za": "Southern African Customs Union (SACU)", "nz": "New Zealand",
-         "no": "Norway", "lk": "Sri Lanka", "ch": "Switzerland"}
+         "no": "Norway", "lk": "Sri Lanka", "ch": "Switzerland", "ua": "Ukraine"}
 SLUG = {"tr": "turkiye", "eu": "european-union", "uk": "united-kingdom", "ca": "canada", "jp": "japan",
         "kr": "south-korea", "cn": "china", "vn": "vietnam", "mx": "mexico", "br": "brazil", "gcc": "gcc",
-        "za": "south-africa-sacu", "nz": "new-zealand", "no": "norway", "lk": "sri-lanka", "ch": "switzerland"}
+        "za": "south-africa-sacu", "nz": "new-zealand", "no": "norway", "lk": "sri-lanka", "ch": "switzerland", "ua": "ukraine"}
 KIND = {"rate": "Rate changed", "added": "New line", "removed": "Line removed", "description": "Wording changed"}
 
 

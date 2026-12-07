@@ -17,7 +17,7 @@ from products_data import PRODUCTS
 MARKETS = [("eu", "European Union"), ("uk", "United Kingdom"), ("ca", "Canada"), ("mx", "Mexico"), ("br", "Brazil"),
            ("jp", "Japan"), ("kr", "South Korea"), ("cn", "China"), ("vn", "Vietnam"), ("tr", "Türkiye"),
            ("gcc", "Gulf states (GCC)"), ("za", "South Africa (SACU)"), ("nz", "New Zealand"), ("no", "Norway"),
-           ("lk", "Sri Lanka"), ("ch", "Switzerland")]
+           ("lk", "Sri Lanka"), ("ch", "Switzerland"), ("ua", "Ukraine")]
 PCT = {"kr", "cn", "vn", "mx", "br", "gcc"}
 
 
@@ -38,6 +38,8 @@ def _rate(k, ln):
     if k in ("za", "lk"):
         g = ln.get("general", "")
         return "Free" if g.lower() == "free" else g
+    if k == "ua":
+        return re.sub(r"\s+%", "%", ln.get("mfn", ""))
     if k in ("no", "ch"):
         return ln.get("rate", "")
     r = ln.get("duty", "")

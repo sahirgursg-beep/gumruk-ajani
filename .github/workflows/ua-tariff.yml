@@ -1,0 +1,43 @@
+name: UA tariff
+
+on:
+  schedule:
+    # The State Customs Service updates the duty-rates dataset when rates change; check weekly.
+    - cron: "37 8 * * 2"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "pipelines/ua_tariff.py"
+      - ".github/workflows/ua-tariff.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m unittest tests.test_ua_tariff -v
+      - name: Fetch
+        run: python pipelines/ua_tariff.py
+      - name: Record changes
+        run: python pipelines/tariff_changes.py ua
+      - name: Commit data
+        run: |
+          git config user.name "loadandduty-bot"
+          git config user.email "loadandduty-bot@users.noreply.github.com"
+          git add data/ua-tariff
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -qm "UA tariff update"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 20 + 5)); done

@@ -27,6 +27,8 @@ def rate_of(market, ln):
         return {"duty": ln.get("duty"), "vat": ln.get("vat")}
     if market in ("br", "gcc", "nz", "no", "ch"):
         return {"duty": ln.get("duty"), "rate": ln.get("rate")} if market in ("no", "ch") else ln.get("duty")
+    if market == "ua":
+        return {"mfn": ln.get("mfn"), "full": ln.get("full")}
     if market == "lk":
         return {k: ln.get(k) for k in ("general", "vat", "pal", "cess", "sscl") if ln.get(k)}
     if market == "za":
