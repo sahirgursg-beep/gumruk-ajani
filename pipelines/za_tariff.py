@@ -58,8 +58,13 @@ def parse(text):
             groups, last, cont = [], None, False
             continue
         m = ITEM.match(s)
-        if m and head and m.group(1).replace(".", "")[:4] == head:
+        if m:
             code, cd, dashes, rest = m.groups()
+            h4 = code.replace(".", "")[:4]
+            if h4 != head:  # heading row missing or wrapped: start the heading from the item code
+                head = h4
+                out.setdefault(head, {"desc": "", "lines": []})
+                groups = []
             parts = re.split(r"\s{2,}", rest.strip())
             lvl = len(dashes)
             groups = [g for g in groups if g[0] < lvl]
