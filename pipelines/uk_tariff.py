@@ -33,7 +33,7 @@ DUTY_TYPES = ("103", "105")  # third country duty, then non-preferential duty un
 VAT_TYPES = () if XI else ("305",)
 
 
-def get(url, tries=4):
+def get(url, tries=6):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": UA})
@@ -43,7 +43,7 @@ def get(url, tries=4):
             if i == tries - 1:
                 raise
             print(f"retry {url}: {ex}", file=sys.stderr)
-            time.sleep(2 * (i + 1))
+            time.sleep(min(60, 2 ** (i + 1)))
 
 
 def headings_in_chapter(doc):
@@ -104,29 +104,57 @@ def parse_heading(doc):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / "headings.json"
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    prev = old.get("headings", {})
     chapters = [f"{n:02d}" for n in range(1, 98) if n != 77]
-    result = {}
-    for ch in chapters:
-        try:
-            heads = headings_in_chapter(get(f"{API}/chapters/{ch}"))
-        except Exception as ex:  # noqa: BLE001 - a reserved chapter can 404
-            print(f"chapter {ch}: {ex}", file=sys.stderr)
-            continue
+    result, failed_ch, failed_h = {}, [], []
+
+    def read_chapter(ch):
+        heads = headings_in_chapter(get(f"{API}/chapters/{ch}"))
         time.sleep(PAUSE)
         for h in heads:
             try:
                 result[h] = parse_heading(get(f"{API}/headings/{h}"))
-            except Exception as ex:  # noqa: BLE001 - logged, the rest goes on
+            except Exception as ex:  # noqa: BLE001 - retried in the second pass
                 print(f"heading {h}: {ex}", file=sys.stderr)
+                failed_h.append(h)
             time.sleep(PAUSE)
         print(f"chapter {ch}: {len(heads)} headings")
+
+    for ch in chapters:
+        try:
+            read_chapter(ch)
+        except Exception as ex:  # noqa: BLE001 - a reserved chapter can 404; others are retried
+            print(f"chapter {ch}: {ex}", file=sys.stderr)
+            failed_ch.append(ch)
+    # second pass, slower, for what failed
+    for ch in list(failed_ch):
+        time.sleep(10)
+        try:
+            read_chapter(ch)
+            failed_ch.remove(ch)
+        except Exception as ex:  # noqa: BLE001
+            print(f"chapter {ch} (2nd pass): {ex}", file=sys.stderr)
+    for h in [x for x in failed_h if x not in result]:
+        time.sleep(5)
+        try:
+            result[h] = parse_heading(get(f"{API}/headings/{h}"))
+        except Exception as ex:  # noqa: BLE001
+            print(f"heading {h} (2nd pass): {ex}", file=sys.stderr)
+    # never lose coverage to a failed request: keep the last good data for anything still unread
+    carried = sorted(h for h in prev if h not in result and (h[:2] in failed_ch or h in failed_h))
+    for h in carried:
+        result[h] = prev[h]
+    if carried:
+        print(f"kept previous data for {len(carried)} headings that could not be read: {', '.join(carried[:40])}")
     lines = sum(len(v["lines"]) for v in result.values())
     if len(result) < 1000 or lines < 8000:
         sys.exit(f"Too little data ({len(result)} headings, {lines} lines); not writing.")
-    path = OUT / "headings.json"
-    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     fetched = old.get("fetched") if old.get("headings") == result else date.today().isoformat()
     doc = {"source": SOURCE, "licence": LICENCE, "fetched": fetched, "headings": result}
+    if carried:
+        doc["carried_over"] = carried
     if XI:
         doc["note"] = ("EU Common Customs Tariff third-country (erga omnes) duty, read from the UK Trade "
                        "Tariff Northern Ireland (XI) service. Preferences, anti-dumping and VAT not included.")
