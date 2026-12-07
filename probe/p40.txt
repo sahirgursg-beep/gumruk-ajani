@@ -1,0 +1,290 @@
+tables 1 rows 13503
+<table class="table table-bordered table-striped table-sm">
+    <thead>
+      <tr style="background-color: #F0E7E3">
+        <th>HEADER</th>
+        <th>SUB</th>
+        <th>ITEM</th>
+        <th>UNIT</th>
+        <th>DESCRIPTION</th>
+        <th>IMPORT RATE</th>     
+        <th>EKSPORT RATE</th>
+        <th>TRQ</th>
+        <th>SST</th>
+        <th>EXCISE</th>
+        <th>CESS 1</th>
+        <th>CESS 2</th>
+        <th>CESS 3</th>
+        <th>IMPPRO</th>
+        <th>EKSPRO</th>
+      </tr>
+    </thead>
+    <tbody>
+
+            <tr>
+        <td>0101</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><div class="wrap" style="width: 300px;">Live horses, asses, mules and hinnies.      </div></a>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0101</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><div class="wrap" style="width: 300px;">- Horses :     </div></a>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0101</td>
+        <td>21</td>
+        <td>0000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- - Pure-bred breeding animals    </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>5%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0101</td>
+        <td>29</td>
+        <td>0000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- - Other    </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>5%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0101</td>
+        <td>30</td>
+        <td></td>
+        <td></td>
+        <td><div class="wrap" style="width: 300px;">- Asses :     </div></a>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0101</td>
+        <td>30</td>
+        <td>1000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- - Pure-bred breeding animals    </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>5%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0101</td>
+        <td>30</td>
+        <td>9000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- - Other    </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>5%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0101</td>
+        <td>90</td>
+        <td>0000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- Other     </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>5%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0102</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><div class="wrap" style="width: 300px;">Live bovine animals.      </div></a>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>
+--- 9403 ---
+class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=TVBDRVBBVkZTSHNlMzU1QW1lMjAyNjAzMDgxMg==&km=8b0db8a7a619112a3c918d2aee7fbe95">MPCEPA - MALAYSIA PAKISTAN CLOSER ECONOMIC PARTNERSHIP AGREEMENT</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=QUtGVEFWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=268c1aeb0b3af5ba78729562e79ba5dd">AKFTA - ASEAN KOREA FREE TRADE AGREEMENT</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=QUpDRVBWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=5e3a8b0f4f89967eea903b8ee1c3c4b0">AJCEP -  ASEAN JAPAN COMPREHENSIVE ECONOMIC PARTNERSHIP</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=QUFOWkZUQVZGU0hzZTM1NUFtZTIwMjYwMzA4MTI=&km=c605550d58e7cf02093a60a2d1733dee">AANZFTA - ASEAN AUSTRALIA NEW ZEALAND FREE TRADE AGREEMENT</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=QUlOREZUQVZGU0hzZTM1NUFtZTIwMjYwMzA4MTI=&km=2a1356fbb802e5162c9b8ca6659b43b3">AINDFTA - ASEAN INDIA FREE TRADE AGREEMENT</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=TU5aRlRBVkZTSHNlMzU1QW1lMjAyNjAzMDgxMg==&km=008eb6755dfce422322282dfe5905623">MNZFTA - MALAYSIA NEW ZEALAND FREE TRADE AGREEMENT</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=TUlDRUNBVkZTSHNlMzU1QW1lMjAyNjAzMDgxMg==&km=b2b17b4fb44161c581ce76162ec0171a">MICECA - MALAYSIA INDIA COMPREHENSIVE ECONOMIC COOPERATION AGREEMENT</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=RDhQVEFWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=60f24e94034162bb407b77d0a4cd5897">D8PTA - Developing Eight (D-8) Preferential Tariff Agreement</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=TUNGVEFWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=bed08cf5a66a1d1f72fabce7f6d0d60e">MCFTA - MALAYSIA CHILE FREE TRADE AGREEMENT</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=TUFGVEFWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=9cd594fe9c22b4caa5c2b0a669303ed6">MAFTA - MALAYSIA AUSTRALIA FREE TRADE AGREEMENT</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=TVRGVEFWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=daad2bd4650d10aadfe1aaa33da68821">MTFTA - MALAYSIA TURKEY FREE TRADE AGREEMENT</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=UkNFUFZGU0hzZTM1NUFtZTIwMjYwMzA4MTI=&km=86fb033236c51e4904a5a3422caf7a81">RCEP - REGIONAL COMPREHENSIVE ECONOMIC PARTNERSHIP</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=Q1BUUFBWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=36f05e84d047d7918efa2f9125f2a6a3">CPTPP - The COMPREHENSIVE AND PROGRESSIVE AGREEMENT FOR TRANS-PACIFIC PARTNERSHIP</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=VFBTT0lDVkZTSHNlMzU1QW1lMjAyNjAzMDgxMg==&km=0ce8d5023d6191ca52175a57793fe6cb">TPS-OIC - Trade Preferential System among the Member States of the Organisation of the Islamic Conference</a>
+            </li>
+
+            
+            <li class="nav-item">
+              <a class="nav-link" href="public-tariff?tariff=TVlVQUVDRVBBVkZTSHNlMzU1QW1lMjAyNjAzMDgxMg==&km=c93b796f11c31c0169224f541e78471c">MY-UAE-CEPA - MALAYSIA-UNITED ARAB EMIRATES COMPREHENSIVE ECONOMIC PARTNERSHIP AGREEMENT</a>
+            </li>
+
+               
+          </ul>
+        </div>
+      </li>
+
+
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <i class="mdi mdi-table menu-icon"></i>
+          <span class="menu-title">Prohibition Schedule</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="submenu">
+          <ul class="submenu-item">
+
+            <li class="nav-item">
+              <a class="nav-link" href="public-prob-import">IMPORT</a>
+              <a class="nav-link" href="public-prob-export">EXPORT</a>
+            </li>
+
+   
+          </ul>
+        </div>
+      </li>
+
+
+      <li class="nav-item">
+        <a class="nav-link" href="public-act">
+          <i class="mdi mdi-library-books  menu-icon"></i>
+          <span class="menu-title">Act And Order</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="public-contact">
+       
+--- title ---
+ JKDM HS Explorer <link rel="stylesheet" href="myvendor/datatable
