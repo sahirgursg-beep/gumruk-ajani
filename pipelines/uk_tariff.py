@@ -18,15 +18,19 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
-API = "https://www.trade-tariff.service.gov.uk/api/v2"
-SOURCE = "https://www.trade-tariff.service.gov.uk/"
+# TARIFF_SERVICE=xi reads the Northern Ireland service, which applies the EU Common Customs Tariff:
+# its third-country duty (measure type 103) is the EU's erga omnes rate. That run writes data/eu-tariff
+# and leaves VAT out (the XI VAT shown is UK VAT, not an EU rate).
+XI = os.environ.get("TARIFF_SERVICE") == "xi"
+API = "https://www.trade-tariff.service.gov.uk/" + ("xi/api/v2" if XI else "api/v2")
+SOURCE = "https://www.trade-tariff.service.gov.uk/" + ("xi/" if XI else "")
 LICENCE = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-OUT = Path(os.environ.get("UK_TARIFF_DIR", Path(__file__).resolve().parent.parent / "data" / "uk-tariff"))
+OUT = Path(os.environ.get("UK_TARIFF_DIR", Path(__file__).resolve().parent.parent / "data" / ("eu-tariff" if XI else "uk-tariff")))
 UA = "LoadAndDuty data pipeline (https://loadandduty.com/)"
 PAUSE = 0.25
 
 DUTY_TYPES = ("103", "105")  # third country duty, then non-preferential duty under authorised use
-VAT_TYPES = ("305",)
+VAT_TYPES = () if XI else ("305",)
 
 
 def get(url, tries=4):
@@ -123,6 +127,9 @@ def main():
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     fetched = old.get("fetched") if old.get("headings") == result else date.today().isoformat()
     doc = {"source": SOURCE, "licence": LICENCE, "fetched": fetched, "headings": result}
+    if XI:
+        doc["note"] = ("EU Common Customs Tariff third-country (erga omnes) duty, read from the UK Trade "
+                       "Tariff Northern Ireland (XI) service. Preferences, anti-dumping and VAT not included.")
     path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
     print(f"{len(result)} headings, {lines} commodity lines")
 

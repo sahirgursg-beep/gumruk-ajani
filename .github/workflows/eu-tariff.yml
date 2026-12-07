@@ -1,0 +1,41 @@
+name: EU tariff
+
+on:
+  schedule:
+    # EU tariff (via the XI service); refresh weekly.
+    - cron: "47 6 * * 4"
+  workflow_dispatch:
+  push:
+    paths:
+      - "pipelines/uk_tariff.py"
+      - ".github/workflows/eu-tariff.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+      - name: Fetch
+        run: TARIFF_SERVICE=xi python pipelines/uk_tariff.py
+      - name: Commit data
+        run: |
+          git config user.name "loadandduty-bot"
+          git config user.email "loadandduty-bot@users.noreply.github.com"
+          git add data/eu-tariff
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -qm "EU tariff update"
+          git pull -q --rebase
+          git push -q

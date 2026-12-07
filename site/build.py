@@ -431,11 +431,12 @@ def build():
     ifta.build(pages, page, intro, others, SRC.parent / "data" / "ifta")
     cpsc = pga.build(pages, page, intro, SRC.parent / "data")
     hts.build(pages, page, intro, others, SRC.parent / "hts", DIST, cpsc, uk_compare.load(SRC.parent / "data"))
-    # Turkish tariff (official Ministry of Trade files, re-shaped) for app.loadandduty.com
-    tr_file = SRC.parent / "data" / "tr-tariff" / "headings.json"
-    if tr_file.exists():
-        (DIST / "data" / "tr").mkdir(parents=True, exist_ok=True)
-        shutil.copy(tr_file, DIST / "data" / "tr" / "headings.json")
+    # Tariff files re-shaped from official sources, read by app.loadandduty.com
+    for key in ("tr", "eu", "ca", "uk"):
+        f = SRC.parent / "data" / f"{key}-tariff" / "headings.json"
+        if f.exists():
+            (DIST / "data" / key).mkdir(parents=True, exist_ok=True)
+            shutil.copy(f, DIST / "data" / key / "headings.json")
     guides.build(pages, page, intro, others)
     refund.build(pages, page, intro, others)
 
