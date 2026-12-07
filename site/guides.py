@@ -296,6 +296,51 @@ GUIDES = [
 <p>For products where İGV applies, a U.S. supplier is often competing against EU or Turkish suppliers who pay 25% to 40% less tax at the border. Where both the duty and İGV are zero, as for many machines and electronics, U.S. goods compete on price and lead time alone. Check the HTS heading page for your product before quoting: the five-market table shows the Turkish duty and İGV for each subheading.</p>
 """,
     },
+    {
+        "slug": "canada-counter-tariffs-us-goods",
+        "title": "Canada’s counter-tariffs on U.S. goods: what an exporter or importer pays now",
+        "short": "Canada counter-tariffs",
+        "desc": "The 15%, 25% and 50% surtaxes Canada applies to U.S.-origin goods since September 8, 2026, how they are calculated with GST, which goods are exempt, and the remission that can waive them.",
+        "tool": ("/hts-code-lookup/", "Look up the HTS code and Canada’s normal duty"),
+        "body": """
+<p>Canada charges an extra customs <b>surtax</b> on a list of goods that originate in the United States. It sits on top of the normal duty in the Customs Tariff, and it is the main reason a U.S. product can cost a Canadian buyer much more in 2026 than the same product from Mexico or Europe. This guide covers the rules as published by the Department of Finance and the Canada Border Services Agency (CBSA).</p>
+<h2>The orders in force</h2>
+<ul><li><b>United States Surtax Order (2026)</b>, in force since 12:01 a.m. on September 8, 2026. Surtax of 15% (Schedule 1), 25% (Schedule 2) or 50% (Schedule 3) of the value for duty, on about C$27.6 billion of U.S. imports. It answers the U.S. decision to apply a 50% tariff to the same value of Canadian goods, and the rates match the U.S. rates. Finance Canada names furniture, clothing and apparel among the 50% goods, and appliances, dairy such as cheese and some steel and aluminum derivative products among the 25% goods.</li>
+<li><b>United States Surtax Order (Steel and Aluminum 2025)</b>, in force since March 13, 2025 and restructured on September 8, 2026 into 25% and 50% tiers.</li>
+<li><b>United States Surtax Order (Motor Vehicles 2025)</b>, 25% since April 9, 2025, on U.S. vehicles that do not qualify under CUSMA and on the non-Canadian, non-Mexican content of those that do.</li></ul>
+<p>The broad 25% surtaxes from March 2025 on goods such as orange juice, wine, appliances and computers were removed on September 1, 2025. If you read about them, they are no longer charged; the 2026 list replaced them with a new one.</p>
+<h2>Which goods count as U.S. goods</h2>
+<p>The surtax follows country-of-origin marking rules, not where the goods were shipped from. A U.S.-made product shipped from a warehouse in another country still pays it. Goods that can be marked as made in Puerto Rico, Guam, the Northern Mariana Islands, American Samoa or the U.S. Virgin Islands are not covered. CBSA’s notice does not exempt goods that qualify under CUSMA: a duty-free CUSMA good can still owe the surtax.</p>
+<p>Low-value shipments are not exempt either. The surtax applies to courier and postal shipments under the de minimis thresholds and to goods brought in by travellers.</p>
+<h2>How it is calculated</h2>
+<p>The surtax is a percentage of the value for duty, added to any normal duty and anti-dumping duty. GST (5%) is then charged on the value for tax, which includes the surtax, so the surtax is taxed too. Provincial sales tax or HST is extra where it applies.</p>
+<div class="tablewrap"><table><thead><tr><th>Example (value for duty C$2,000)</th><th class="num">Duty</th><th class="num">Surtax</th><th class="num">GST 5%</th><th class="num">Total at the border</th></tr></thead><tbody>
+<tr><td>U.S.-made wooden table, CUSMA-qualifying, on the 50% list</td><td class="num">C$0</td><td class="num">C$1,000</td><td class="num">C$150</td><td class="num">C$1,150</td></tr>
+<tr><td>Same table made in Mexico</td><td class="num">C$0</td><td class="num">–</td><td class="num">C$100</td><td class="num">C$100</td></tr>
+<tr><td>U.S. good on the 25% list</td><td class="num">C$0</td><td class="num">C$500</td><td class="num">C$125</td><td class="num">C$625</td></tr></tbody></table></div>
+<p>Brokers declare the surtax on the Commercial Accounting Declaration with code 26186A (15%), 26186B (25%) or 26186C (50%).</p>
+<h2>Exemptions</h2>
+<ul><li>Goods that were already in transit to Canada on September 8, 2026, with proof such as a bill of lading.</li>
+<li>Most Chapter 98 and 99 goods, Canadian goods returned after export, goods repaired or altered abroad, non-resident baggage and goods under the Import for Re-Export Program.</li>
+<li>Where a good falls under both this order and the steel derivative goods surtax, only one surtax applies.</li></ul>
+<h2>Remission: when the surtax is waived or refunded</h2>
+<p>The <b>United States Surtax Remission Order (2025)</b> waives the surtax for some imports without an application (“horizontal remission”). Since November 9, 2026 it covers, until June 30, 2028, goods used by certain public health, public safety, national security and public education organizations, and non-steel goods used in manufacturing or processing, agricultural production, food and beverage packaging, and mining, quarrying or oil and gas extraction. Finance Canada is removing this relief for some goods made in Canada: certain trailers from December 1, 2026, and certain aluminum wire and extrusions and paperboard products from February 1, 2027.</p>
+<p>Importers outside these categories can ask Finance Canada for case-by-case remission, for example where an input cannot be sourced in Canada or from another country, or under a contract signed before the surtax. The CBSA Duties Relief and Duty Drawback programs can also relieve the surtax on goods that are processed and exported.</p>
+<h2>What to check before you ship</h2>
+<ol><li>Find the 10-digit Canadian tariff item. The first 6 digits match the U.S. HTS code; our <a href="/hts-code-lookup/">HTS pages</a> show Canada’s normal MFN duty next to the U.S. rate (the surtax is not included there).</li>
+<li>Look the item up in Finance Canada’s list of products subject to counter-tariffs from September 8, 2026, and note the schedule.</li>
+<li>Check whether the buyer’s use falls under horizontal remission, or whether a remission request is worth making.</li>
+<li>If the goods could be sourced from Mexico or another country, compare the landed cost; the surtax applies to U.S. origin only.</li></ol>
+<p>These measures change with the trade dispute. Check the date on Finance Canada’s list and CBSA’s notice before you quote a price.</p>
+""",
+        "sources": [("CBSA Customs Notice 26-23: United States Surtax Order (2026)", "https://www.cbsa-asfc.gc.ca/publications/cn-ad/cn26-23-eng.html"),
+                    ("Finance Canada: Countermeasures announced August 25, 2026", "https://www.canada.ca/en/department-finance/news/2026/08/canada-announces-targeted-countermeasures-and-substantive-support-for-workers-and-businesses-in-response-to-us-tariffs.html"),
+                    ("Finance Canada: List of U.S. products subject to counter-tariffs from September 8, 2026", "https://www.canada.ca/en/department-finance/news/2026/08/list-of-products-from-the-united-states-subject-to-counter-tariffs-effective-september-8-2026.html"),
+                    ("Canada Gazette Part II: United States Surtax Order (2026), SOR/2026-186", "https://gazette.gc.ca/rp-pr/p2/2026/2026-09-23/html/sor-dors186-eng.html"),
+                    ("Finance Canada: Tariff relief modified, November 9, 2026", "https://www.canada.ca/en/department-finance/news/2026/11/canada-modifies-tariff-relief-measures-to-better-support-workers-and-businesses.html"),
+                    ("Finance Canada: Tariff relief for importers of U.S. goods", "https://www.canada.ca/en/department-finance/programs/international-trade-finance-policy/canadas-tariff-responses/tariff-relief-canadian-importing-goods-us.html"),
+                    ("Finance Canada: Response to U.S. tariffs (archived page, removals of September 1, 2025)", "https://www.canada.ca/en/department-finance/programs/international-trade-finance-policy/canadas-response-us-tariffs.html")],
+    },
 ]
 
 
