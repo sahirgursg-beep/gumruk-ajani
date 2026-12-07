@@ -1,19 +1,15 @@
-"""Probe 39: Malaysia ezHS public tariff (PDK = Customs Duties Order)."""
-import re, urllib.request, pathlib, json, http.cookiejar
+"""Probe 40: Malaysia PDK table structure."""
+import re, urllib.request, pathlib, html as H
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"}
 out = pathlib.Path("probe"); out.mkdir(exist_ok=True)
 rep = []
-cj = http.cookiejar.CookieJar(); op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
-def get(u, t=180, data=None, hdr=None):
-    return op.open(urllib.request.Request(u, data=data, headers={**UA, **(hdr or {})}), timeout=t).read()
+def get(u, t=300):
+    return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t).read()
 home = get("https://ezhs.customs.gov.my/").decode("utf-8", "replace")
 link = re.search(r'href="(public-tariff\?tariff=UERL[^"]+)"', home).group(1).replace("&amp;", "&")
 h = get("https://ezhs.customs.gov.my/" + link).decode("utf-8", "replace")
-rep.append(f"page {len(h)}")
-rep.append(re.sub(r"\s+", " ", re.sub(r"<script.*?</script>", "", h, flags=re.S))[:3000])
-scripts = re.findall(r"<script[^>]*>(.*?)</script>", h, re.S)
-for s in scripts:
-    if re.search(r"ajax|url|DataTable", s):
-        rep.append("SCRIPT: " + re.sub(r"\s+", " ", s)[:3000])
-rep += ["L " + l for l in sorted(set(re.findall(r'(?:href|src)="([^"]+)"', h))) if re.search(r"xls|pdf|csv|download|tariff|ajax", l, re.I)][:30]
-(out / "p39.txt").write_text("\n".join(rep))
+i = h.find("<table"); rep.append(f"tables {h.count('<table')} rows {h.count('<tr')}")
+rep.append(h[i:i+4000])
+j = h.find("9403"); rep.append("--- 9403 ---"); rep.append(h[j-2000:j+3000])
+k = h.find("Perintah"); rep.append("--- title ---"); rep.append(re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", h[max(0,k-500):k+800]))))
+(out / "p40.txt").write_text("\n".join(rep))
