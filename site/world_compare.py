@@ -13,6 +13,7 @@ import re
 from html import escape as e
 from pathlib import Path
 
+SHORT = {"uk": "UK", "eu": "EU", "ca": "CA", "jp": "JP", "kr": "KR", "cn": "CN", "vn": "VN", "mx": "MX", "tr": "TR"}
 MARKETS = [("uk", "United Kingdom"), ("eu", "European Union"), ("ca", "Canada"), ("jp", "Japan"), ("kr", "South Korea"), ("cn", "China"), ("vn", "Vietnam"), ("mx", "Mexico"), ("tr", "Türkiye")]
 
 
@@ -94,7 +95,7 @@ def section(heading, us_by_hs6, docs):
     subs = sorted(set(us_by_hs6) | {h for c in cols.values() for h in c})
     if not subs:
         return ""
-    head = "".join(f"<th>{e(n)}</th>" for _, n in present)
+    head = "".join(f'<th><span class="lg">{e(n)}</span><abbr class="sm" title="{e(n)}">{SHORT[k]}</abbr></th>' for k, n in present)
     trs = ""
     for s in subs:
         cells = "".join(f'<td class="r">{e(cols[k].get(s, "–"))}</td>' for k, _ in present)
@@ -103,6 +104,6 @@ def section(heading, us_by_hs6, docs):
     return f"""<section style="padding-top:0"><div class="wrap">
 <h2>Import duty for heading {heading} in {len(present) + 1} markets</h2>
 <p>The normal (non-preferential) duty on the same goods in the United States and {len(present)} other markets, side by side for each 6-digit subheading. Where the lines in a subheading have different rates, the range is shown.</p>
-<div class="tablewrap"><table class="hts wc"><thead><tr><th>Subheading</th><th>United States</th>{head}</tr></thead><tbody>{trs}</tbody></table></div>
+<div class="tablewrap"><table class="hts wc"><thead><tr><th>Subheading</th><th><span class="lg">United States</span><abbr class="sm" title="United States">US</abbr></th>{head}</tr></thead><tbody>{trs}</tbody></table></div>
 <p class="note" style="margin-top:8px">United States: HTS general rate. United Kingdom: UK Global Tariff. European Union: Common Customs Tariff third-country duty. Canada: MFN tariff. Japan: rate for WTO members (WTO, temporary or general rate as applied). South Korea: lower of the basic and WTO rates. China: MFN or provisional rate, before additional tariffs on U.S. goods. Vietnam: preferential (MFN) import duty. Mexico: general import duty (IGI) for origins without a trade agreement. Türkiye: duty for “other countries” under the Import Regime Decree, plus the additional customs duty (İGV) where it applies. Trade agreements, preference programs, anti-dumping duties, Section 232/301 duties, surtaxes (such as <a href="/guides/canada-counter-tariffs-us-goods/">Canada’s counter-tariffs on U.S. goods</a>) and VAT are not included. Data as of: {dates}. Sources: USITC; UK Trade Tariff (OGL v3.0); CBSA; Japan Customs; Korea Customs Service (KOGL Type 1); Customs Tariff Commission of the State Council (China); Vietnam Customs (compiled tariff); LIGIE, Cámara de Diputados (Mexico); T.C. Ticaret Bakanlığı.</p>
 </div></section>"""
