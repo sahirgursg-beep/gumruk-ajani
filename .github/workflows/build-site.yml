@@ -8,7 +8,7 @@ on:
       - "data/**"
       - ".github/workflows/build-site.yml"
   workflow_run:
-    workflows: ["EIA diesel prices", "IFTA fuel tax rates", "CPSC HTS flags", "UK tariff", "TR tariff", "EU tariff", "CA tariff", "JP tariff", "CN tariff", "VN tariff", "MX tariff", "KR tariff", "BR tariff", "GCC tariff", "ZA tariff", "NZ tariff", "NO tariff", "LK tariff"]
+    workflows: ["EIA diesel prices", "IFTA fuel tax rates", "CPSC HTS flags", "UK tariff", "TR tariff", "EU tariff", "CA tariff", "JP tariff", "CN tariff", "VN tariff", "MX tariff", "KR tariff", "BR tariff", "GCC tariff", "ZA tariff", "NZ tariff", "NO tariff", "LK tariff", "CH tariff"]
     types: [completed]
   workflow_dispatch:
   schedule:

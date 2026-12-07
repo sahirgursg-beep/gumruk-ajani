@@ -23,6 +23,7 @@ MARKETS = [  # key, name, workflow file, expected days between checks
     ("br", "Brazil", "br-tariff.yml", 7), ("gcc", "Gulf Cooperation Council", "gcc-tariff.yml", 31),
     ("za", "Southern African Customs Union", "za-tariff.yml", 7), ("nz", "New Zealand", "nz-tariff.yml", 7),
     ("no", "Norway", "no-tariff.yml", 7), ("lk", "Sri Lanka", "lk-tariff.yml", 7),
+    ("ch", "Switzerland", "ch-tariff.yml", 7),
 ]
 
 

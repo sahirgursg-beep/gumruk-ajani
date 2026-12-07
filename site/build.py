@@ -439,7 +439,7 @@ def build():
     if (SRC.parent / "data" / "status.json").exists():  # feed status, read by app.loadandduty.com
         (DIST / "data").mkdir(parents=True, exist_ok=True)
         shutil.copy(SRC.parent / "data" / "status.json", DIST / "data" / "status.json")
-    for key in ("tr", "eu", "ca", "uk", "jp", "cn", "vn", "mx", "kr", "br", "gcc", "za", "nz", "no", "lk"):
+    for key in ("tr", "eu", "ca", "uk", "jp", "cn", "vn", "mx", "kr", "br", "gcc", "za", "nz", "no", "lk", "ch"):
         f = SRC.parent / "data" / f"{key}-tariff" / "headings.json"
         if f.exists():
             (DIST / "data" / key).mkdir(parents=True, exist_ok=True)
