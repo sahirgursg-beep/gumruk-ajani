@@ -1,0 +1,33 @@
+GET https://rulings.cbp.gov/api/search?term=9403.10&collection=ALL&pageSize=5&page=1&sortBy=RELEVANCE -> ERR HTTP Error 403: Forbidden
+
+GET https://rulings.cbp.gov/api/search?term=office%20desk&collection=ALL&pageSize=5&page=1&sortBy=DATE_DESC -> ERR HTTP Error 403: Forbidden
+
+GET https://rulings.cbp.gov/api/stat/lists -> 200 text/html 78044
+<!doctype html>
+<html lang="en" data-beasties-container>
+
+<head>
+  <meta charset="utf-8">
+
+  <title>Customs Rulings Online Search System (CROSS)</title>
+
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Customs Rulings Online Search System (CROSS) is a searchable database of CBP Customs rulings">
+
+  <meta property="og:title" content="Customs Rulings Online Search System (CROSS)">
+  <meta property="og:description" content="Customs Rulings Online Search System (CROSS) is a searchable database of CBP Customs rulings">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rulings.cbp.gov/">
+
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+  <script src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DHS&amp;subagency=CBP" id="_fed_an_ua_tag"></script>
+  
+<style>html{--mat-sys-on-surface:initial}html{--mat-option-selected-state-label-text-color:#3f51b5;--mat-option-label-text-color:rgba(0, 0, 0, .87);--mat-option-hover-state-layer-color:color-mix(in srgb, rgba(0, 0, 0, .87) 4%, transparent);--mat-option-focus-state-layer-color:color-mix(in srgb, rgba(0, 0, 0, .87) 12%, transparent);--mat-option-selected-state-layer-color:color-mix(in srgb, rgba(0, 0, 0, .87) 12%, transparent)}html{--mat-pseudo-checkbox-full-selected-icon-color:#ff4081;--mat-pseudo-checkbox-full-selected-checkmark-color:#fafafa;--mat-pseudo-checkbox-full-unselect
+GET https://rulings.cbp.gov/api/ruling/N338000 -> ERR HTTP Error 404: Not Found
+
+GET https://rulings.cbp.gov/api/search?term=*&collection=NY&pageSize=100&page=1&sortBy=DATE_DESC -> ERR HTTP Error 403: Forbidden
+
+GET https://rulings.cbp.gov/robots.txt -> ERR HTTP Error 404: Not Found
