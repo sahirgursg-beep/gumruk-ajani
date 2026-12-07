@@ -1,0 +1,153 @@
+!! https://bangladeshcustoms.gov.bd/trade_info/operating_center: URLError(TimeoutError('timed out'))
+== https://nbr.gov.bd/budget/tariff-schedule/bangladesh-customs 443568
+  https://nbr.gov.bd/budget/tariff-schedule/bangladesh-customs
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-01.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-011.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-02.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-021.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-03.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-031.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-04.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-041.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-05.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-051.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-06.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-061.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-07.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-071.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-08.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-081.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-09.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-091.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-10.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-101.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-102.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-103.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-104.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-105.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-106.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-11.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-111.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-1110.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-1111.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-1112.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-112.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-114.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-115.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-117.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-118.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-119.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-12.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-121.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-122.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-123.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-124.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-125.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-126.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-13.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-131.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-132.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-133.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-134.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-135.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-136.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-14.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-141.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-142.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-143.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-144.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-145.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-146.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-15.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-151.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-152.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-153.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-154.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-155.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-156.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-16.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-161.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-162.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-163.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-164.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-165.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-166.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-17.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-171.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-172.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-173.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-174.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-175.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-176.pdf
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-18.pdf
+  JS: frontend/images/sidebar_bg.jpg
+  JS: https://nbr.gov.bd/frontend/images/sidebar_bg.jpg
+  JS: https://nbr.gov.bd/frontend_controllers/budget_controller/tariff_schedule_by_year/bangladesh-customs
+  JS: https://nbr.gov.bd/frontend_controllers/budget_controller/tariff_schedule_by_year/bangladesh-customs
+!! https://bangladeshcustoms.gov.bd/trade_info/first_schedule: URLError(TimeoutError('timed out'))
+== openssl
+Connecting to 163.227.109.56
+depth=0 C=IN, ST=Delhi, O=Central Board of Indirect Taxes and Customs, CN=www.cbic.gov.in
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 C=IN, ST=Delhi, O=Central Board of Indirect Taxes and Customs, CN=www.cbic.gov.in
+verify error:num=21:unable to verify the first certificate
+verify return:1
+depth=0 C=IN, ST=Delhi, O=Central Board of Indirect Taxes and Customs, CN=www.cbic.gov.in
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C=IN, ST=Delhi, O=Central Board of Indirect Taxes and Customs, CN=www.cbic.gov.in
+   i:C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA OV R36
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Sep 16 00:00:00 2026 GMT; NotAfter: Apr  2 23:59:59 2027 GMT
+-----BEGIN CERTIFICATE-----
+MIIHLjCCBZagAwIBAgIRALnUwVcweOPpXscLf1+HxTUwDQYJKoZIhvcNAQELBQAw
+YDELMAkGA1UEBhMCR0IxGDAWBgNVBAoTD1NlY3RpZ28gTGltaXRlZDE3MDUGA1UE
+AxMuU2VjdGlnbyBQdWJsaWMgU2VydmVyIEF1dGhlbnRpY2F0aW9uIENBIE9WIFIz
+NjAeFw0yNjA5MTYwMDAwMDBaFw0yNzA0MDIyMzU5NTlaMG0xCzAJBgNVBAYTAklO
+MQ4wDAYDVQQIEwVEZWxoaTE0MDIGA1UEChMrQ2VudHJhbCBCb2FyZCBvZiBJbmRp
+cmVjdCBUYXhlcyBhbmQgQ3VzdG9tczEYMBYGA1UEAxMPd3d3LmNiaWMuZ292Lmlu
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwqGkTZT9vNR4HpCrY86r
+DNTqFt0ZiSi2Mp/lYJk7PFmWMJyaPHym9DYfNvYjqkllJ2AcckhCtdabK3WWA494
+RSum4QaMfNvO5fgfoE2vPernD+4ELA3NU8rQ3NDYE/vBX4/q3ZHegk/Bmm6cfc/W
+7H6R/togGkQ38M1bMYA6td9MDutxR1Tt9VE5JEGqFiWIL4RrLOGLXgNUadqUsAV2
+xPP4iP/LbM7zlnsGOxIIzyY0E7KJCK05g/FnGuS+/s2uEFkCsmcF6CyMEyP8IHmI
+L5AXkb4YbWwzg8NoTOUIomfeqqh2YPIONuF5m3yO6iQnJB1zoVujZjgfXPRJfueQ
+RQIDAQABo4IDVDCCA1AwHwYDVR0jBBgwFoAU42Z0u3BojSxdTg6mSo+bNyKcgpIw
+HQYDVR0OBBYEFKqLIZM+jvJOAae7cAcAWZlxnx3+MA4GA1UdDwEB/wQEAwIFoDAM
+BgNVHRMBAf8EAjAAMBMGA1UdJQQMMAoGCCsGAQUFBwMBMEoGA1UdIARDMEEwNQYM
+KwYBBAGyMQECAQMEMCUwIwYIKwYBBQUHAgEWF2h0dHBzOi8vc2VjdGlnby5jb20v
+Q1BTMAgGBmeBDAECAjBUBgNVHR8ETTBLMEmgR6BFhkNodHRwOi8vY3JsLnNlY3Rp
+Z28uY29tL1NlY3RpZ29QdWJsaWNTZXJ2ZXJBdXRoZW50aWNhdGlvbkNBT1ZSMzYu
+Y3JsMIGEBggrBgEFBQcBAQR4MHYwTwYIKwYBBQUHMAKGQ2h0dHA6Ly9jcnQuc2Vj
+dGlnby5jb20vU2VjdGlnb1B1YmxpY1NlcnZlckF1dGhlbnRpY2F0aW9uQ0FPVlIz
+Ni5jcnQwIwYIKwYBBQUHMAGGF2h0dHA6Ly9vY3NwLnNlY3RpZ28uY29tMCcGA1Ud
+EQQgMB6CD3d3dy5jYmljLmdvdi5pboILY2JpYy5nb3YuaW4wggGHBgorBgEEAdZ5
+AgQCBIIBdwSCAXMBcQB3AByfaCzp+vBFaVD4G5aKh93bMhDYTObIsuOCUkrEz1mf
+AAABoKiIE64AAAQDAEgwRgIhALYzpV1Ri0Xeo0c2F3pGmKrrmth/v8I5W8izOYVT
+MHmqAiEAx+4t0FD/aFGDB0u5VB4jFmptjTK2P96X4Pcv73JRvhcAdgBgTJqven93
+XwHUBvySDciZ6wscffjJUhv6+hd3O5eLyQAAAaCoiBRuAAAEAwBHMEUCIQCoAjHo
+Nf1EYtClMJcowhL7kYuC/12q9IP1ZwUlegdqqQIgGLy39GiU/HhjQlWwNIr+M4Cr
+BjnFcrRpJvnfEEmenWoAfgCigQAYc04Xbh1H4JVA84G6VGaXzWOoQ1BxbrgJTtrx
+DQAAAaCoiBTVAAgAAAUADZ1LdgQDAEcwRQIhALLOjXoSjGMmXPcB6ncdWeKkP9Mf
+Rp+ff+4ihVHwRqTKAiAUOy0+/mihctQjvg2sKTCeAkdBS6OH7aabMMFlHZS9HjAN
+BgkqhkiG9w0BAQsFAAOCAYEAL2lVvvQemoCxputoz6VBiBu5XPtEMq7Vv6NpWIZF
+enVz8TrqDTbGUiZLzM5Xy5jjafxZ6/IZNU+ARFk67QTRfqVlpIQe5KzrEI8I25cY
+LZHjm1YsiFpWXKBMnLlyoynQ9+Dbo5hf55ZFeGKX3F5T/sZEOEu39TV1EgTI5swk
+YY5AWVZcLPvhB4in1tvchxZ6gVFtwlRfzziZtABxRKubAJkxwNCq0ngRT39Fq/HZ
+EK8TsreHrYfor5yJwr3pcwovm6P2eRsvHohzPT1RSnC0aXVuYXu6za5uDIUxax3l
+FXfD/4FVsK/q1IPlzhzLCECIHaWWgr3BbKA92iG2guTVI5NYFuFQP1d+MLXBdlaX
+NyYfqmigCzZqRlgb1gT5C92DSF6zhWscdyOog19Vx7NK7aeaMYzQKZlZgkHjwpWc
+ZeUtPD+Y+QB64Nqyseaf6BX7ZYEe4VaWn5R8BoPPYvHfJh5q+JszcPm9KO1i+Av0
+mniJjUgqJVxyP9SIlsSnBGD7
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=C=IN, ST=Delhi, O=Central Board of Indirect Taxes and Customs, CN=www.cbic.gov.in
+
+== AIA
+            Authority Information Access: 
+                CA Issuers - URI:http://crt.sectigo.com/SectigoPublicServerAuthenticationCAOVR36.crt
+                OCSP - URI:http://ocsp.sectigo.com
