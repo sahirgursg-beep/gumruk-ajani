@@ -1,0 +1,110 @@
+JP folders: 2026_04_01 2026_07_09 2026_08_01 2026_08_08 2026_10_31 2026_12_03
+JP e_94 295516 chars
+rows 122
+Top > Japan's Tariff Schedule ( Statistical Code for Import ) > Japan's Tariff Schedule as of December 3 2026 >
+SECTION XX MISCELLANEOUS MANUFACTURED ARTICLES | 
+Chapter 94 Furniture; bedding, mattresses, mattress supports, cushions and similar stuffed furnishings; lamps and lighting fittings, not elsewhere specified or included; illuminated signs, illuminated name-plates and the like; prefabricated buildings. | 
+ | Click on "Print Mode" to adjust a display for printing.
+2026.12.3 Click here for a list of other relevant laws and ordinances referred to by Customs
+Statistical code | Description | Tariff rate | Tariff rate (EPA) | Tariff rate | Unit | Law
+H.S.code |  | General | Temporary | WTO | GSP | LDC | Singapore | Mexico | Malaysia | Chile | Thailand | Indonesia | Brunei | ASEAN | Philippines | Switzerland | Viet Nam | India | Peru | Australia | Mongolia | CPTPP | EU | UK | ASEAN/Australia/New Zealand(RCEP) | China (RCEP) | Korea (RCEP) | JP-US
+94.01 |  | Seats (other than those of heading 94.02), whether or not convertible into beds, and parts thereof |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+9401.10 | 000 | Seats of a kind used for aircraft | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9401.20 | 000 | Seats of a kind used for motor vehicles | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ |  | Swivel seats with variable height adjustment : |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+9401.31 |  | Of wood |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ | 010 | 1 Covered with leather | 4.3% |  | Free | Free |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ | 090 | 2 Other | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9401.39 |  | Other |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ | 010 | 1 Covered with leather | 4.3% |  | Free | Free |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ | 090 | 2 Other | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ |  | Seats other than garden seats or camping equipment, convertible into beds |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+9401.41 |  | Of wood |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ | 010 | 1 Covered with leather | 3.8% |  | Free | Free |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ | 090 | 2 Other | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9401.49 |  | Other |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ | 010 | 1 Covered with leather | 3.8% |  | Free | Free |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ | 090 | 2 Other | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ |  | Seats of cane, osier, bamboo or similar materials : |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+9401.52 | 000 | Of bamboo | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9401.53 | 000 | Of rattan | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9401.59 | 000 | Other | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ |  | Other seats, with wooden frames : |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+9401.61 |  | Upholstered | Free |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ | 010 | - Covered with leather |  |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ | 020 | - Other |  |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9401.69 | 000 | Other | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ |  | Other seats, with metal frames : |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+9401.71 |  | Upholstered |  |  | Free |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ | 010 | 1 Covered with leather | 3.8% |  |  | Free |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ | 090 | 2 Other | Free |  |  |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9401.79 |  | Other |  |  | Free |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ | 010 | 1 Covered with leather | 3.8% |  |  | Free |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ | 090 | 2 Other | Free |  |  |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9401.80 |  | Other seats |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ | 010 | 1 Covered with leather | 3.8% |  | Free | Free |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ | 090 | 2 Other | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+ |  | Parts : |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+9401.91 | 000 | Of wood | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  |  | KG | 
+9401.99 |  | Other |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  | 1 Of leather | 3.8% |  | (3.8%) |  | Free |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ | 021 | - Of a kind use for the motor vehicles |  |  |  |  |  |  | Free | Free | Free | Free | Free |  | Free | Free | Free | Free | Free | Free | Free |  | 0.6% | 0.7% | 0.7% | 2.4% | 2.7% |  |  |  | KG | 
+ | 029 | - Other |  |  |  |  |  |  | Free | Free | Free | Free | Free |  | Free | Free | Free | Free | Free | Free | Free |  | 0.6% | 0.7% | 0.7% | 2.4% | 2.4% |  |  |  | KG | 
+ | 090 | 2 Other | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  |  | KG | 
+94.02 |  | Medical, surgical, dental or veterinary furniture (for example, operating tables, examination tables, hospital beds with mechanical fittings, dentists' chairs); barbers' chairs and similar chairs, having rotating as well as both reclining and elevating movements; parts of the foregoing ar
+9402.10 | 000 | Dentists', barbers' or similar chairs and parts thereof | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  |  | KG | PA
+9402.90 | 000 | Other | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  |  | KG | PA
+94.03 |  | Other furniture and parts thereof |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+9403.10 | 000 | Metal furniture of a kind used in offices | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9403.20 | 000 | Other metal furniture | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9403.30 | 000 | Wooden furniture of a kind used in offices | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9403.40 | 000 | Wooden furniture of a kind used in the kitchen | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9403.50 | 000 | Wooden furniture of a kind used in the bedroom | Free |  | (Free) |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | NO | KG | 
+9403.60 |  | Other wooden furniture | Free |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+RAW sample: 9403.10</td>
+<td class="shell_var1_HSCODE" style="vertical-align: top;">000</td>
+<td class="shell_var1_ITEM_NAME" style="vertical-align:top;padding-left:1em;">
+Metal furniture of a kind used in offices
+</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;"></td>
+<td width="132px" style="vertical-align:top; text-align:center;">(Free)</td>
+<td width="132px" style="vertical-align:top; text-align:center;"></td>
+<td width="132px" style="vertical-align:top; text-align:center;"></td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;"></td>
+<td width="132px" style="vertical-align:top; text-align:center;">NO</td>
+<td width="132px" style="vertical-align:top; text-align:center;">KG</td>
+<td width="61px" style="text-align:center;vertical-align:top;"></td>
+</tr>
+<tr name="odd">
+<td class="shell_var1_CSTNO" style="vertical-align: top; text-align: right;">9403.20</td>
+<td class="shell_var1_HSCODE" style="vertical-align: top;">000</td>
+<td class="shell_var1_ITEM_NAME" style="vertical-align:top;padding-left:1em;">
+Other metal furniture
+</td>
+<td width="132px" style="vertical-align:top; text-align:center;">Free</td>
+<td width="132px" style="vertical-align:top; text-align:center;"></td>
+<td width="132px" style="vertical-align:top; text-align:center;">(Free)</td>
+<td width="
+CN pdf 70026277 bytes head b'%PDF-1.7'
