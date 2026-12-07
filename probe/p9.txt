@@ -1,0 +1,13 @@
+GET https://www.data.go.kr/data/15049722/fileData.do -> 200 text/html;charset=UTF-8 None 169041
+  ctx: (); return; } if (fn_compareCaptCha('captchaCmm')) { $.ajax({ url: '/cmm/cmm/check-reset.json', type: 'POST', dataType: 'json', data: { atchFileId: $('#limitAtchFileId').val(), fileDetailSn: $('#limitFileDetailSn').val() }, success: function(res) { if (res.success) { alert("인증이 완료되었습니다. 다시 다운로드 시
+ids 
+GET https://trungtamwto.vn/chuyen-de/31581-bieu-thue-xuat-nhap-khau-viet-nam-nam-2026 -> 200 text/html; charset=utf-8 None 35728
+VN ctx: hống ch&iacute;nh s&aacute;ch quản l&yacute; mặt h&agrave;ng theo m&atilde; HS của Ch&iacute;nh phủ v&agrave; c&aacute;c Bộ, ng&agrave;nh, được sắp xếp khoa học, thuận tiện cho tra cứu (~100 loại ch&iacute;nh s&aacute;ch li&ecirc;n quan đến ~8.000 m&atilde; HS).</p>
+
+<p style="text-align:justify">LINK FILE BIỂU THUẾ XNK 2026:&nbsp;<a href="https://docs.google.com/spreadsheets/d/1xw13gLDwE5Syf3QMxj3u86vrjsSfNraJ/edit?usp=sharing&amp;ouid=108266849705774775422&amp;rtpof=true&amp;sd=true" target="_blank">BIEU THUE XNK 2026</a></p>
+
+<p style="text-align:justify">Lưu &yacute;:</p>
+
+<p style="text-align:justify">- To&agrave;n bộ dữ liệu được tổng hợp từ c&aacute;c văn bản quy phạm ph&aacute;p luật hiện h&agrave;nh (nguồn Thư viện Ph&aacute;p luật), mang t&iacute;nh hỗ trợ tra cứu, kh&ocirc;ng thay thế văn bản ph&aacute;p luật gốc.</p>
+
+<p style="text-align:justify">-&nbsp;Ri&ecirc;ng đối với biểu thuế GTGT, do chưa c&oacute; nguồn tham chiếu trực tiếp theo m&atilde; HS, dữ liệu được tổng hợp tr&ecirc;n cơ sở Nghị định số 174/2025/NĐ-CP, kết hợp tham chiếu dữ liệu c&aacute;c năm trư
