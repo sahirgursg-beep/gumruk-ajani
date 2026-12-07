@@ -173,6 +173,9 @@ def main():
     known = {n for typ, n, _, _ in structure if typ == "TN8"}
     print(f"structure {wb.sheetnames}: {len(known)} numbers; rated but not in structure: {len(set(rates) - known)}")
     heads = build(structure, rates)
+    tn4 = [n for typ, n, _, _ in structure if typ == "TN4"]
+    gone = [n for n in tn4 if n.replace(".", "") not in heads]
+    print(f"structure headings {len(tn4)}, without rated lines {len(gone)}: {gone[:60]}")
     lines = sum(len(v["lines"]) for v in heads.values())
     stamps = [as_date(s) for s in sheets if as_date(s)]
     updated = max(stamps).isoformat() if stamps else ""
