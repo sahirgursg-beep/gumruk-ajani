@@ -1,0 +1,34 @@
+GET https://www.data.go.kr/data/15049722/fileData.do -> 200 text/html;charset=UTF-8 169041
+  link /cmm/cmm/check-reset.json
+  link /cmm/cmm/checkbox-util.js
+  link /cmm/cmm/file-category-util.js
+  link /cmm/cmm/loading.js
+  link /cmm/cmm/script_cmmFunction.js
+  link /cmm/cmm/script_cmmPopup.js
+  link /cmm/cmm/script_codeSetting.js
+  link /cmm/cmm/script_formUtil.js
+  link /cmm/cmm/script_numberUtil.js
+  link /cmm/cmm/script_openSourceSetting.js
+  link /cmm/cmm/script_sessionExtend.js
+  link /cmm/cmm/script_stringUtil.js
+  link /cmm/cmm/script_voiceCaptcha.js
+  link /cmm/cmm/selectForBreadCrumbMenu.json
+  link atchFileId:
+  link fileDetailSn:
+ 관세청_HS부호_20260101 | 공공데이터포털 {"@context":"https://schema.org","@type":"Dataset","name":"관세청_HS부호","alternateName":"관세청_HS부호_20260101","description":"우리나라의 2026년 기준 HS부호 데이터로서 HS부호에 따른 한글품목명, 영문품목명, 수입성질코드, 수출성질코드, 수량단위코드, 중량단위코드, 성질통합분류코드, 성질통합분류코드명 등의 데이터를 제공합니다. HS코드는 세계관세기구(WCO)가 중심이 되어 체결한 HS 협약에 의하여 상품별로 부여한 코드로써 관세율, 수출입요령, 간이정액환급액 등과 밀접한 관련이 있습니다. 특히 FTA와의 관계에서는 HS Code별로 협정관세율과 원산지 결정기준을 정하고 있기 때문에 무역계약에 앞서 수출입물품이 협정관세 적용대상인지, 원산지 결정기준은 무엇인지를 확인하여야 합니다. 이러한 사항을 모두 확인하기 위해서는 먼저 물품의 품목번호가 결정되어야 합니다.","url":"https://www.data.go.kr/data/15049722/fileData.do","identifier":"15049722","inLanguage":"ko","keywords":"HSK 코드,HS 단위,HS품명,수출성질코드,수입성질코드,성질통합분류코드","license":{"name":"공공저작물 : 출처표시 (제 1유형)","url":"https://www.kogl.or.kr/info/licenseType1.do","@type":"CreativeWork"},"isAccessibleForFree":true,"dateCreated":"2026-01-02","dateModified":"2026-09-29","datePublished":"2026-01-02","creator":{"name":"관세청","contactPoint":{"contactType":"데이터담당관","telephone":"+82-42-481-7985","@type":"ContactPoint"},"@type":"Organization"},"spatialCoverage":"대한민국","temporalCoverage":"2026년","encodingFormat":"XLSX","includedInDataCatalog":{"name":"공공데이터포털","url":"https://www.data.go.kr","@id":"https://www.data.go.kr/#datacatalog","@type":"DataCatalog"},"additionalProperty":[{"name":"분류체계","value":"산업·통상·중소기업 - 무역및투자유치","@type":"PropertyValue"},{"name":"업데이트 주기","value":"연간","@type":"PropertyValue"},{"name":"보유근거","value":"관세법 제84조","@type":"PropertyValue"}]} .index-text a {display: inline-block;wid
+GET https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=9403601000 -> 200 text/html; charset=UTF-8 10089
+<table class="tbl_st"> <caption> 수출세율 조회 </caption> <colgroup> <col style="width:15%;"> <col style="width:20%;"> <col style="width:15%;"> <col style="width:25%;"> <col style="width:25%;"> </colgroup> <thead> <tr> <th scope="col">관세율구분부호 Tariff rate classification Code</th> <th scope="col">관세율구분명 Tariff rate classification</th> <th scope="col">세율 Tariff</th> <th scope="col">적용시작일자 Start date</th> <th scope="col">적용종료일자 End date</th> </tr> </thead> <tbody> <tr> <td>A</td> <td>기본세율 </td> <td>8 </td> <td>2022-01-01 </td> <td>2022-12-31 </td> </tr> <tr> <td>A</td> <td>기본세율 </td> <td>8 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>A</td> <td>기본세율 </td> <td>8 </td> <td>2024-01-01 </td> <td>2024-12-31 </td> </tr> <tr> <td>A</td> <td>기본세율 </td> <td>8 </td> <td>2023-01-01 </td> <td>2023-12-31 </td> </tr> <tr> <td>C</td> <td>WTO협정세율 </td> <td>0 </td> <td>2023-01-01 </td> <td>2023-12-31 </td> </tr> <tr> <td>C</td> <td>WTO협정세율 </td> <td>0 </td> <td>2022-01-01 </td> <td>2022-12-31 </td> </tr> <tr> <td>C</td> <td>WTO협정세율 </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>C</td> <td>WTO협정세율 </td> <td>0 </td> <td>2024-01-01 </td> <td>2024-12-31 </td> </tr> <tr> <td>FAS1</td> <td>한ㆍ아세안 FTA협정세율(선택1) </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>FAU1</td> <td>한ㆍ호주 FTA협정세율(선택1) </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>FCA1</td> <td>한ㆍ캐나다 FTA협정세율(선택1) </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>FCECR1</td> <td>한ㆍ중미 FTA협정세율_코스타리카(선택1) </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>FCEHN1</td> <td>한ㆍ중미 FTA협정세율_온두라스(선택1) </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>FCENI1</td> <td>한ㆍ중미 FTA협정세율_니카라과(선택1) </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>FCEPA1</td> <td>한ㆍ중미 FTA협정세율_파나마(선택1) </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>FCESV1</td> <td>한ㆍ중미 FTA협정세율_엘살바도르(선택1) </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>FCL1</td> <td>한ㆍ칠레FTA협정세율(선택1) </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>FCN1</td> <td>한ㆍ중국 FTA협정세율(선택1) </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>FCO1</td> <td>한ㆍ콜롬비아FTA협정세율(선택1) </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>FEF1</td> <td>한ㆍEFTA FTA협정세율(선택1) </td> <td>0 </td> <td>2025-01-01 </td> <td>2025-12-31 </td> </tr> <tr> <td>FEU1</td> <td>한ㆍEU FTA협정세율(선택1) </td> <td>0 </td> 
+GET https://trungtamwto.vn/chuyen-de/31581-bieu-thue-xuat-nhap-khau-viet-nam-nam-2026 -> 200 text/html; charset=utf-8 35728
+  vlink /chuyen-de/22620-bieu-thue-xuat-nhap-khau-viet-nam-nam-2023
+  vlink /chuyen-de/23960-bieu-thue-xuat-nhap-khau-viet-nam-cap-nhat-thang-072023
+  vlink /chuyen-de/25297-bieu-thue-xuat-nhap-khau-viet-nam-nam-2024
+  vlink /chuyen-de/31582-bieu-thue-xuat-nhap-khau-viet-nam-nam-2025
+  vlink /thong-ke/447-cac-bieu-thue-xnk-hien-hanh/1
+  vlink https://trungtamwto.vn/chuyen-de/14729-bieu-thue-xuat-nhap-khau-viet-nam-nam-2020
+  vlink https://trungtamwto.vn/chuyen-de/17056-bieu-thue-xuat-nhap-khau-viet-nam-nam-2021
+  vlink https://trungtamwto.vn/chuyen-de/19862-bieu-thue-xuat-nhap-khau-viet-nam-nam-2022
+  vlink https://trungtamwto.vn/chuyen-de/22620-bieu-thue-xuat-nhap-khau-viet-nam-nam-2023
+  vlink https://trungtamwto.vn/chuyen-de/23960-bieu-thue-xuat-nhap-khau-viet-nam-cap-nhat-thang-072023
+  vlink https://trungtamwto.vn/chuyen-de/25297-bieu-thue-xuat-nhap-khau-viet-nam-nam-2024
+  vlink https://trungtamwto.vn/chuyen-de/31581-bieu-thue-xuat-nhap-khau-viet-nam-nam-2026
+  vlink https://trungtamwto.vn/chuyen-de/31582-bieu-thue-xuat-nhap-khau-viet-nam-nam-2025
