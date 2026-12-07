@@ -6,7 +6,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipelines"))
 import no_tariff as t  # noqa: E402
 
-TREE = {"sections": [{"chapters": [{"divisions": [{"type": "heading", "id": "0809", "description": "Apricots, cherries.",
+TREE = {"sections": [{"chapters": [{"divisions": [{"type": "subchapter", "id": "28.00", "headings": [
+         {"type": "heading", "id": "2801", "description": "Fluorine.", "divisions": [{"type": "commodity", "id": "28011000", "item": " Chlorine "}]}]},
+         {"type": "heading", "id": "0809", "description": "Apricots, cherries.",
          "divisions": [{"type": "subsubheading", "description": " Plums : ", "divisions": [
              {"type": "commodity", "id": "08094031", "item": " From 21 August to 10 October "},
              {"type": "commodity", "id": "08094060", "item": " Sloes "}]}]}]}]}]}
@@ -20,6 +22,7 @@ class NoTest(unittest.TestCase):
     def test_walk_and_rates(self):
         h = t.walk(TREE)
         self.assertEqual(h["0809"]["desc"], "Apricots, cherries.")
+        self.assertEqual(h["2801"]["lines"][0]["code"], "2801.10.00")
         self.assertEqual(t.apply_rates(h, RATES, date(2026, 12, 7)), 1)
         a, b = h["0809"]["lines"]
         self.assertEqual((a["code"], a["desc"], a["path"], a["rate"], a["duty"]),

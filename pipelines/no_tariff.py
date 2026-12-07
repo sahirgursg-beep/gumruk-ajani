@@ -46,7 +46,7 @@ def walk(tree):
     out = {}
 
     def rec(node, head, path):
-        for d in node.get("divisions", []):
+        for d in node.get("divisions", []) + node.get("headings", []):  # sub-chapters keep headings apart
             t = d.get("type")
             if t == "heading":
                 h = d["id"]
