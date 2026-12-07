@@ -1,0 +1,35 @@
+== https://www.kra.go.ke/component/search/common 109374
+  /images/Corporate_Website_Terms_Conditions.pdf
+  /images/KRA_WEBSITE_PRIVACY_POLICY_2018.pdf
+  /images/publications/APPROVED-MEASURES-ON-IMPORT-DUTY-RATES-IN-THE-EAC-COMMON-EXTERNAL-TARIFF.pdf
+  /images/publications/CET-2022-version-June-2023.pdf
+  /images/publications/CET-2022-version-June-23--050724.pdf
+  /images/publications/Common-Reporting-Standards-Regulations---December-2021.pdf
+  /images/publications/Draft-Tax-Procedures-Common-Reporting-Standard-Regulations-2026.pdf
+  /images/publications/EAC-Gazette-No.-11-of-30th-June-2023.pdf
+  /images/publications/EAC_Common_External_Tarriff_2017.pdf
+  /images/publications/Legal-Notice-No.-1-of-2023.pdf
+  /images/publications/cet-2022-version-feb-25.pdf
+  https://kra.go.ke/images/publications/The-9th-Corporate-Plan.pdf
+  https://www.kra.go.ke/images/publications/KRA-Information-Security-Policy.pdf
+== https://www.kra.go.ke/component/search/?searchword=common%20external%20tariff 107132
+  /images/Corporate_Website_Terms_Conditions.pdf
+  /images/KRA_WEBSITE_PRIVACY_POLICY_2018.pdf
+  /images/publications/APPROVED-MEASURES-ON-IMPORT-DUTY-RATES-IN-THE-EAC-COMMON-EXTERNAL-TARIFF.pdf
+  /images/publications/CET-2022-version-June-2023.pdf
+  /images/publications/CET-2022-version-June-23--050724.pdf
+  /images/publications/EAC-Gazette-No.-11-of-30th-June-2023.pdf
+  /images/publications/Legal-Notice-No.-1-of-2023.pdf
+  /news-center/public-notices/1733-implementation-of-the-2022-harmonized-system-the-2022-east-african-community-common-external-tariff
+  /sw/component/search/?searchword=common%20external%20tariff
+  https://kra.go.ke/images/publications/The-9th-Corporate-Plan.pdf
+  https://www.kra.go.ke/component/search/?searchword=common%20external%20tariff
+  https://www.kra.go.ke/component/search/?searchword=common%20external%20tariff&amp;format=opensearch
+  https://www.kra.go.ke/images/publications/KRA-Information-Security-Policy.pdf
+== https://ecotis.ecowas.int/?p=24111 49172
+  https://ecotis.ecowas.int/policy-development/common-external-tariff-cet/
+  https://ecotis.ecowas.int/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fecotis.ecowas.int%2Fpolicy-development%2Fcommon-external-tariff-cet%2F
+  https://ecotis.ecowas.int/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fecotis.ecowas.int%2Fpolicy-development%2Fcommon-external-tariff-cet%2F&#038;format=xml
+== https://ecotis.ecowas.int/ 45955
+  https://ecotis.ecowas.int/policy-development/common-external-tariff-cet/
+eac: 8490618 bytes, 1681409 chars
