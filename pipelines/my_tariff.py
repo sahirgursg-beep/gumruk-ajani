@@ -49,7 +49,7 @@ def duty_number(rate):
 
 def parse(page):
     tbody = page[page.find("<tbody"):]
-    out, path = {}, []
+    out, path, cur = {}, [], None
     for row in ROW.findall(tbody):
         cells = [text(c) for c in CELL.findall(row)]
         if len(cells) < 6:
@@ -63,14 +63,16 @@ def parse(page):
         lvl = dashes.count("-")
         clean = desc[len(dashes):].strip().rstrip(":").strip()
         h = out.setdefault(h4, {"desc": "", "lines": []})
-        if not r["sub"] and not r["item"]:
-            if lvl == 0:
-                h["desc"], path = clean.rstrip("."), []
+        if h4 != cur:  # a new heading: its first row without a tariff number is the heading text
+            cur, path = h4, []
+            if not r["item"] and not r["sub"]:
+                h["desc"] = clean.rstrip(".")
+                continue
+        if not r["item"] or not (r["rate"] or r["sst"]):
+            if lvl == 0 and not r["sub"] and not h["desc"]:
+                h["desc"] = clean.rstrip(".")
             else:
                 path = [p for p in path if p[0] < lvl] + [(lvl, clean)]
-            continue
-        if not r["item"] or not (r["rate"] or r["sst"]):
-            path = [p for p in path if p[0] < lvl] + [(lvl, clean)]
             continue
         digits = h4 + re.sub(r"\D", "", r["sub"]).ljust(2, "0") + re.sub(r"\D", "", r["item"]).ljust(4, "0")
         ln = {"code": f"{digits[:4]}.{digits[4:6]}.{digits[6:8]}.{digits[8:10]}", "desc": clean,
