@@ -1,0 +1,82 @@
+== https://finder.tariffcommission.gov.ph/ 19119
+  L /search-by-code
+  L /search-by-country
+  L https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js
+  L https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js
+  L https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js
+  L https://cdn.jsdelivr.net/npm/xlsx-style@0.8.13/dist/xlsx.full.min.js
+  L https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js
+  L https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.1/html2pdf.bundle.min.js
+  L https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js
+  L https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js
+  L https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/css/selectize.bootstrap3.min.css
+  L https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/js/standalone/selectize.min.js
+  L https://cdnjs.cloudflare.com/ajax/libs/simplePagination.js/1.6/jquery.simplePagination.js
+  L https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/shim.min.js
+  L https://finder.tariffcommission.gov.ph/css/bootstrap.css
+  L https://finder.tariffcommission.gov.ph/css/bootstrap.css.min
+  L https://finder.tariffcommission.gov.ph/css/custom.css
+  L https://finder.tariffcommission.gov.ph/css/jqvmap.css
+  L https://finder.tariffcommission.gov.ph/images/COMBINED_RP-TC_LOGO_white_BP.png
+  L https://finder.tariffcommission.gov.ph/images/PTF01.png
+  L https://finder.tariffcommission.gov.ph/images/globe01_Search by Code.png
+  L https://finder.tariffcommission.gov.ph/images/globe01_Search by Country.png
+  L https://finder.tariffcommission.gov.ph/images/govph-seal-mono-footer.png
+  L https://finder.tariffcommission.gov.ph/images/seal-govph-old.png
+  L https://finder.tariffcommission.gov.ph/js/app.js
+  L https://finder.tariffcommission.gov.ph/js/bootstrap.min.js
+  L https://finder.tariffcommission.gov.ph/js/jquery.vmap.js
+  L https://finder.tariffcommission.gov.ph/js/jquery.vmap.world.js
+  L https://finder.tariffcommission.gov.ph/js/jquery.vmap.world_mill.js
+  L https://finder.tariffcommission.gov.ph/js/pagination.min.js
+  U https://fonts.googleapis.com/css2?family=Montserrat&display=swap
+  U https://fonts.googleapis.com/css2?family=Noto+Serif&display=swap
+  JS https://finder.tariffcommission.gov.ph/js/pagination.min.js 14983: []
+  JS https://finder.tariffcommission.gov.ph/js/xlsx.bundle.js 424554: []
+  JS https://finder.tariffcommission.gov.ph/js/app.js 318589: ['ajax', 'search-component', 'searchInput']
+== https://ezhs.customs.gov.my/ 17592
+  L assets/js/settings.js
+  L assets/vendors/jquery-bar-rating/jquery.barrating.min.js
+  L assets/vendors/js/vendor.bundle.base.js
+  L https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js
+  L https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js
+  L https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js
+  L https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js
+  L https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js
+  L https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js
+  L myvendor/datatable/jquery.dataTables.min.js
+  L myvendor/jquery-3.6.0.min.js
+  L public-tariff?tariff=Q1BUUFBWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=36f05e84d047d7918efa2f9125f2a6a3
+  L public-tariff?tariff=QUFOWkZUQVZGU0hzZTM1NUFtZTIwMjYwMzA4MTI=&km=c605550d58e7cf02093a60a2d1733dee
+  L public-tariff?tariff=QUNGVEFWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=0aa81f90a3b0f8876c72c619fbff0dc9
+  L public-tariff?tariff=QUhLRlRBVkZTSHNlMzU1QW1lMjAyNjAzMDgxMg==&km=259935ff37a34956769227eb3d0ea183
+  L public-tariff?tariff=QUhUTlZGU0hzZTM1NUFtZTIwMjYwMzA4MTI=&km=c2a35b205737aa329ad9a4427dbab637
+  L public-tariff?tariff=QUlOREZUQVZGU0hzZTM1NUFtZTIwMjYwMzA4MTI=&km=2a1356fbb802e5162c9b8ca6659b43b3
+  L public-tariff?tariff=QUpDRVBWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=5e3a8b0f4f89967eea903b8ee1c3c4b0
+  L public-tariff?tariff=QUtGVEFWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=268c1aeb0b3af5ba78729562e79ba5dd
+  L public-tariff?tariff=RDhQVEFWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=60f24e94034162bb407b77d0a4cd5897
+  L public-tariff?tariff=TU5aRlRBVkZTSHNlMzU1QW1lMjAyNjAzMDgxMg==&km=008eb6755dfce422322282dfe5905623
+  L public-tariff?tariff=TUFGVEFWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=9cd594fe9c22b4caa5c2b0a669303ed6
+  L public-tariff?tariff=TUNGVEFWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=bed08cf5a66a1d1f72fabce7f6d0d60e
+  L public-tariff?tariff=TUlDRUNBVkZTSHNlMzU1QW1lMjAyNjAzMDgxMg==&km=b2b17b4fb44161c581ce76162ec0171a
+  L public-tariff?tariff=TVBDRVBBVkZTSHNlMzU1QW1lMjAyNjAzMDgxMg==&km=8b0db8a7a619112a3c918d2aee7fbe95
+  L public-tariff?tariff=TVRGVEFWRlNIc2UzNTVBbWUyMDI2MDMwODEy&km=daad2bd4650d10aadfe1aaa33da68821
+  L public-tariff?tariff=TVlVQUVDRVBBVkZTSHNlMzU1QW1lMjAyNjAzMDgxMg==&km=c93b796f11c31c0169224f541e78471c
+  L public-tariff?tariff=UERLVkZTSHNlMzU1QW1lMjAyNjAzMDgxMg==&km=86600eded4161a6bd28cfefca9201826
+  L public-tariff?tariff=UkNFUFZGU0hzZTM1NUFtZTIwMjYwMzA4MTI=&km=86fb033236c51e4904a5a3422caf7a81
+  L public-tariff?tariff=VFBTT0lDVkZTSHNlMzU1QW1lMjAyNjAzMDgxMg==&km=0ce8d5023d6191ca52175a57793fe6cb
+  JS https://ezhs.customs.gov.my/assets/vendors/js/vendor.bundle.base.js 185673: ['ajaxComplete', 'ajaxError', 'ajaxSend', 'ajaxStart', 'ajaxStop', 'ajaxSuccess']
+  JS https://ezhs.customs.gov.my/assets/js/settings.js 3661: []
+== https://www.fbr.gov.pk/Categ/Customs-Tariff/51147/30859/131181 22229
+  L /categ/Customs-Tariff/51147/30859/ 71167 
+  L /categ/Customs-Tariff/51147/30859/ 71168 
+  L /categ/Customs-Tariff/51147/30859/ 71169 
+  L /categ/Customs-Tariff/51147/30859/ 71170 
+  L https://download1.fbr.gov.pk/MediaManager/english/images/FBR-Logo.png
+  L https://download1.fbr.gov.pk/MediaManager/english/images/ITO_logo.png
+  L https://download1.fbr.gov.pk/MediaManager/english/images/pral.png
+  L https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js
+  L https://oss.maxcdn.com/respond/1.4.2/respond.min.js
+  L https://use.edgefonts.net/roboto:n2,n4,n7,n3,n5:default.js
+  L js/bootstrap.js
+  !! js https://use.edgefonts.net/roboto:n2,n4,n7,n3,n5:default.js URLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1081)'))
