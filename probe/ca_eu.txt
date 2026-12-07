@@ -1,0 +1,40 @@
+=== CA sheet 'Data' rows=23024 cols=40
+  TARIFF | EFF_DATE_DESC | CHANGE_DESC | EFF_DATE_RATE | CHANGE_RATE | SUB_CHAP | DESC1 | DESC2 | DESC3 | FOOTNOTE | UOM | MFN | GT | AUT | NZT | CCCT | LDCT | GPT | UST | MXT | CIAT | CT | CRT | IT | NT | SLT | PT | COLT | JT | PAT | HNT | KRT | CEUT | UAT | CPTPT | UKT | CPUKT | IDT | CAD | row_id
+  01.01 | 1998-01-01 00:00:00 | 0 |  |  |  | Live horses, asses, mules and hinnies. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1
+  0101.2 | 2012-01-01 00:00:00 | 0 |  |  |  | Horses: |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2
+  0101.21.00 | 2012-01-01 00:00:00 | 0 | 2026-12-01 00:00:00 | 1 |  | Pure-bred breeding animals |  |  |  |  | Free | 35% |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | 3
+  0101.21.00.00 | 2012-01-01 00:00:00 | 0 |  |  |  | Pure-bred breeding animals |  |  |  | NMB |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4
+  0101.29.00 | 2012-01-01 00:00:00 | 0 | 2026-12-01 00:00:00 | 1 |  | Other |  |  |  |  | Free | 35% |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | 5
+  0101.29.00.10 | 2012-01-01 00:00:00 | 0 |  |  |  | For slaughter |  |  |  | NMB |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6
+  0101.29.00.20 | 2012-01-01 00:00:00 | 0 |  |  |  | For racing |  |  |  | NMB |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 7
+  0101.29.00.90 | 2012-01-01 00:00:00 | 0 |  |  |  | Other |  |  |  | NMB |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8
+  0101.30.00 | 2012-01-01 00:00:00 | 0 | 2026-12-01 00:00:00 | 1 |  | Asses |  |  |  |  | Free | 35% |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | 9
+  0101.30.00.00 | 2012-01-01 00:00:00 | 0 |  |  |  | Asses |  |  |  | NMB |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10
+  0101.90.00 | 2002-01-01 00:00:00 | 0 | 2026-12-01 00:00:00 | 1 |  | Other |  |  |  |  | Free | 35% |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free |  |  | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free | Free |  | 11
+  0101.90.00.00 | 2012-01-01 00:00:00 | 0 |  |  |  | Other |  |  |  | NMB |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12
+  01.02 | 1998-01-01 00:00:00 | 0 |  |  |  | Live bovine animals. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 13
+=== EU https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en 159316
+  https://circabc.europa.eu/ui/group/0e5f18c2-4b2f-42e9-aed4-dfe50ae1263b/library/64db9d0f-e7c9-4084-afe9-f47e70e53c10?p=1&n=-1&sort=name_ASC
+=== EU https://ec.europa.eu/taxation_customs/dds2/taric/daily_publications.jsp?Lang=en 76160
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=bg
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=cs
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=da
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=de
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=el
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=en
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=es
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=et
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=fi
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=fr
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=hr
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=hu
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=it
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=lt
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=lv
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=nl
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=pl
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=pt
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=ro
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=sk
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=sl
+  daily_publications.jsp?europaPath=europa&logoPath=europa%2fecl%2fimages%2flogo&Lang=sv
