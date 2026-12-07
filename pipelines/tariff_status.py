@@ -24,6 +24,7 @@ MARKETS = [  # key, name, workflow file, expected days between checks
     ("za", "Southern African Customs Union", "za-tariff.yml", 7), ("nz", "New Zealand", "nz-tariff.yml", 7),
     ("no", "Norway", "no-tariff.yml", 7), ("lk", "Sri Lanka", "lk-tariff.yml", 7),
     ("ch", "Switzerland", "ch-tariff.yml", 7), ("ua", "Ukraine", "ua-tariff.yml", 7),
+    ("eac", "East African Community (EAC)", "eac-tariff.yml", 7),
 ]
 
 
