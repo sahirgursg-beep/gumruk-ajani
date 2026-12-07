@@ -1,0 +1,117 @@
+JS: র_ও_সীমানা_নির্ধারণ।.pdf'>কাস্টমস কেন্দ্রীয় রাসায়নিক পরীক্ষাগার কমিশনারেট,&#8230;</a></li><li><a target='_blank' title='ইকোনমিক জোন কমিশনারেট, চট্টগ্রাম-এর অধিক্ষেত্র সংক্রান্ত প্রজ্ঞাপন' href='https://nbr.gov.bd/uploads/publications/ctg_eco.pdf'>ইকোনমিক জোন কমিশনারেট, চট্টগ্রাম-এর অধিক্ষেত্র&#8230;</a></li><li><a target='_blank' title='ইকোনমিক জোন কমিশনারেট, ঢাকা-এর অধিক্ষেত্র সংক্রান্ত প্রজ্ঞাপন' href='https://nbr.gov.bd/uploads/publications/ecozone.pdf'>ইকোনমিক জোন কমিশনারেট, ঢাকা-এর অধিক্ষেত্র&#8230;</a></li><li><a target='_blank' title='Import Statement-IM-7-Bond(October,2026)' href='https://nbr.gov.bd/uploads/publications/Import_Statement-IM-7-Bond(October,2026).pdf'>Import Statement-IM-7-Bond(October,2026)</a></li><li><a target='_blank' title='Import Statement-IM-4  Commecial(October,2026)' href='https://nbr.gov.bd/uploads/publications/Import_Statement-IM-4-Commecial(October,2026).pdf'>Import Statement-IM-4  Commecial(October,2026)</a></li><a style="float: right !important; color: blue;" href="https://nbr.gov.bd/publications/all-publication/eng">More..</a>        </ul>
+    </div>
+    </div>
+
+        </div>
+    </div>
+</section>
+<script src = "https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+      <script>
+         $(document).ready(function() {
+			 var SelectYear= $("#SelectYear").val();
+            //alert(SelectYear);
+          $.ajax({
+            type: "POST",
+            url: "https://nbr.gov.bd/frontend_controllers/budget_controller/tariff_schedule_by_year/bangladesh-customs",
+            data: {SelectYear:SelectYear}, //expect html to be returned  
+            success: function (data) {
+               //alert(data);
+                 $('.tariff_schedul').html(data);
+            }
+        });
+         });
+		 
+		 $('#SelectYear').on('change',function() {
+			 var SelectYear= $("#SelectYear").val();
+            //alert(SelectYear);
+          $.ajax({
+            type: "POST",
+            url: "https://nbr.gov.bd/frontend_controllers/budget_controller/tariff_schedule_by_year/bangladesh-customs",
+            data: {SelectYear:SelectYear}, //expect html to be returned  
+            success: function (data) {
+               //alert(data);
+                 $('.tariff_schedul').html(data);
+            }
+        });
+         });
+      </script>
+<script>
+function maxFunction() {
+    $(".in
+        n er-b o
+            x  p ").css('font-size','18px');
+}
+function minFunct
+        i
+        on() { 
+    
+        $(".inner-box p").css('font-size','14px');
+}
+</script>
+            <!--Main Footer-->
+           <footer class="main-footer">
+                <!--Footer Upper-->        
+                <div class="footer-upper">
+                    
+                        <ul style="width:100%; float:left; background:#fd4d20" class="imagecontainer">
+                                                            <li style="border-right: 1px solid #fff;float: left;padding: 5px 18px;height: 13px;line-height: 1px;margin-top: 8px;marg
+SEL: px; font-weight: bold;">Tariff Schedule</h4> 
+                    <div class="u-vmenu">
+                  <div style="color: black" >
+                        <b style="float: left;  margin-right: 2%">Select Year</b><b style="float: left; color: black">:</b> 
+
+                        <select style="float: left; width: 25%; margin-left:1% " class="form-control" id="SelectYear"  required>
+                            <!--<option value="none">-- Select --</option>-->
+                            <option value="2026-2027">2026-2027</option>                                    <option value="2025-2026">2025-2026</option>
+                                                                        <option value="2024-2025">2024-2025</option>
+                                                                        <option value="2023-2024">2023-2024</option>
+                                                                        <option value="2022-2023">2022-2023</option>
+                                                                        <option value="2021-2022">2021-2022</option>
+                                                                        <option value="2020-2021">2020-2021</option>
+                                                                        <option value="2019-2020">2019-2020</option>
+                                                                        <optio
+CTX94: iff_schedule/Chapter-931.pdf" target='_blank'>Chapter 93</a></td>
+                            </li>
+
+                                                    <li>
+                                <a href="https://nbr.gov.bd/uploads/tariff_schedule/Chapter-932.pdf" target='_blank'>Chapter 93</a></td>
+                            </li>
+
+                                                    <li>
+                                <a href="https://nbr.gov.bd/uploads/tariff_schedule/Chapter-933.pdf" target='_blank'>Chapter-93</a></td>
+                            </li>
+
+                                                    <li>
+                                <a href="https://nbr.gov.bd/uploads/tariff_schedule/Chapter-934.pdf" target='_blank'>Chapter 93</a></td>
+                            </li>
+
+                                                    <li>
+                                <a href="https://nbr.gov.bd/uploads/tariff_schedule/Chapter-935.pdf" target='_blank'>Chapter-93</a></td>
+                            </li>
+
+                                                    <li>
+                                <a href="https://nbr.gov.bd/uploads/tariff_schedule/Chapter_93.pdf" target='_blank'>Chapter-93</a></td>
+                            </li>
+
+                                                <h4 style="text-align: left; font-weight: bold;">Section: 20</h4>
+                                                    <li>
+                                <a href="https://nbr.gov.bd/uploads/tariff_schedule/Chapter-94.pdf" target='_blank'>Chapter 94</a></td>
+                            </li>
+
+                                                    <li>
+                                <a href="https://nbr.gov.bd/uploads/tariff_schedule/Chapter-95.pdf" target='_blank'>Chapter 95</a></td>
+                    
+== https://nbr.gov.bd/frontend_controllers/budget_controller/tariff_schedule_by_year/bangladesh-customs b'year=2026-2027' 2175: b'<a href="https://panel.conecta.gov.mz/" style="display:none;">sl88</a>\n\n\n\n<div class="u-vmenu">\n<ul>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 style="text-align: left; font-weight: bold;">Section : 01</h4>\n\t\t\t\t\t\t\t\t<li style="text-align: left ! important;">\n\t\t\t\t\t\t\t\t\t\t<a href="https://nbr.gov.bd/uploads/tariff_schedule/Chapter-416.pdf" target="_blank">Chapter-4</a></td>\n\t\t\t\t\t\t\t\t\t</li>\t\t\t\t\t\t\t\t<h4 style="text-align: left; font-weight: bold;">Section: 02</h4>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 style="text-align: left; font-weight: bold;">Section: 03</h4>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 style="text-align: left; font-weight: bold;">Section: 04</h4>'
+== https://nbr.gov.bd/frontend_controllers/budget_controller/tariff_schedule_by_year/bangladesh-customs b'tariff_year=2026-2027' 2175: b'<a href="https://panel.conecta.gov.mz/" style="display:none;">sl88</a>\n\n\n\n<div class="u-vmenu">\n<ul>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 style="text-align: left; font-weight: bold;">Section : 01</h4>\n\t\t\t\t\t\t\t\t<li style="text-align: left ! important;">\n\t\t\t\t\t\t\t\t\t\t<a href="https://nbr.gov.bd/uploads/tariff_schedule/Chapter-416.pdf" target="_blank">Chapter-4</a></td>\n\t\t\t\t\t\t\t\t\t</li>\t\t\t\t\t\t\t\t<h4 style="text-align: left; font-weight: bold;">Section: 02</h4>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 style="text-align: left; font-weight: bold;">Section: 03</h4>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 style="text-align: left; font-weight: bold;">Section: 04</h4>'
+== https://nbr.gov.bd/frontend_controllers/budget_controller/tariff_schedule_by_year/bangladesh-customs None 2175: b'<a href="https://panel.conecta.gov.mz/" style="display:none;">sl88</a>\n\n\n\n<div class="u-vmenu">\n<ul>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 style="text-align: left; font-weight: bold;">Section : 01</h4>\n\t\t\t\t\t\t\t\t<li style="text-align: left ! important;">\n\t\t\t\t\t\t\t\t\t\t<a href="https://nbr.gov.bd/uploads/tariff_schedule/Chapter-416.pdf" target="_blank">Chapter-4</a></td>\n\t\t\t\t\t\t\t\t\t</li>\t\t\t\t\t\t\t\t<h4 style="text-align: left; font-weight: bold;">Section: 02</h4>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 style="text-align: left; font-weight: bold;">Section: 03</h4>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 style="text-align: left; font-weight: bold;">Section: 04</h4>'
+!! https://bangladeshcustoms.gov.bd/trade_info/operating_center URLError(TimeoutError('timed out'))
+!! http://bangladeshcustoms.gov.bd/trade_info/operating_center <HTTPError 504: 'Gateway Timeout'>
+-- gettariffData:      }     ;     ngOnInit() {         this.usedLanguage = this.changeLnService.getLanguage();         this.getcustomstaxLegislation();         this.getcustomsOnlineService();         this.getcustomsMannual();         this.getcaseLows();         this.getCustomsMiscellaneous();         this.gettariffData();         this.color = this.sessionStorageService.retrieve('colr');         this.metaService.updateTag({             name: 'description',             content: 'CBIC Customs portal providing customs legislation, tariff information, ICEGATE services, notifications, circulars, case laws and taxpayer resources.'         });     }     getcustomstaxLegislation() {         this.contentMstService.getContentData('Tax-Legislation-Customs').subscribe((res) => {             if (res.body) {                 this.taxLegislationList = res.body;             }         });     }     getcustomsOnlineService() {         this.contentMstService.getContentData('Online-Service-Customs')
+-- gettariffData: List = res.body;             }         });     }     getcustomsOnlineService() {         this.contentMstService.getContentData('Online-Service-Customs').subscribe((res) => {             if (res.body) {                 this.onlineServiceList = res.body;             }         });     }     gettariffData() {         this.contentMstService.getContentData('Tariff-Customs').subscribe((res) => {             if (res.body) {                 this.tariffList = res.body;             }         });     }     getExternalUrl(item) {         var _a;         return ((_a = item.path) !== null && _a !== void 0 ? _a : '');     }     getcustomsMannual() {         this.contentMstService.getContentData('Manuals-FAQs-Customs').subscribe((res) => {             if (res.body) {                 this.customsmanualList = res.body;             }         });     }     getcaseLows() {         this.contentMstService.getContentData('Case-lows-Customs').subscribe((res) => {             if (r
+-- getContentData(: eTag({             name: 'description',             content: 'CBIC Customs portal providing customs legislation, tariff information, ICEGATE services, notifications, circulars, case laws and taxpayer resources.'         });     }     getcustomstaxLegislation() {         this.contentMstService.getContentData('Tax-Legislation-Customs').subscribe((res) => {             if (res.body) {                 this.taxLegislationList = res.body;             }         });     }     getcustomsOnlineService() {         this.contentMstService.getContentData('Online-Service-Customs').subscribe((res) => {             if (res.body) {                 this.onlineServiceList = res.body;             }         });     }     gettariffData() {         this.contentMstService.getContentData('Tariff-Customs').subscribe((res) => {             if (res.body) {                 this.tariffList = res.body;             }         });     }     getExternalUrl(item) {         var _a;         retur
+-- getContentData(: tomstaxLegislation() {         this.contentMstService.getContentData('Tax-Legislation-Customs').subscribe((res) => {             if (res.body) {                 this.taxLegislationList = res.body;             }         });     }     getcustomsOnlineService() {         this.contentMstService.getContentData('Online-Service-Customs').subscribe((res) => {             if (res.body) {                 this.onlineServiceList = res.body;             }         });     }     gettariffData() {         this.contentMstService.getContentData('Tariff-Customs').subscribe((res) => {             if (res.body) {                 this.tariffList = res.body;             }         });     }     getExternalUrl(item) {         var _a;         return ((_a = item.path) !== null && _a !== void 0 ? _a : '');     }     getcustomsMannual() {         this.contentMstService.getContentData('Manuals-FAQs-Customs').subscribe((res) => {             if (res.body) {                 this.customsman
+-- getContentData(: }     getcustomsOnlineService() {         this.contentMstService.getContentData('Online-Service-Customs').subscribe((res) => {             if (res.body) {                 this.onlineServiceList = res.body;             }         });     }     gettariffData() {         this.contentMstService.getContentData('Tariff-Customs').subscribe((res) => {             if (res.body) {                 this.tariffList = res.body;             }         });     }     getExternalUrl(item) {         var _a;         return ((_a = item.path) !== null && _a !== void 0 ? _a : '');     }     getcustomsMannual() {         this.contentMstService.getContentData('Manuals-FAQs-Customs').subscribe((res) => {             if (res.body) {                 this.customsmanualList = res.body;             }         });     }     getcaseLows() {         this.contentMstService.getContentData('Case-lows-Customs').subscribe((res) => {             if (res.body) {                 this.caseLowsList = re
+-- tariff: ce_r24.titleHi)("linkEn", onlineService_r24.path)("linkHi", onlineService_r24.path); } } function CustomComponent_div_0_span_50_cbic_static_text_2_Template(rf, ctx) { if (rf & 1) {     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](0, "cbic-static-text", 18); } if (rf & 2) {     const tariff_r27 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"]().$implicit;     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵproperty"]("textEn", tariff_r27.contentType == null ? null : tariff_r27.contentType.titleEn)("textHi", tariff_r27.contentType == null ? null : tariff_r27.contentType.titleHi); } } function CustomComponent_div_0_span_50_Template(rf, ctx) { if (rf & 1) {     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "span");     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](1, "\n                            ");     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](2, CustomComponent_div_0_span_50_cbic_static_text_2_Template, 1, 2, "cbi
+-- tariff: rf, ctx) { if (rf & 1) {     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](0, "cbic-static-text", 18); } if (rf & 2) {     const tariff_r27 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"]().$implicit;     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵproperty"]("textEn", tariff_r27.contentType == null ? null : tariff_r27.contentType.titleEn)("textHi", tariff_r27.contentType == null ? null : tariff_r27.contentType.titleHi); } } function CustomComponent_div_0_span_50_Template(rf, ctx) { if (rf & 1) {     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "span");     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](1, "\n                            ");     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](2, CustomComponent_div_0_span_50_cbic_static_text_2_Template, 1, 2, "cbic-static-text", 17);     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](3, "\n                        ");     _angular_core__WEBPACK_IMPORTED_MODULE_4
+-- tariff: ore__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](0, "cbic-static-text", 18); } if (rf & 2) {     const tariff_r27 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"]().$implicit;     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵproperty"]("textEn", tariff_r27.contentType == null ? null : tariff_r27.contentType.titleEn)("textHi", tariff_r27.contentType == null ? null : tariff_r27.contentType.titleHi); } } function CustomComponent_div_0_span_50_Template(rf, ctx) { if (rf & 1) {     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "span");     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](1, "\n                            ");     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](2, CustomComponent_div_0_span_50_cbic_static_text_2_Template, 1, 2, "cbic-static-text", 17);     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](3, "\n                        ");     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"](); } if (rf & 2) { 
