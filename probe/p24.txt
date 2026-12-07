@@ -1,0 +1,323 @@
+Select Year : -- Select -- --> 2026-2027 2025-2026 2024-2025 2023-2024 2022-2023 2021-2022 2020-2021 2019-2020 2018-2019 2017-2018 2016-2017 2015-2016 2014-2015 2013-2014 2012-2013 2011-2012 2010-2011 Section : 01 Chapter 01 Chapter 02 
+links 981
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter_1.pdf | Chapter 01
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-2.pdf | Chapter 02
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-3.pdf | Chapter 03
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-4.pdf | Chapter 04
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-5.pdf | Chapter 05
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter_5_FY-2018-2019.pdf | Chapter 05
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter_4_FY-2018-2019.pdf | Chapter 04
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter_3_FY-2018-2019.pdf | Chapter 03
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter_2_FY-2018-2019.pdf | Chapter 02
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter_1_FY-2018-2019.pdf | Chapter 01
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter_5_FY-2019-2020.pdf | Chapter 05
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter_4_FY-2019-2020.pdf | Chapter 04
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-194.pdf | Chapter 19
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-294.pdf | Chapter 29
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-394.pdf | Chapter-41
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-494.pdf | Chapter 49
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-594.pdf | Chapter 59
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-694.pdf | Chapter 69
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-794.pdf | Chapter 79
+  https://nbr.gov.bd/uploads/tariff_schedule/Chapter-894.pdf | Chapter 89
+Chapter-94.pdf: 15116 chars
+Chapter-941.pdf: 15119 chars
+== https://www.cbic.gov.in/ 7479
+  content/js/bootstrap.bundle.min.js
+  content/js/popper.min.js
+  https://cdn.ux4g.gov.in/tools/accessibility-widget.js
+  main.1f6701b442319a74.js
+  polyfills.2d58492338a053db.js
+  runtime.43f38b812ec0539c.js
+  scripts.04d55fb1fbcad40a.js
+  vendor.6550cac54cf8accd.js
+== https://www.cbic.gov.in/entities/cbic-content-mst/MTQwNTI%3D 7479
+  content/js/bootstrap.bundle.min.js
+  content/js/popper.min.js
+  https://cdn.ux4g.gov.in/tools/accessibility-widget.js
+  main.1f6701b442319a74.js
+  polyfills.2d58492338a053db.js
+  runtime.43f38b812ec0539c.js
+  scripts.04d55fb1fbcad40a.js
+  vendor.6550cac54cf8accd.js
+main.js 2228707
+/api/feedbackForm
+/api/search/data-solr
+/entities//who-we-are
+/entities/Chairman-Desk
+/entities/cbic-content-mst/
+/entities/cbic-content-mst/MTAw
+/entities/cbic-content-mst/MTAx
+/entities/cbic-content-mst/MTAy
+/entities/cbic-content-mst/MTAz
+/entities/cbic-content-mst/MTE0
+/entities/cbic-content-mst/MTE1
+/entities/cbic-content-mst/MTE2
+/entities/cbic-content-mst/MTE4
+/entities/cbic-content-mst/MTE5
+/entities/cbic-content-mst/MTEz
+/entities/cbic-content-mst/MTI1
+/entities/cbic-content-mst/MTI2
+/entities/cbic-content-mst/MTI3
+/entities/cbic-content-mst/MTIw
+/entities/cbic-content-mst/MTIx
+/entities/cbic-content-mst/MTM0
+/entities/cbic-content-mst/MTM1
+/entities/cbic-content-mst/MTM2
+/entities/cbic-content-mst/MTM3
+/entities/cbic-content-mst/MTM4
+/entities/cbic-content-mst/MTM5
+/entities/cbic-content-mst/MTMy
+/entities/cbic-content-mst/MTMz
+/entities/cbic-content-mst/MTQ4
+/entities/cbic-content-mst/MTQ5
+/entities/cbic-content-mst/MTQw
+/entities/cbic-content-mst/MTU0
+/entities/cbic-content-mst/MTU1
+/entities/cbic-content-mst/MTU2
+/entities/cbic-content-mst/MTU3
+/entities/cbic-content-mst/MTU4
+/entities/cbic-content-mst/MTU5
+/entities/cbic-content-mst/MTUw
+/entities/cbic-content-mst/MTUy
+/entities/cbic-content-mst/MTUz
+/entities/cbic-content-mst/MTY0
+/entities/cbic-content-mst/MTY1
+/entities/cbic-content-mst/MTY2NDEw
+/entities/cbic-content-mst/MTY2OTAw
+/entities/cbic-content-mst/MTY2OTIy
+/entities/cbic-content-mst/MTY2OTM0
+/entities/cbic-content-mst/MTY2OTUy
+/entities/cbic-content-mst/MTY3NTk2
+/entities/cbic-content-mst/MTY3Njc4
+/entities/cbic-content-mst/MTYw
+/entities/cbic-content-mst/MTYx
+/entities/cbic-content-mst/MTYy
+/entities/cbic-content-mst/MTYz
+/entities/cbic-content-mst/MTcwOTk2
+/entities/cbic-content-mst/MTcxMTI3
+/entities/cbic-content-mst/MTczNzA4
+/entities/cbic-content-mst/MTczNzI5
+/entities/centralExcise
+/entities/citizen-corner
+/entities/customs
+/entities/gst
+/entities/internationalTravellers
+/entities/news-and-media
+/entities/search
+/entities/serviceTax
+/entities/taxPayerAssistance
+/entities/tenders
+/entities/view-sticker
+/entities/who-we-are
+api/Filepath
+api/Filepaths
+api/account
+api/captcha
+api/cbic-content-msts
+api/cbic-content-type-msts
+api/cbic-content-type-msts/getContentId/tender-action
+api/cbic-doc-msts
+api/cbic-internal-doc-mappings
+api/cbic-menu-msts
+api/cbic-pop-notifications
+api/cbic-visiters
+api/cbic-visiters-count
+api/cbicmenumsts
+api/feedbackForm
+api/fetch-tweets
+api/getContent
+api/getContentByOrder
+api/getContentCountByParentId
+api/getContentwithDoc
+api/getDocument
+api/getFilepath
+api/getFilepathBySize
+api/getNewsAndMediaFilepath
+api/getTickerContentByOrderId
+api/getTickerData
+api/news-letters
+api/refresh
+api/search/data-solr
+entities/cbic-content-mst
+).subscribe((res) => {
+            if (res.body) {
+                this.onlineServiceList = res.body;
+            }
+        });
+    }
+    gettariffData() {
+        this.contentMstService.getContentData(
+).subscribe((res) => {
+            if (res.body) {
+                this.tariffList = res.body;
+            }
+        });
+    }
+    getExternalUrl(item) {
+        var _a;
+        return ((_a = item.path) !== null && _a !== void 0 ? _a : 
+);
+} }
+class ExciseComponent {
+    constructor(sessionStorageService, contentMstService, changeLnService, metaService) {
+        this.sessionStorageService = sessionStorageService;
+        this.contentMstService = contentMstService;
+        this.changeLnService = changeLnService;
+        this.metaService = metaService;
+    }
+    isDataAvailable() {
+        let dataAvailable = true;
+        dataAvailable && (dataAvailable = this.taxLegislationList != null && this.taxLegislationList.length !== 0);
+        if (dataAvailable) {
+            dataAvailable && (dataAvailable = this.onlineServiceList != null && this.onlineServiceList.length !== 0);
+        }
+        if (dataAvailable) {
+            dataAvailable && (dataAvailable = this.legacyDataList != null && this.legacyDataList.length !== 0);
+        }
+        if (dataAvailable) {
+            dataAvailable && (dataAvailable = this.caseDataList != null && this.caseDataList.length !== 0);
+        }
+        if (dataAvailable) {
+            dataAvailable && (dataAvailable = this.otherDataList != null && this.otherDataList.length !== 0);
+        }
+        if (dataAvailable) {
+            dataAvailable && (dataAvailable = this.tariffDataList != null && this.tariffDataList.length !== 0);
+        }
+        return dataAvailable;
+    }
+    ;
+    ngOnInit() {
+        this.usedLanguage = this.changeLnService.getLanguage();
+        this.gettaxLegislation();
+        this.getonlineService();
+        this.getLedacyData();
+        this.getCaseDataList();
+        this.OtherDataList();
+        this.gettarifDataList();
+        this.color = this.sessionStorageService.retrieve(
+, 16);
+} if (rf & 2) {
+    const tariffData_r29 = _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, 16);
+} if (rf & 2) {
+    const tariffData_r71 = _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, 18);
+} if (rf & 2) {
+    const tariff_r27 = _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, ctx_r0.customsMiscellaneousList);
+} }
+class CustomComponent {
+    constructor(sessionStorageService, contentMstService, changeLnService, metaService) {
+        this.sessionStorageService = sessionStorageService;
+        this.contentMstService = contentMstService;
+        this.changeLnService = changeLnService;
+        this.metaService = metaService;
+    }
+    isDataAvailable() {
+        let dataAvailable = true;
+        dataAvailable && (dataAvailable = this.taxLegislationList != null && this.taxLegislationList.length !== 0);
+        if (dataAvailable) {
+            dataAvailable && (dataAvailable = this.onlineServiceList != null && this.onlineServiceList.length !== 0);
+        }
+        if (dataAvailable) {
+            dataAvailable && (dataAvailable = this.customsmanualList != null && this.customsmanualList.length !== 0);
+        }
+        if (dataAvailable) {
+            dataAvailable && (dataAvailable = this.caseLowsList != null && this.caseLowsList.length !== 0);
+        }
+        if (dataAvailable) {
+            dataAvailable && (dataAvailable = this.customsMiscellaneousList != null && this.customsMiscellaneousList.length !== 0);
+        }
+        if (dataAvailable) {
+            dataAvailable && (dataAvailable = this.tariffList != null && this.tariffList.length !== 0);
+        }
+        return dataAvailable;
+    }
+    ;
+    ngOnInit() {
+        this.usedLanguage = this.changeLnService.getLanguage();
+        this.getcustomstaxLegislation();
+        this.getcustomsOnlineService();
+        this.getcustomsMannual();
+        this.getcaseLows();
+        this.getCustomsMiscellaneous();
+        this.gettariffData();
+        this.color = this.sessionStorageService.retrieve(
+, ctx_r0.tariffList);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, ctx_r1.tariffDataList);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, ctx_r2.tariffDataList);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, tariffData_r29.contentType == null ? null : tariffData_r29.contentType.titleEn)(
+, tariffData_r29.contentType == null ? null : tariffData_r29.contentType.titleHi);
+} }
+function ExciseComponent_div_0_section_2_span_38_Template(rf, ctx) { if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, tariffData_r33.path)(
+, tariffData_r33.path);
+} }
+function ExciseComponent_div_0_section_2_span_51_cbic_static_text_2_Template(rf, ctx) { if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, tariffData_r33.titleEn)(
+, tariffData_r33.titleHi)(
+, tariffData_r71.contentType == null ? null : tariffData_r71.contentType.titleEn)(
+, tariffData_r71.contentType == null ? null : tariffData_r71.contentType.titleHi);
+} }
+function ExciseComponent_div_0_section_4_span_31_Template(rf, ctx) { if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, tariffData_r75.path)(
+, tariffData_r75.path);
+} }
+function ExciseComponent_div_0_section_4_span_44_cbic_static_text_2_Template(rf, ctx) { if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, tariffData_r75.path, _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, tariffData_r75.titleEn)(
+, tariffData_r75.titleHi)(
+, tariff_r27.contentType == null ? null : tariff_r27.contentType.titleEn)(
+, tariff_r27.contentType == null ? null : tariff_r27.contentType.titleHi);
+} }
+function CustomComponent_div_0_span_50_Template(rf, ctx) { if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, tariff_r31.path)(
+, tariff_r31.path);
+} }
+function CustomComponent_div_0_span_73_cbic_static_text_2_Template(rf, ctx) { if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+, tariff_r31.titleEn)(
+, tariff_r31.titleHi)(
+Access Central Excise Acts, Rules, Notifications, Instructions, Tariff information, case laws, online services and departmental resources published by CBIC.
+CBIC Customs portal providing customs legislation, tariff information, ICEGATE services, notifications, circulars, case laws and taxpayer resources.
+Central Excise\n                  Tariff 2017\u201118
+Tariff
+Tariff, Drawback Schedule
+Tariff-excise
+Toggle Tariff section
+Toggle Tariff, Drawback Schedule section
+\n            Tariff, Drawback Schedule\n            
+\n            Tariff\n            
+]();
+} if (rf & 2) {
+    const tariffData_r33 = ctx.$implicit;
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+]();
+} if (rf & 2) {
+    const tariffData_r75 = ctx.$implicit;
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+]();
+} if (rf & 2) {
+    const tariff_r31 = ctx.$implicit;
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__[
+customs-tariff
+customs-tariff-content
+customs-tariff-heading
+excise-tariff
+excise-tariff-content
+excise-tariff-heading
+export tariff
+import tariff
+tariff
+tariffList
+• Central Excise Tariff 2017-18
+• Tariff
