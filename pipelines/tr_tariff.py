@@ -271,6 +271,12 @@ def main():
             for c, rec in parse_rates(rows, annex).items():
                 igv.setdefault(c, []).append({"annex": annex, "du": rec["du"]})
 
+    # headings with no rated line at all are legacy positions (e.g. 8469, 8520) or chapter 99
+    # (non-commercial goods); the İthalat Rejimi lists give them no duty, so leave them out.
+    dropped = sorted(h for h, v in tgtc.items() if not any(ln["code"] in rates for ln in v["lines"]))
+    for h in dropped:
+        del tgtc[h]
+    print(f"dropped headings without any rate: {' '.join(dropped)}")
     lines, covered = merge(tgtc, rates, igv)
     with_igv = sum(1 for h in tgtc.values() for ln in h["lines"] if "igv" in ln)
     print(f"headings={len(tgtc)} lines={lines} with_duty={covered} with_igv={with_igv} rate_codes={len(rates)}")
