@@ -438,6 +438,8 @@ def build():
         if f.exists():
             (DIST / "data" / key).mkdir(parents=True, exist_ok=True)
             shutil.copy(f, DIST / "data" / key / "headings.json")
+            if (f.parent / "changes.json").exists():
+                shutil.copy(f.parent / "changes.json", DIST / "data" / key / "changes.json")
     guides.build(pages, page, intro, others)
     refund.build(pages, page, intro, others)
 

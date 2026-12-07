@@ -30,6 +30,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Fetch
         run: TARIFF_SERVICE=xi python pipelines/uk_tariff.py
+      - name: Record changes
+        run: python pipelines/tariff_changes.py eu
       - name: Commit data
         run: |
           git config user.name "loadandduty-bot"
