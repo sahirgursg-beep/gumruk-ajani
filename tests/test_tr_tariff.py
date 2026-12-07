@@ -8,6 +8,8 @@ import tr_tariff as t  # noqa: E402
 NAN = float("nan")
 
 TGTC_ROWS = [
+    ["0100.00.00.00.01", "Önce gelen başlıksız satır", "-", "5"],
+    ["00.99", "(Mülga)", NAN, NAN],
     [NAN, NAN, "ÖLÇÜ\nBİRİMİ", "474\nVERGİ\nHADDİ"],
     ["POZİSYON NO", "EŞYANIN TANIMI", NAN, NAN],
     ["1", "2", "3", "4"],
@@ -54,7 +56,7 @@ class TgtcTest(unittest.TestCase):
         self.out = t.parse_tgtc(TGTC_ROWS)
 
     def test_headings_and_lines(self):
-        self.assertEqual(sorted(self.out), ["0101", "0102", "0501"])
+        self.assertEqual(sorted(self.out), ["0100", "0101", "0102", "0501"])
         self.assertEqual(self.out["0501"]["desc"], "İnsan saçı (işlenmemiş)")
         self.assertEqual(self.out["0501"]["lines"][0]["code"], "050100000000")
         codes = [ln["code"] for ln in self.out["0101"]["lines"]]
@@ -103,7 +105,7 @@ class RatesTest(unittest.TestCase):
         tg = t.parse_tgtc(TGTC_ROWS)
         n, cov = t.merge(tg, {"010129100000": {"du": 30.0, "eu": 0.0, "list": "I"}},
                          {"010129100000": [{"annex": "EK-1", "du": 25.0}]})
-        self.assertEqual((n, cov), (5, 1))
+        self.assertEqual((n, cov), (6, 1))
         ln = tg["0101"]["lines"][1]
         self.assertEqual(ln["du"], 30.0)
         self.assertEqual(ln["igv"][0]["du"], 25.0)

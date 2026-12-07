@@ -100,7 +100,7 @@ def parse_tgtc(rows):
             out[head] = {"desc": clean_desc(text), "lines": []}
             stack, last = [], None
             continue
-        if head is None:
+        if head is None and not code12(raw_code):
             continue
         if not raw_code and not text:
             continue
@@ -129,7 +129,7 @@ def parse_tgtc(rows):
         else:
             last = None
         stack.append((lvl, desc))
-    return out
+    return {h: v for h, v in out.items() if v["lines"]}  # drop deleted (mülga) headings
 
 
 # ---------- İthalat Rejimi / İGV lists (rates) ----------
