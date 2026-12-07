@@ -341,6 +341,49 @@ GUIDES = [
                     ("Finance Canada: Tariff relief for importers of U.S. goods", "https://www.canada.ca/en/department-finance/programs/international-trade-finance-policy/canadas-tariff-responses/tariff-relief-canadian-importing-goods-us.html"),
                     ("Finance Canada: Response to U.S. tariffs (archived page, removals of September 1, 2025)", "https://www.canada.ca/en/department-finance/programs/international-trade-finance-policy/canadas-response-us-tariffs.html")],
     },
+    {
+        "slug": "export-us-goods-to-eu-zero-tariff",
+        "title": "Exporting U.S. goods to the EU: zero duty on industrial goods since July 1, 2026",
+        "short": "U.S. goods into the EU",
+        "desc": "Regulation (EU) 2026/1455 removed EU customs duty on U.S.-origin goods in chapters 25 to 97. What is covered, how to prove U.S. origin, what still applies (import VAT, product rules), the steel and aluminum review on December 31, 2026 and the 2029 end date.",
+        "tool": ("/hts-code-lookup/", "Find the HTS code and the EU’s normal duty"),
+        "body": """
+<p>Since July 1, 2026 the European Union charges no customs duty on most goods made in the United States. It is the EU’s side of the EU–U.S. Joint Statement of August 21, 2025, put into law by <b>Regulation (EU) 2026/1455</b>. For a U.S. exporter it removes the duty line from the landed cost of almost every manufactured product; it does not remove import VAT or EU product rules.</p>
+<h2>What is covered</h2>
+<ul><li><b>Industrial goods at 0%:</b> Annex I to the regulation lists whole chapters 25 to 97 of the EU Combined Nomenclature: minerals, chemicals, plastics, textiles, metals, machinery, electronics, vehicles, aircraft, instruments, furniture and toys. A few lines in chapters 29, 33 and 38 are left out (for example mannitol, sorbitol and some flavoring mixtures), and chapter 35 is limited to glues and enzymes.</li>
+<li><b>Some food and farm goods:</b> selected lines are also at 0%; for others the regulation removes the percentage duty but keeps the entry-price duty (certain fruit, vegetables and grape juice), and 20 tariff quotas open limited volumes at reduced or zero duty, for example for nuts, pork and Alaska pollock.</li>
+<li><b>Lobster</b> is covered by a separate regulation, (EU) 2026/1461.</li></ul>
+<p>The preference only applies to goods of U.S. origin. In the EU’s TARIC database each code still shows the general third-country duty, with a separate “tariff preference” line at 0% for the United States under Regulation 2026/1455.</p>
+<h2>What it changes on a shipment</h2>
+<div class="tablewrap"><table><thead><tr><th>U.S.-origin product (CN code)</th><th class="num">Duty before July 2026</th><th class="num">Duty now</th><th class="num">Saving on €10,000</th></tr></thead><tbody>
+<tr><td>Centrifugal pump, other (8413 70 59 90)</td><td class="num">1.7%</td><td class="num">0%</td><td class="num">€170</td></tr>
+<tr><td>Lamp or light fitting (9405 11 90 90)</td><td class="num">2.7%</td><td class="num">0%</td><td class="num">€270</td></tr>
+<tr><td>Other plastic articles (3926 90 97 90)</td><td class="num">6.5%</td><td class="num">0%</td><td class="num">€650</td></tr>
+<tr><td>New petrol passenger car, 1,500–3,000 cc (8703 23 19 90)</td><td class="num">10%</td><td class="num">0%</td><td class="num">€1,000</td></tr></tbody></table></div>
+<p>The “before” rates are the EU’s third-country duty, which still applies to the same goods from countries without a trade agreement. Import VAT is charged on top in both cases, on the customs value plus any duty.</p>
+<h2>Proving U.S. origin</h2>
+<p>The regulation uses the EU’s ordinary <b>non-preferential</b> origin rules (Union Customs Code, Articles 59 to 63) until preferential rules are agreed. A product made entirely in the U.S. qualifies; a product assembled from parts of several countries is of U.S. origin only if its last substantial, economically justified processing took place there. Customs can ask the importer to prove origin, so the buyer will want an origin statement from you backed by production records.</p>
+<p>The goods must also be transported directly from the United States, or stay under customs supervision if they pass through another country, with nothing done to them on the way except keeping them in good condition or labeling. A U.S. product shipped from a warehouse in a third country can lose the zero rate.</p>
+<h2>What still applies</h2>
+<ul><li><b>Import VAT</b> at the rate of the member state where the goods are released, for example 19% in Germany, 20% in France and 21% in the Netherlands. A VAT-registered business buyer can normally deduct it.</li>
+<li><b>Excise duties</b> on alcohol, tobacco and energy products.</li>
+<li><b>Product rules:</b> CE marking and the EU safety and labeling laws for your product, and under the General Product Safety Regulation an EU-based responsible person for consumer products sold to EU consumers.</li>
+<li><b>Trade defense:</b> anti-dumping and countervailing duties are separate from the customs duty and are not removed.</li>
+<li>A customs declaration for every import.</li></ul>
+<h2>How long it lasts and what could change it</h2>
+<ul><li>The regulation applies until <b>December 31, 2029</b>. The Commission has to assess it by June 30, 2029 and may propose an extension.</li>
+<li>The Commission can suspend the preferences, in whole or in part, if the United States does not implement the Joint Statement or undermines it.</li>
+<li><b>Steel and aluminum:</b> if on December 31, 2026 the U.S. still charges more than 15% on EU steel and aluminum derivative products, the Commission can suspend the zero rate for U.S. goods in chapters 72 (iron and steel), 73 (articles of iron or steel) and 76 (aluminum). If you ship goods from these chapters, check for an implementing act in early 2027 before quoting delivered prices.</li>
+<li>A safeguard allows suspension if U.S. imports rise enough to cause or threaten serious injury to an EU industry.</li></ul>
+<h2>The other direction</h2>
+<p>Under the Joint Statement the U.S. committed to a ceiling of 15% (or the normal rate if higher) on most EU goods, with steel and aluminum outside the ceiling. U.S. rates on EU goods changed several times in 2026, so check the HTS code and current Chapter 99 measures before importing from the EU. Our <a href="/hts-code-lookup/">HTS pages</a> show the U.S. general rate next to the EU’s third-country duty.</p>
+""",
+        "sources": [("Regulation (EU) 2026/1455 (EUR-Lex)", "https://eur-lex.europa.eu/eli/reg/2026/1455/oj/eng"),
+                    ("European Commission: EU trade relations with the United States", "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/united-states_en"),
+                    ("European Parliament Research Service: Implementing the EU tariff commitments under the EU-US framework", "https://www.europarl.europa.eu/RegData/etudes/ATAG/2026/785687/EPRS_ATA(2026)785687_EN.pdf"),
+                    ("EU TARIC consultation", "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp"),
+                    ("Union Customs Code, Regulation (EU) 952/2013", "https://eur-lex.europa.eu/eli/reg/2013/952/oj")],
+    },
 ]
 
 
