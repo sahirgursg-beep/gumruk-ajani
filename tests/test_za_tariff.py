@@ -13,6 +13,8 @@ Heading /      CD      Article Description                                      
 9403.20.05         2   --       School-desks and similar desks, with metal frame and solid wooden         kg        20%         free         20%           free          18%               8%
                                 desk-tops
 9403.20.90         7   --       Other                                                                     kg        20%         free         20%           free          18%               8%
+02.05                  Meat of horses, asses, mules or hinnies, fresh, chilled or frozen:
+0205.00            5            Meat of horses, asses, mules or hinnies, fresh, chilled or frozen         kg        40%         free         free          free          40%               free
 Date: 2025-05-09 SCHEDULE 1 / PART 1 / SECTION I Customs & Excise Tariff
 """
 
@@ -28,6 +30,8 @@ class ZaTest(unittest.TestCase):
         self.assertEqual(b["desc"], "School-desks and similar desks, with metal frame and solid wooden desk-tops")
         self.assertEqual(c["path"], ["Other metal furniture"])
         self.assertEqual(z.duty_number("free"), "0")
+        horse = h["0205"]["lines"][0]
+        self.assertEqual((horse["code"], horse["general"], horse["path"]), ("0205.00", "40%", []))
         self.assertEqual(z.duty_number("40% or 375c/kg"), "")
 
 

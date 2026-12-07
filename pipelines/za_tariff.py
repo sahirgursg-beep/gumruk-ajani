@@ -30,7 +30,7 @@ UA = "Mozilla/5.0 (compatible; LoadAndDuty data pipeline; https://loadandduty.co
 COLS = ("general", "eu_uk", "efta", "sadc", "mercosur", "afcfta")
 
 HEAD = re.compile(r"^(\d{2})\.(\d{2})\s{2,}(\S.*)$")
-ITEM = re.compile(r"^(\d{4}\.\d{2}(?:\.\d{2})?)\s+(?:(\d)\s+)?(-+)\s+(\S.*)$")
+ITEM = re.compile(r"^(\d{4}\.\d{2}(?:\.\d{2})?)\s+(?:(\d)\s+)?(?:(-+)\s+)?(\S.*)$")
 DATE = re.compile(r"Date:\s*(\d{4}-\d{2}-\d{2})")
 
 
@@ -54,7 +54,8 @@ def parse(text):
         m = HEAD.match(s)
         if m and not ITEM.match(s):
             head = m.group(1) + m.group(2)
-            out.setdefault(head, {"desc": m.group(3).split("  ")[0].rstrip(":"), "lines": []})
+            h = out.setdefault(head, {"desc": "", "lines": []})
+            h["desc"] = h["desc"] or m.group(3).split("  ")[0].rstrip(":")
             groups, last, cont = [], None, False
             continue
         m = ITEM.match(s)
@@ -66,7 +67,7 @@ def parse(text):
                 out.setdefault(head, {"desc": "", "lines": []})
                 groups = []
             parts = re.split(r"\s{2,}", rest.strip())
-            lvl = len(dashes)
+            lvl = len(dashes or "")
             groups = [g for g in groups if g[0] < lvl]
             if len(parts) >= 3 and len(parts[1]) <= 8:
                 rates = (parts[2:] + [""] * 6)[:6]
@@ -75,9 +76,11 @@ def parse(text):
                 ln["duty"] = duty_number(ln["general"])
                 out[head]["lines"].append(ln)
                 last, cont = ln, True
-            else:
+            elif dashes:  # a grouping row; a code quoted in running text (no dashes, no rates) is ignored
                 groups.append([lvl, parts[0].rstrip(":")])
                 last, cont = groups[-1], True
+            else:
+                cont = False
             continue
         indent = len(line) - len(line.lstrip())
         if cont and 20 <= indent <= 60 and not s.startswith(("Date:", "Heading", "Subheading", "SCHEDULE")):
