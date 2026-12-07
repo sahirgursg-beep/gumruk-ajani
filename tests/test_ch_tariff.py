@@ -25,11 +25,13 @@ RATES = [("duty rates",), H,
          row("0406.9099", "00", "100000", 400, datetime(2020, 1, 1), datetime(2023, 12, 31)),  # expired
          row("0406.9099", "00", "100000", 383, datetime(2024, 1, 1)),
          row("0406.9099", "00", "100001", 0, datetime(2024, 1, 1)),
-         row("0406.9099", "01", "100000", 1, datetime(2024, 1, 1))]  # relief code: ignored
+         row("0406.9099", "01", "100000", 1, datetime(2024, 1, 1)),
+         row("2802.0000", "00", "100000", 0, datetime(2024, 1, 1))]  # relief code: ignored
 STRUCT = [("Typ", "Numm", "Einrueck", None, "Text D", "Text F", "Text I", "Text E"),
           ("TN4", "0406", None, "", "", "", "", "Cheese and curd"),
           ("TN6", "0406.90", 1, "-", "", "", "", "other cheese"),
           ("TN8", "0406.9099", 2, "- -", "", "", "", "other"),
+          ("TN8", "2802.0000", 0, "", "", "", "", "Sulphur, sublimed or precipitated; colloidal sulphur"),
           ("TN4", "9403", None, "", "", "", "", "Other furniture and parts thereof"),
           ("TN8", "9403.1000", 1, "-", "", "", "", "metal furniture of a kind used in offices")]
 
@@ -44,6 +46,7 @@ class ChTariff(unittest.TestCase):
         desk = heads["9403"]["lines"][0]
         self.assertEqual((desk["rate"], desk["duty"], "eu" in desk), ("Free", "0", False))
         self.assertEqual(heads["0406"]["desc"], "Cheese and curd")
+        self.assertEqual(heads["2802"]["lines"][0]["code"], "2802.0000")
 
 
 if __name__ == "__main__":

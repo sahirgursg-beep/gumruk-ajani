@@ -134,7 +134,10 @@ def build(structure, rates):
             heads[h4] = {"desc": text[:1].upper() + text[1:], "lines": []}
         elif typ in ("VT6", "VT8", "TN6"):
             path = [p for p in path if p[0] < ind] + [(ind, text)]
-        elif typ == "TN8" and h4 and num.replace(".", "").startswith(h4):
+        elif typ == "TN8":
+            if not h4 or not num.replace(".", "").startswith(h4):  # a heading without subdivisions has no TN4 row
+                h4, path = num.replace(".", "")[:4], []
+                heads.setdefault(h4, {"desc": text[:1].upper() + text[1:], "lines": []})
             r = rates.get(num)
             if not r or "rate" not in r:
                 continue
