@@ -38,7 +38,7 @@ NOTE = re.compile(
     r"\s*(?:(?:Fracción|Fracciones|Arancel|Descripción|Unidad|Partida|Subpartida|Texto|Párrafo|Nota)\b[^.]{0,60}?"
     r"\b(?:reformad|modificad|adicionad|derogad|corregid)\w*|(?:Reformad|Adicionad|Derogad)\w*\s+DOF)\b.*$",
     re.S)
-REFORM = re.compile(r"Última Reforma DOF (\d{2}-\d{2}-\d{4})")
+REFORM = re.compile(r"[ÚU]ltima\s+Reforma\s+(?:publicada\s+)?DOF\s+(\d{2}-\d{2}-\d{4})", re.I)
 
 
 def clean(t):
@@ -96,8 +96,14 @@ def parse_rows(rows):
 
 def parse_html(text):
     rows = [cells(r) for r in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.S)]
-    m = REFORM.search(H.unescape(re.sub(r"<[^>]+>", " ", text)))
-    return parse_rows(rows), (m.group(1) if m else "")
+    plain = H.unescape(re.sub(r"<[^>]+>", " ", text))
+    m = REFORM.search(plain)
+    if m:
+        return parse_rows(rows), m.group(1)
+    # fallback: the latest DOF date cited anywhere in the text
+    dates = {(d[6:], d[3:5], d[:2]) for d in re.findall(r"DOF\s+(\d{2}-\d{2}-\d{4})", plain)}
+    last = max(dates) if dates else None
+    return parse_rows(rows), (f"{last[2]}-{last[1]}-{last[0]}" if last else "")
 
 
 def main():
