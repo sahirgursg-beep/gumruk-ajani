@@ -41,5 +41,4 @@ jobs:
           git add data/ca-tariff
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -qm "CA tariff update"
-          git pull -q --rebase
-          git push -q
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 20 + 5)); done

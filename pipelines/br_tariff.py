@@ -78,8 +78,12 @@ def parse_tec(rows):
             groups = []
             continue
         m = NCM.match(code)
-        if not m or head is None or m.group(1) != head:
+        if not m:
             continue
+        if m.group(1) != head:  # a line whose heading row is missing or written differently
+            head = m.group(1)
+            out.setdefault(head, {"desc": "", "lines": []})
+            groups = []
         dashes = len(re.match(r"^-*", desc).group(0))
         clean = desc.lstrip("- ").rstrip(":").strip()
         digits = code.replace(".", "")

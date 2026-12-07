@@ -56,8 +56,8 @@ def walk(tree):
                 i = d["id"]
                 out[head]["lines"].append({"code": f"{i[:4]}.{i[4:6]}.{i[6:8]}", "desc": _clean(d.get("item")),
                                            "path": list(path)})
-            elif head:
-                rec(d, head, path + [_clean(d.get("description"))])
+            else:  # sub-headings, and groupings above heading level (sub-chapters)
+                rec(d, head, path + [_clean(d.get("description"))] if head else [])
 
     for sec in tree.get("sections", []):
         for ch in sec.get("chapters", []):
