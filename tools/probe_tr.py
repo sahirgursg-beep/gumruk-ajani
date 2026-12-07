@@ -14,7 +14,7 @@ rep = []
 b = get("https://www.bazg.admin.ch/dam/en/sd-web/vCLXp0mDCgBz/duty_rates_chapter_84_to_97.xlsx")
 rep.append(f"bytes {len(b)}")
 wb = openpyxl.load_workbook(io.BytesIO(b), read_only=True)
-ws = wb.worksheets[0]; rep.append(f"dims {ws.dimensions} max_row {ws.max_row}")
+ws = wb.worksheets[0]; rep.append(f"max_row {ws.max_row}")
 allc, nt, zco, grp, vd, bd = set(), set(), collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter()
 n = 0; ex = {}
 for r in ws.iter_rows(min_row=3, values_only=True):
