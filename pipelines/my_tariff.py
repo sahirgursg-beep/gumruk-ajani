@@ -22,6 +22,7 @@ from datetime import date
 from pathlib import Path
 
 HOME = "https://ezhs.customs.gov.my/"
+EU = Path(__file__).resolve().parent.parent / "data" / "eu-tariff" / "headings.json"
 OUT = Path(os.environ.get("MY_TARIFF_DIR", Path(__file__).resolve().parent.parent / "data" / "my-tariff"))
 UA = "Mozilla/5.0 (compatible; LoadAndDuty data pipeline; https://loadandduty.com/)"
 ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
@@ -92,6 +93,11 @@ def main():
         sys.exit("PDK tariff link not found on the HS Explorer home page.")
     url = HOME + html.unescape(m.group(1))
     heads = parse(get(url))
+    if EU.exists():  # most headings have no text row in the HS Explorer table; HS heading texts are the same everywhere
+        eu = json.loads(EU.read_text(encoding="utf-8")).get("headings", {})
+        for k, v in heads.items():
+            if not v["desc"] and eu.get(k, {}).get("desc"):
+                v["desc"] = eu[k]["desc"]
     lines = sum(len(v["lines"]) for v in heads.values())
     print(f"{len(heads)} headings, {lines} lines")
     if len(heads) < 1150 or lines < 8000:
