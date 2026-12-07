@@ -1,0 +1,217 @@
+== https://www.gov.br/mdic/pt-br/assuntos/camex/estrategia-comercial/arquivos-listas/25-11-2026-anexos-i-a-x-resolucao-gecex-272-21.xlsx -> 200 1436766
+  sheet 'Anexo I - TEC'
+    Anexo I - Tarifa Externa Comum - TEC - Sistem |  |  |  |  |  |  |  | 
+    * Atualizado até Resolução Gecex nº 948, de 4 |  |  |  |  |  |  |  | 
+    Seção  I |  |  |  |  |  |  |  | 
+    ANIMAIS VIVOS E PRODUTOS DO REINO ANIMAL |  |  |  |  |  |  |  | 
+    Notas.
+1.-   Na  presente  Seção,  qualquer   |  |  |  |  |  |  |  | 
+    Capítulo 1 |  |  |  |  |  |  |  | 
+    Animais vivos |  |  |  |  |  |  |  | 
+    Nota.
+1.-   O presente Capítulo compreende to |  |  |  |  |  |  |  | 
+    NCM | DESCRIÇÃO | TEC (%) |  |  |  |  |  | 
+    01.01 | Cavalos, asininos e muares, vivos. |  |  |  |  |  |  | 
+    9403.10.00 | -Móveis de metal, do tipo utilizado em escrit | 18 |  |  |  |  |  | 
+    rows~15561
+  sheet 'Anexo II - Diferentes da TEC'
+    ANEXO II - Tarifas brasileiras que são difere |  |  |  |  |  |  |  |  |  | 
+    *Atualizado até a Resolução Gecex nº 948, de  |  |  |  |  |  |  |  |  |  | 
+    NCM | Descrição | TEC (%) | BIT/BK | Anexo III da Decisão CMC Nº 08/22 (%) | Alíquota aplicada (%)  | Fundamentação da alíquota aplicada | Atos de inclusão |  |  | 
+    0101.21.00 | --Reprodutores de raça pura | 0 |  |  | 0 |  | 272/2021; 391/2022 |  |  | 
+    0101.29.00 | --Outros | 0 |  |  | 0 |  | 391/2022 |  |  | 
+    0101.30.00 | -Asininos | 3.6 |  |  | 3.6 |  | 391/2022 |  |  | 
+    0101.90.00 | -Outros | 3.6 |  |  | 3.6 |  | 391/2022 |  |  | 
+    0102.21.10 | Prenhes ou com cria ao pé | 0 |  |  | 0 |  | 272/2021; 391/2022 |  |  | 
+    0102.21.90 | Outros | 0 |  |  | 0 |  | 272/2021; 391/2022 |  |  | 
+    0102.29.11 | Prenhes ou com cria ao pé | 0 |  |  | 0 |  | 391/2022 |  |  | 
+    9403.10.00 | -Móveis de metal, do tipo utilizado em escrit | 18 |  | 16.2 | 16.2 |  | 272/2021; 391/2022 |  |  | 
+    rows~9406
+  sheet 'Anexo III - Setor Aeronáutico'
+    ANEXO III - REGRA DE TRIBUTAÇÃO DO MERCOSUL P |  |  |  |  |  |  | 
+     |  |  |  |  |  |  | 
+    *Atualizada até a Resolução Gecex nº 310, de  |  |  |  |  |  |  | 
+    NCM |  |  |  |  |  |  | 
+    2710.12 | 4009.22 | 5906.10 | 7216.40 | 7320.90 | 8412.90 | 8504.32 | 8539.51
+    2710.19 | 4009.31 | 5906.99 | 7216.50 | 7322.90 | 8413.19 | 8504.33 | 8539.52
+    2710.20 | 4009.32 | 5909.00 | 7216.61 | 7324.10 | 8413.20 | 8504.40 | 8539.90
+    3208.10 | 4009.41 | 5910.00 | 7216.69 | 7324.90 | 8413.30 | 8504.50 | 8540.60
+    3208.20 | 4009.42 | 5911.10 | 7216.91 | 7325.99 | 8413.50 | 8504.90 | 8541.10
+    3208.90 | 4010.19 | 5911.32 | 7216.99 | 7326.19 | 8413.60 | 8505.11 | 8541.21
+    rows~127
+  sheet 'Anexo IV - Desabastecimento'
+    ANEXO IV - Reduções tarifárias por razões de  |  |  |  |  |  |  |  |  |  |  | 
+    *Atualizado até a Resolução Gecex nº 987, de  |  |  |  |  |  |  |  |  |  |  | 
+    1) As importações provenientes de países com  |  |  |  |  |  |  |  |  |  |  | 
+    A coluna de "Setor do Produto (Divisão ISIC)" |  |  |  |  |  |  |  |  |  |  | 
+    NCM | Nº Ex | Descrição | Alíquota (%) | Quota | Unidade da quota | Ato de inclusão | Observações | Enquadramento Anexo RES. GMC 49/19 | Início de vigência | Término de vigência | Setor do Produto (Divisão ISIC)
+    1109.00.00 | - | Glúten de trigo, mesmo seco | 0 | 28000 | Toneladas | Resolução Gecex nº 846 |  | Art. 2º Inciso 2º | 2026-01-21 00:00:00 | 2027-01-20 00:00:00 | Fabricação de produtos alimentícios
+    1302.13.00 | - | -- De lúpulo | 0 | 1200 | Toneladas | Resolução Gecex nº 939 |  | Art. 2º Inciso 1º | 2026-07-23 00:00:00 | 2027-07-22 00:00:00 | Fabricação de produtos alimentícios
+    1511.90.00 | - | Outros | 0 | 150000 | Toneladas | Resolução Gecex nº 886 |  | Art. 2º Inciso 2º | 2026-05-13 00:00:00 | 2026-12-31 00:00:00 | Fabricação de produtos alimentícios
+    1513.29.19 | - | Outros | 0 | 266000 | Toneladas | Resolução Gecex nº 939 |  | Art. 2º Inciso 2º | 2026-08-28 00:00:00 | 2027-08-27 00:00:00 | Fabricação de produtos alimentícios
+    1702.11.00 | 1 | Lactose extraída de leite bovino com teor de  | 0 | 4600 | Toneladas | Resolução Gecex nº 900 |  | Art. 2º Inciso 1º | 2026-06-10 00:00:00 | 2027-06-09 00:00:00 | Fabricação de produtos alimentícios
+    rows~172
+  sheet 'Anexo V - LETEC'
+    ANEXO V - Lista de Exceções à Tarifa Externa  |  |  |  |  |  |  |  |  |  |  | 
+    *Atualizado até a Resolução Gecex nº 985, de  |  |  |  |  |  |  |  |  |  |  | 
+    1) As importações provenientes de países com  |  |  |  |  |  |  |  |  |  |  | 
+    A coluna de "Setor do Produto (Divisão ISIC)" |  |  |  |  |  |  |  |  |  |  | 
+    NCM | Nº Ex | Alíquota (%) | Descrição | Quota | Unidade quota | Início de vigência | Término de vigência | Ato de inclusão | Data do ato de inclusão | Setor do Produto  (Divisão ISIC) | 
+    0202.30.00 | - | 0 | -Desossadas | - | - | 2025-03-14 00:00:00 | - | Resolução Gecex nº 709 | 2025-03-13 00:00:00 | Fabricação de produtos alimentícios | 
+    0303.53.00 | - | 0 | --Sardinhas (Sardina pilchardus, Sardinops sp | 60000 | Toneladas | 2026-07-01 00:00:00 | 2026-12-31 00:00:00 | Resolução Gecex nº 917 | 2026-06-12 00:00:00 | Fabricação de produtos alimentícios | 
+    0303.53.00 | - | 0 | --Sardinhas (Sardina pilchardus, Sardinops sp | 120000 | Toneladas/ano | 2027-01-01 00:00:00 | - | Resolução Gecex nº 917 | 2026-06-12 00:00:00 | Fabricação de produtos alimentícios | 
+    0703.20.90 | - | 35 | Outros | - | - | 2022-04-01 00:00:00 | - | Resolução Gecex nº 318 | 2022-03-24 00:00:00 | Produção vegetal, animal e caça | 
+    0801.11.00 | - | 55 | --Dessecados | - | - | 2022-04-01 00:00:00 | - | Resolução Gecex nº 318 | 2022-03-24 00:00:00 | Produção vegetal, animal e caça | 
+    rows~380
+  sheet 'Anexo VI - LEBITBK'
+    ANEXO VI - Lista de Exceções de Bens de Infor |  |  |  |  |  |  |  |  | 
+    *Atualizado até a Resolução Gecex nº 949, de  |  |  |  |  |  |  |  |  | 
+    A coluna de "Setor do Produto (Divisão ISIC)" |  |  |  |  |  |  |  |  | 
+    NCM | Nº EX | Descrição  | Alíquota (%) | Quota | Unidade da quota | Ato de inclusão | Início de vigência | Término de vigência | Setor do Produto  (Divisão ISIC)
+    3705.00.10 | - | Fotomáscaras sobre vidro plano, positivas, pr | 7.2 | - | - | Resolução Gecex nº 852 | 2026-03-01 00:00:00 | - | Outras atividades profissionais, científicas 
+    6909.12.20 | - | Guias de agulhas para cabeças de impressão | 7.2 | - | - | Resolução Gecex nº 852 | 2026-03-01 00:00:00 | - | Fabricação de outros produtos minerais não me
+    6909.19.20 | - | Guias de agulhas para cabeças de impressão | 7.2 | - | - | Resolução Gecex nº 852 | 2026-03-01 00:00:00 | - | Fabricação de outros produtos minerais não me
+    7116.20.20 | - | Guias de agulhas, de rubi, para cabeças de im | 7.2 | - | - | Resolução Gecex nº 852 | 2026-03-01 00:00:00 | - | Outras manufaturas
+    7308.10.00 | - | -Pontes e elementos de pontes | 20 | - | - | Resolução Gecex nº 852 | 2026-02-06 00:00:00 | - | Fabricação de produtos metálicos fabricados, 
+    7308.20.00 | - | -Torres e pórticos | 20 | - | - | Resolução Gecex nº 852 | 2026-02-06 00:00:00 | - | Fabricação de produtos metálicos fabricados, 
+    rows~1417
+  sheet 'Anexo VIII - Concessões OMC'
+    Anexo VIII - Concessões Tarifárias Decorrente |  |  |  |  |  |  |  |  | 
+    *Atualizado até a Resolução Gecex nº 447, de  |  |  |  |  |  |  |  |  | 
+    A coluna de "Setor do Produto (Divisão ISIC)" |  |  |  |  |  |  |  |  | 
+    NCM | Nº EX | Alíquota (%) | Descrição | Quota | Unidade da Quota | Observação | Ato de Inclusão | Início da Vigência | Setor do Produto  (Divisão ISIC)
+    1001.19.00 | - | 0 | -- Outros | 750000 | Toneladas | Quota conjunta paras as NCMs 1001.19.00 e 100 | Resolução Gecex nº 332 | 05/05/2022 | Produção vegetal, animal e caça
+    1001.99.00 | - | 0 | -- Outros | 750000 | Toneladas | Quota conjunta paras as NCMs 1001.19.00 e 100 | Resolução Gecex nº 332 | 05/05/2022 | Produção vegetal, animal e caça
+    1901.10.10 | 001 | 10.8 | - Próprio para alimentação infantil | - | - | - | Resolução Gecex nº 447 | 01/02/2023 | Fabricação de produtos alimentícios
+    1901.90.90 | 001 | 10.8 | - Leite modificado próprio para alimentação i | - | - | - | Resolução Gecex nº 447 | 01/02/2023 | Fabricação de produtos alimentícios
+    2620.99.90 | 001 | 0 | - Lixívia residual do tratamento de carnalita | - | - | - | Resolução Gecex nº 447 | 01/02/2023 | Extração de outros minerais
+    3706.10.00 | 001 | 0 | - Exceto os contendo apenas gravação de som | - | - | - | Resolução Gecex nº 447 | 01/02/2023 | Produção de filmes, vídeos e programas de tel
+    rows~64
+  sheet 'Anexo IX - DCC'
+    ANEXO IX - Lista de Elevações Tarifárias por  |  |  |  |  |  |  |  |  |  | 
+    *Atualizado até a Resolução Gecex nº 976, de  |  |  |  |  |  |  |  |  |  | 
+    A coluna de "Setor do Produto (Divisão ISIC)" |  |  |  |  |  |  |  |  |  | 
+    NCM | Nº Ex | Alíquota (%) | Descrição | Quota | Unidade quota | Início de vigência | Término de vigência | Ato de inclusão | Data do ato de inclusão | Setor do Produto  (Divisão ISIC)
+    2804.69.00 | - | 10 |  --Outro | - | - | 2026-06-08 00:00:00 | 2027-06-07 00:00:00 | Resolução Gecex nº 901 | 2026-06-08 00:00:00 | Fabricação de produtos químicos
+    2809.20.11 | - | 17.5 | Ácido fosfórico com teor de ferro inferior a  | - | - | 2026-10-17 00:00:00 | 2027-10-16 00:00:00 | Resolução Gecex nº 963 | 2026-10-02 00:00:00 | Fabricação de produtos químicos
+    2828.90.20 | - | 10.8 | Clorito de sódio | - | - | 2026-10-17 00:00:00 | 2027-10-16 00:00:00 | Resolução Gecex nº 963 | 2026-10-02 00:00:00 | Fabricação de produtos químicos
+    2835.39.20 | - | 17.5 | Pirofosfatos de sódio | - | - | 2026-01-19 00:00:00 | 2027-01-18 00:00:00 | Resolução Gecex nº 845 | 2026-01-15 00:00:00 | Fabricação de produtos químicos
+    2836.30.00 | - | 20 |  -Hidrogenocarbonato (bicarbonato) de sódio | - | - | 2026-10-17 00:00:00 | 2027-10-16 00:00:00 | Resolução Gecex nº 963 | 2026-10-02 00:00:00 | Fabricação de produtos químicos
+    2836.30.00 | 001 | 9 | Bicarbonato de sódio grau hemodiálise com pur | - | - | 2026-10-17 00:00:00 | 2027-10-16 00:00:00 | Resolução Gecex nº 963 | 2026-10-02 00:00:00 | Fabricação de produtos químicos
+    rows~154
+  sheet 'Anexo X - Automotivos ACE-14'
+    ANEXO X - Lista de Exceções Temporárias para  |  |  |  |  |  |  |  |  |  | 
+    *Atualizado até a Resolução Gecex nº 927, de  |  |  |  |  |  |  |  |  |  | 
+    1) Para efeito de interpretação do caput dest |  |  |  |  |  |  |  |  |  | 
+    A coluna de "Setor do Produto (Divisão ISIC)" |  |  |  |  |  |  |  |  |  | 
+    NCM | Nº Ex | Alíquota (%) | Descrição | Quota | Unidade quota | Início de vigência | Término de vigência | Ato de inclusão | Data do ato de inclusão | Setor do Produto  (Divisão ISIC)
+    8703.40.00 | 12 | 14 | Automóvel desmontado, assim classificado o au | - | - | 2025-07-01 00:00:00 | 2026-12-31 00:00:00 | Resolução Gecex nº 774 | 2025-07-30 00:00:00 | Fabricação de veículos automóveis, reboques e
+    8703.40.00 | 19 | 0 | Automóvel desmontado, assim classificado o au | 84500000 | US$ (FOB) | 2026-07-01 00:00:00 | 2026-12-31 00:00:00 | Resolução Gecex nº 927 | 2026-06-29 00:00:00 | Fabricação de veículos automóveis, reboques e
+    8703.60.00 | 12 | 14 | Automóvel desmontado, assim classificado o au | - | - | 2025-07-01 00:00:00 | 2026-12-31 00:00:00 | Resolução Gecex nº 774 | 2025-07-30 00:00:00 | Fabricação de veículos automóveis, reboques e
+    8703.60.00 | 19 | 0 | Automóvel desmontado, assim classificado o au | 281000000 | US$ (FOB) | 2026-07-01 00:00:00 | 2026-12-31 00:00:00 | Resolução Gecex nº 927 | 2026-06-29 00:00:00 | Fabricação de veículos automóveis, reboques e
+    8703.80.00 | 7 | 14 | Automóvel desmontado, assim classificado o au | - | - | 2026-07-01 00:00:00 | 2026-12-31 00:00:00 | Resolução Gecex nº 774 | 2025-07-30 00:00:00 | Fabricação de veículos automóveis, reboques e
+    rows~17
+  sheet 'Anexo XI - LETEC +'
+    ANEXO XI - Lista Temporaria de Exceções à Tar |  |  |  |  |  |  |  |  |  |  | 
+    *Atualizado até a Resolução Gecex nº 978, de  |  |  |  |  |  |  |  |  |  |  | 
+    1) As importações provenientes de países com  |  |  |  |  |  |  |  |  |  |  | 
+    A coluna de "Setor do Produto (Divisão ISIC)" |  |  |  |  |  |  |  |  |  |  | 
+    NCM | Nº Ex | Alíquota (%) | Descrição | Quota | Unidade quota | Início de vigência | Término de vigência | Ato de inclusão | Data do ato de inclusão | Setor do Produto  (Divisão ISIC) | 
+    2905.59.90 | - | 10.8 | Outros | - | - | 2026-10-06 00:00:00 | - | Resoluções Gecex nº 978 | 2026-11-06 00:00:00 | Fabricação de produtos químicos | 
+    2916.12.30 | - | 20 | De butila | - | - | 2025-12-05 00:00:00 | 2026-12-04 00:00:00 | Resoluções Gecex nº 978 | 2026-11-06 00:00:00 | Fabricação de produtos químicos | 
+    2916.12.30 | - | 20 | De butila | - | - | 2026-12-05 00:00:00 | 2027-12-04 00:00:00 | Resoluções Gecex nº 978 | 2026-11-06 00:00:00 | Fabricação de produtos químicos | 
+    2916.12.40 | - | 10.8 | Acrilato de 2-Etil-Hexila (Acrilato 2-EHA) | - | - | 2026-07-29 00:00:00 | 2028-07-28 00:00:00 | Resoluções Gecex nº 978 | 2026-11-06 00:00:00 | Fabricação de produtos químicos | 
+    2922.50.99 | - | 10.8 | Outros | - | - | 2025-03-01 00:00:00 | - | Resoluções Gecex nº 978 | 2026-11-06 00:00:00 | Fabricação de produtos químicos | 
+    rows~50
+== https://www.dubaicustoms.gov.ae/en/PoliciesAndNotices/Documents/HSCodeMaster-v3.3customers.xlsx -> 200 1191710
+  sheet 'HSCodeMaster'
+    OldHSCode | NewHSCode | LongDescAr | LongDescEn | StatisticalQtyUnit | DutyPercentage | VGNMat
+    01012110 | 010121100001 |  خيول اصيلة الانسال من اصل عربي   - ذكور خيول | Live pure-bred breeding  horses of Arabian  b | Kilograms | 0 | New Sub
+    01012110 | 010121100002 |  خيول اصيلة الانسال من اصل عربي   - إناث خيول | Live pure-bred breeding  horses of Arabian  b | Kilograms | 0 | New Sub
+    01012190 | 010121900001 |  خيول اصيلة الانسال ما عدا  الخيول التي من اص | Other live pure-bred breeding horses other th | Pieces/Units | 0 | New Sub
+    01012190 | 010121900002 |  خيول اصيلة الانسال ما عدا  الخيول التي من اص | Other live pure-bred breeding horses other th | Pieces/Units | 0 | New Sub
+    01012910 | 010129100001 | خيول رياضه من أصل غير عربي للرياضة  | Live sport horses other than pur- bred breedi | Pieces/Units | 0 | New Sub
+    01012910 | 010129100002 | خيول رياضه ما عدا  الخيول التي من اصل عربي    | Live sport horses other than pur- bred breedi | Pieces/Units | 0 | New Sub
+    01012910 | 010129100003 | خيول رياضه ما عدا  الخيول التي من اصل عربي    | Live sport horses other than pur- bred breedi | Pieces/Units | 0 | New Sub
+    01012910 | 010129100004 | خيول رياضه ما عدا  الخيول التي من اصل عربي    | Live sport horses other than pur- bred breedi | Pieces/Units | 0 | New Sub
+    01012920 | 010129200001 | خيول صغيرة الحجم (بوني) - خيول صغيرة الجسم (ب | live ponies other than pure- bred breeding an | Pieces/Units | 0 | New Sub
+    94031010 | 940310100000 |  طاولات (مكاتب)، من معدن من النوع المستخدم في | Metal office desk, being furniture. | Kilograms | 5 | Existing Matching
+    94031020 | 940310200000 |  طاولات ذات عجلات، من معدن من النوع المستخدم  | Metal tables with wheels, of a kind used in o | Kilograms | 5 | Existing Matching
+    94031030 | 940310300000 |  خزائن لحفظ الملفات، كهربائية، من معدن من الن | Electrical files cabInEts, of metal, of a kin | Kilograms | 5 | Existing Matching
+    94031090 | 940310900000 |  أثاث من معدن من النوع المستخدم في المكاتب (غ | Metal furniture of a kind used in offices, ex | Kilograms | 5 | Existing Matching
+    rows~13449
+== https://data.toll.no/api/3/action/package_list -> 200 636
+  NO packages: boundtariffconcessions, customstariffstructure, datogyldighetforvare, ekspedisjonsenhet, feilmelding, henvisning, innfoerselsavgift, innfoerselsreferanse, innfoerselsrestriksjon, landgruppe, lettelse, medlemsland, prosedyrekode, raavaretollavgiftssats, ratetradeagreements, reference, tilleggstollavgiftssats, tollavgiftssats, tollkvote, tolltariffstruktur, typetilfelle, utfoerselsavgift, utfoerselsreferanse, utfoerselsrestriksjon, valutakurs, valutakurs_historisk, varenummer
+== https://data.toll.no/api/3/action/package_show?id=boundtariffconcessions -> 200 5009
+  [boundtariffconcessions] Bound tariff concessions | For all commodity codes, this data set contains the current bound rates of duty. It may be in ad valorum, specific or both. The data set also contains the MFN (Most favourite nation) duty rate.
+     XML https://data.toll.no/dataset/4db0022e-cf52-4c88-94f0-4d8593d16682/resource/db2a4c0e-7601-4b52-ac22-23d018bfc180/download/boundtariffconcessions.xml
+     XSD https://data.toll.no/dataset/4db0022e-cf52-4c88-94f0-4d8593d16682/resource/a573d41b-cdb6-4514-bf27-d1ce03adac4d/download/boundtariffconcessions.xsd
+     JSON https://data.toll.no/dataset/4db0022e-cf52-4c88-94f0-4d8593d16682/resource/64b0402c-6606-4d19-b04f-76dadb9f2581/download/boundtariffconcessions.json
+     CSV https://data.toll.no/dataset/4db0022e-cf52-4c88-94f0-4d8593d16682/resource/4e318a51-8fbb-4dd2-abf6-469aca363a12/download/propertydescription_boundtariffconcessions.csv
+== https://data.toll.no/api/3/action/package_show?id=customstariffstructure -> 200 5602
+  [customstariffstructure] Customs tariff structure | The overview includes the Norwegian customs tariff's commodity number and associated item description. *The customs tariff description of goods* **(vareslag)** *shall not be used as type of goods in b
+     XML https://data.toll.no/dataset/4e6ec703-ca3c-4aad-b7f2-d9e45da21e0a/resource/1564857f-93bc-431e-80ba-efd91201c993/download/customstariffstructure.xml
+     XSD https://data.toll.no/dataset/4e6ec703-ca3c-4aad-b7f2-d9e45da21e0a/resource/1aac0bdc-5071-4f3e-957c-52bbe49933e9/download/customstariffstructure.xsd
+     JSON https://data.toll.no/dataset/4e6ec703-ca3c-4aad-b7f2-d9e45da21e0a/resource/b8595e94-71d8-41fc-9c83-9ce5980685ad/download/customstariffstructure.json
+     CSV https://data.toll.no/dataset/4e6ec703-ca3c-4aad-b7f2-d9e45da21e0a/resource/dc1dc66c-668a-4f6b-a495-f0a5acf1cdcd/download/propertydescription_customstariffstructure.csv
+== https://data.toll.no/api/3/action/package_show?id=raavaretollavgiftssats -> 200 4671
+  [raavaretollavgiftssats] Nåværende og fremtidige satser for råvaretollavgift / Current and future raw material customs duties | Gjeldende og fremtidige satser for råvaretollavgift for bearbeidede landbruksvarer. Varer fra EU deklareres kun med tollavgift/kode TL1. Varer fra tredjeland kan ha tollavgift og råvaretollavgift. Råv
+     XML https://data.toll.no/dataset/defd63af-4f5a-4d81-8501-ea454762b0ce/resource/0c028771-ceb4-4a1a-acec-8750bfafe2a3/download/raavaretollavgiftssats.xml
+     XSD https://data.toll.no/dataset/defd63af-4f5a-4d81-8501-ea454762b0ce/resource/8fbd580b-74bb-4aaa-b4d0-6b40e616446a/download/raavaretollavgiftssats.xsd
+     JSON https://data.toll.no/dataset/defd63af-4f5a-4d81-8501-ea454762b0ce/resource/a25dda2b-2cad-41dd-9558-bcab68020cc1/download/raavaretollavgiftssats.json
+== https://data.toll.no/api/3/action/package_show?id=ratetradeagreements -> 200 5233
+  [ratetradeagreements] Free trade agreements | An overview of Norway`s concessions given in the various free trade agreements between the EFTA-states and the applicable countries or group of countries, as well as the bilateral agreements between N
+     XML https://data.toll.no/dataset/35879701-da1e-40ed-90a1-30ef2f0c395c/resource/043f39a6-ed61-40fe-ad0d-65a7682b3b23/download/ratetradeagreements.xml
+     XSD https://data.toll.no/dataset/35879701-da1e-40ed-90a1-30ef2f0c395c/resource/7ea826c1-20f8-4b2a-a6ac-2716c6b869d8/download/ratetradeagreements.xsd
+     JSON https://data.toll.no/dataset/35879701-da1e-40ed-90a1-30ef2f0c395c/resource/fb5fed00-30b4-47c6-b8eb-46ebbb283541/download/ratetradeagreements.json
+     CSV https://data.toll.no/dataset/35879701-da1e-40ed-90a1-30ef2f0c395c/resource/6826f252-2b81-4c3f-9eb1-15ae8ec34db6/download/propertydescription_ratetradeagreements.csv
+== https://data.toll.no/api/3/action/package_show?id=tilleggstollavgiftssats -> 200 4267
+  [tilleggstollavgiftssats] Nåværende og fremtidige tilleggstollavgiftssatser / Current and future increased customs duty for imports | Gjeldende og fremtidige tilleggstollavgiftssatser for landbruksvarer og andre varer som krever tilleggstollavgift ved innførsel. Tilleggstollavgiftssats deklareres med kode TT1. Deklarasjonens rubrikk
+     XML https://data.toll.no/dataset/21e512d4-e8b6-4bf8-825e-1fb29156ae21/resource/db6189e5-4bca-4348-a819-cc63d6cbec4e/download/tilleggstollavgiftssats.xml
+     XSD https://data.toll.no/dataset/21e512d4-e8b6-4bf8-825e-1fb29156ae21/resource/c7c395cb-37b4-4d02-90e4-55a24f99e75d/download/tilleggstollavgiftssats.xsd
+     JSON https://data.toll.no/dataset/21e512d4-e8b6-4bf8-825e-1fb29156ae21/resource/fa782e8d-7575-469d-b7a9-8555e9759a52/download/tilleggstollavgiftssats.json
+== https://data.toll.no/api/3/action/package_show?id=tollavgiftssats -> 200 4501
+  [tollavgiftssats] Nåværende og fremtidige tollavgiftssatser / Current and future customs duty for imports | Gjeldende og fremtidige tollavgiftssatser for landbruksvarer, tekstilvarer, og andre varer som krever tollavgift ved innførsel. Tollavgiftssats deklareres med kode TL1. Deklarasjonens rubrikk 47. 
+
+ C
+     XML https://data.toll.no/dataset/6243277c-891e-4088-be79-0456d589d033/resource/267260e7-21ad-4d2f-b671-502805bf26e1/download/tollavgiftssats.xml
+     XSD https://data.toll.no/dataset/6243277c-891e-4088-be79-0456d589d033/resource/d5938578-ddbc-404f-9f29-4dbd771e52f9/download/tollavgiftssats.xsd
+     JSON https://data.toll.no/dataset/6243277c-891e-4088-be79-0456d589d033/resource/876e3a41-7a9c-438a-8592-137547a9263c/download/tollavgiftssats.json
+== https://data.toll.no/api/3/action/package_show?id=tolltariffstruktur -> 200 5826
+  [tolltariffstruktur] Tolltariff struktur | Oversikten omfatter tolltariffens varenummer og tilhørende varebeskrivelse **(vareslag)**. *Tolltariffens vareslag skal ikke brukes som varebeskrivelse i tolldeklarasjonens rubrikk 31.Tolltariffens va
+     XML https://data.toll.no/dataset/6350e783-b989-4c7c-9ec0-de2dcb97363c/resource/2c21a2a5-2eb1-492e-bb3f-51e2797b4e5a/download/tolltariffstruktur.xml
+     XSD https://data.toll.no/dataset/6350e783-b989-4c7c-9ec0-de2dcb97363c/resource/7647e2ad-23c1-4d97-86bb-8e69d29cdddb/download/tolltariffstruktur.xsd
+     JSON https://data.toll.no/dataset/6350e783-b989-4c7c-9ec0-de2dcb97363c/resource/68f78255-cbb0-4e75-86b1-3d5928816903/download/tolltariffstruktur.json
+     CSV https://data.toll.no/dataset/6350e783-b989-4c7c-9ec0-de2dcb97363c/resource/9a096683-02cf-4a0e-bdbc-ca72a01391d1/download/feltbeskrivelse_tolltariffstruktur.csv
+== https://www.sars.gov.za/legal-lprim-ce-sch1p1chpt1-to-99-schedule-no-1-part-1-chapters-1-to-99/ -> 200 2852812
+  ZA text chars 2812673
+ of subheading 9401.61.10 and 9401.61.20                     kg        20%         free         20%           free          18%               8%
+9401.99.29         1   ----     Other                                                                     kg        20%         free         20%           free          18%               8%
+9401.99.30         5   ---      Laminated plywood seats and backrests                                     kg        20%         free         20%           free          18%               8%
+9401.99.90         9   ---      Other                                                                     kg        20%         free         20%           free          18%               8%
+94.02                  Medical, surgical, dental or veterinary furniture (for example, operating tables, examination tables, hospital beds with mechanical fittings, dentists' chairs); barbers' chairs
+                       and similar chairs, having rotating as well as both reclining and elevating movements; parts of the foregoing articles:
+9402.10            3   -        Dentists', barbers' or similar chairs and parts thereof                   kg        free        free         free          free          free              free
+9402.90            8   -        Other                                                                     kg        free        free         free          free          free              free
+94.03                  Other furniture and parts thereof:
+9403.10            7   -        Metal furniture of a kind used in offices                                 kg        20%         free         free          free          18%               8%
+9403.20                -        Other metal furniture:
+9403.20.05         2   --       School-desks and similar desks, with metal frame and solid wooden         kg        20%         free         20%           free          18%               8%
+                                desk-tops
+9403.20.10         9   --       School-desks and similar desks, with metal frames and medium              kg        20%         free         20%           free          18%               8%
+                                density fibreboard (MDF) desktops
+9403.20.15         0   --       Other school-desks and seat combinations, sharing a single metal          kg        20%         free         20%           free          18%               8%
+                                frame, with desktops and seats of solid wood
+9403.20.20         6   --       Other school-desks and seat combinations, sharing a single metal          kg        20%         free         20%           free          18%               8%
+                                frame, with desktops and seats of medium density fibreboard (MDF)
+9403.20.90         7   --       Other                                                                     kg        20%         free         20%           free          18%               8%
+Date: 2026-11-13                                                           SCHEDULE 1 / PART 1 / SECTION XX                                                           Customs & Excise Tariff
+
+
+
+Heading /      CD      Article Description                                                              Statistical                                    Rate of Duty
+Subheading                                                                                                 Unit        General     EU / UK      EFTA          SADC     MERCOSUR     AfCFTA
+9403.30                -        Wooden furniture of a kind used in offices:
+9403.30.05         7   --       Desks, having one or more drawers, assembled                                u         20%        free        free          free       18%          8%
+9403.30.10         3   --       Desks, having one or more drawers, unassembled                              u         20%        free        free          free       18%          8%
+9403.30.15         4   --       Other
