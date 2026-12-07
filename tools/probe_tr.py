@@ -32,6 +32,7 @@ for key, url in FILES.items():
             rep.append(f"=== {key} | {name} | {sn!r} rows={len(df)} cols={df.shape[1]}")
             for i in range(min(8, len(df))):
                 rep.append(f"  {i}: " + " | ".join("" if str(c) == "nan" else str(c).replace("\n", " ")[:45] for c in df.iloc[i].tolist()))
+            if df.shape[1] == 0: continue
             codes = df[0].astype(str).str.replace(r"\D", "", regex=True)
             rep.append(f"  code-like rows: {(codes.str.len() >= 8).sum()}")
 (out / "tr_report2.txt").write_text("\n".join(rep), encoding="utf-8")
