@@ -7,6 +7,8 @@ Appends one entry per run with changes to data/<m>-tariff/changes.json:
   [{"date": "2026-12-07", "fetched_old": "...", "fetched_new": "...",
     "changes": [{"code": "...", "kind": "rate|added|removed|description", "old": ..., "new": ...}]}]
 Keeps the last 200 runs. The app uses this to alert brokers about codes they have used.
+An entry made right after the pipeline code itself changed is marked "method": true. Those differences come from
+how we read the source, not from the tariff, and are left out of the public change pages.
 """
 import json
 import subprocess
@@ -64,6 +66,16 @@ def diff(market, old, new):
     return ch
 
 
+def _last_commit(path):
+    out = subprocess.run(["git", "log", "-1", "--format=%ct", "--", path], cwd=ROOT, capture_output=True).stdout.decode().strip()
+    return int(out) if out else 0
+
+
+def method_changed(market, rel):
+    """True when the pipeline was edited after the data file was last committed."""
+    return _last_commit(f"pipelines/{market}_tariff.py") > _last_commit(rel)
+
+
 def main(market):
     rel = f"data/{market}-tariff/headings.json"
     path = ROOT / rel
@@ -83,7 +95,7 @@ def main(market):
     log_path = path.parent / "changes.json"
     log = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
     log.append({"date": date.today().isoformat(), "fetched_old": old.get("fetched"),
-                "fetched_new": new.get("fetched"), "changes": ch})
+                "fetched_new": new.get("fetched"), "method": method_changed(market, rel), "changes": ch})
     log_path.write_text(json.dumps(log[-KEEP:], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 

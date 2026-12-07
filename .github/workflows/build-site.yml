@@ -11,9 +11,12 @@ on:
     workflows: ["EIA diesel prices", "IFTA fuel tax rates", "CPSC HTS flags", "UK tariff", "TR tariff", "EU tariff", "CA tariff", "JP tariff", "CN tariff", "VN tariff", "MX tariff", "KR tariff", "BR tariff", "GCC tariff", "ZA tariff", "NZ tariff", "NO tariff"]
     types: [completed]
   workflow_dispatch:
+  schedule:
+    - cron: "19 3 * * *"  # daily: refresh the tariff feed status
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: build-site
@@ -61,6 +64,11 @@ jobs:
       - name: Previous build (for IndexNow)
         continue-on-error: true
         run: git clone -q --depth 1 -b site "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/prev || mkdir -p /tmp/prev
+      - name: Tariff feed status
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python pipelines/tariff_status.py
       - name: Build
         run: python site/build.py
       - name: Publish to the site branch (Hostinger deploys it)

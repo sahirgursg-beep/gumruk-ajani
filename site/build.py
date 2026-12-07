@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
-import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es
+import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes
 from html import escape as e
 from pathlib import Path
 
@@ -107,7 +107,7 @@ def page(path, title, desc, body, current=""):
 </main>
 <footer class="foot"><div class="wrap">
 <div><b>LoadAndDuty</b>Freight, trucking and import calculators built on published rules and official data. Estimates only: the carrier, tax authority or customs makes the final call.</div>
-<div><b>Tools</b><ul>{"".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, _, t, _ in TOOLS)}<li><a href="/diesel-prices/">Diesel prices this week</a></li></ul></div>
+<div><b>Tools</b><ul>{"".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, _, t, _ in TOOLS)}<li><a href="/diesel-prices/">Diesel prices this week</a></li><li><a href="/tariff-changes/">Tariff changes in 14 markets</a></li></ul></div>
 <div><b>About</b><ul><li><a href="/about/">About and sources</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 </div>
 <div class="wrap" style="margin-top:18px;font-size:13px;opacity:.8">LoadAndDuty is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom.</div>
@@ -443,6 +443,9 @@ def build():
             if (f.parent / "changes.json").exists():
                 shutil.copy(f.parent / "changes.json", DIST / "data" / key / "changes.json")
     guides.build(pages, page, intro, others)
+    feed = changes.build(pages, page, intro, SRC.parent / "data", SITE)
+    (DIST / "tariff-changes").mkdir(parents=True, exist_ok=True)
+    (DIST / "tariff-changes" / "feed.xml").write_text(feed, encoding="utf-8")
     refund.build(pages, page, intro, others)
 
     cards = "".join(f'<a class="card" href="{u}"><div class="tool-ico">{ICONS[k]}</div><h3>{e(t)}</h3><p>{e(d)}</p></a>' for u, k, t, d in TOOLS)
