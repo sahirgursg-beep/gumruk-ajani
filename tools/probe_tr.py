@@ -1,38 +1,26 @@
-"""Second probe: positional headers for every İthalat Rejimi / İGV sheet, plus the abbreviations doc text."""
-import io, re, time, urllib.parse, urllib.request, zipfile, pathlib
+"""Probe 3: Canada customs tariff xlsx structure + EU TARIC daily-update links."""
+import io, re, time, urllib.request, pathlib
 import pandas as pd
-FILES = {
-    "rejim": "https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim 2026 (27-08-2026).zip",
-    "igv": "https://ticaret.gov.tr/data/63bd486013b8763b44f9da6c/İGV.zip",
-}
-out = pathlib.Path("probe"); out.mkdir(exist_ok=True)
+UA = {"User-Agent": "Mozilla/5.0 (compatible; LoadAndDuty data pipeline; https://loadandduty.com/)"}
 rep = []
-def fetch(url):
-    req = urllib.request.Request(urllib.parse.quote(url, safe=":/"), headers={"User-Agent": "Mozilla/5.0 (LoadAndDuty data pipeline)"})
-    for a in range(6):
+def get(u):
+    for a in range(4):
         try:
-            return urllib.request.urlopen(req, timeout=180).read()
+            return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=180).read()
         except Exception as ex:
-            rep.append(f"!!! {ex}"); time.sleep(15 * (a + 1))
-for key, url in FILES.items():
-    blob = fetch(url)
-    if not blob: continue
-    z = zipfile.ZipFile(io.BytesIO(blob))
-    for info in z.infolist():
-        name = info.filename; low = name.lower()
-        if low.endswith(".docx"):
-            x = zipfile.ZipFile(io.BytesIO(z.read(info))).read("word/document.xml").decode("utf-8")
-            text = re.sub(r"</w:p>", "\n", x); text = re.sub(r"<[^>]+>", "", text)
-            rep.append(f"=== DOCX {name}\n{text[:6000]}")
-            continue
-        if not low.endswith((".xls", ".xlsx")) or "liste" not in low and "igv" not in low.replace("ı","i") and "ek" not in low:
-            continue
-        data = z.read(info)
-        for sn, df in pd.read_excel(io.BytesIO(data), sheet_name=None, header=None, dtype=str).items():
-            rep.append(f"=== {key} | {name} | {sn!r} rows={len(df)} cols={df.shape[1]}")
-            for i in range(min(8, len(df))):
-                rep.append(f"  {i}: " + " | ".join("" if str(c) == "nan" else str(c).replace("\n", " ")[:45] for c in df.iloc[i].tolist()))
-            if df.shape[1] == 0: continue
-            codes = df[0].astype(str).str.replace(r"\D", "", regex=True)
-            rep.append(f"  code-like rows: {(codes.str.len() >= 8).sum()}")
-(out / "tr_report2.txt").write_text("\n".join(rep), encoding="utf-8")
+            rep.append(f"!!! {u} {ex}"); time.sleep(10 * (a + 1))
+ca = get("https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/01-99/01-99-2026-3-eng.xlsx")
+if ca:
+    for sn, df in pd.read_excel(io.BytesIO(ca), sheet_name=None, header=None, dtype=str).items():
+        rep.append(f"=== CA sheet {sn!r} rows={len(df)} cols={df.shape[1]}")
+        for i in range(min(14, len(df))):
+            rep.append("  " + " | ".join("" if str(c) == "nan" else str(c)[:40] for c in df.iloc[i].tolist()))
+for u in ["https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+          "https://ec.europa.eu/taxation_customs/dds2/taric/daily_publications.jsp?Lang=en"]:
+    h = get(u)
+    if h:
+        t = h.decode("utf-8", "replace")
+        rep.append(f"=== EU {u} {len(t)}")
+        rep += ["  " + x for x in sorted(set(re.findall(r'href="([^"]+)"', t))) if re.search(r"daily|zip|xls|download|circabc", x, re.I)]
+pathlib.Path("probe").mkdir(exist_ok=True)
+pathlib.Path("probe/ca_eu.txt").write_text("\n".join(rep), encoding="utf-8")
