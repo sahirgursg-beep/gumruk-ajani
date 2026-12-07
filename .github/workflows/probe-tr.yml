@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pandas openpyxl xlrd
+      - run: pip install -q pandas openpyxl xlrd && sudo apt-get install -y -q poppler-utils
       - run: python tools/probe_tr.py
       - run: |
           git config user.name probe-bot; git config user.email actions@users.noreply.github.com

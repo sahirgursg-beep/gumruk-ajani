@@ -1,26 +1,18 @@
-"""Probe 10: Vietnam 2026 tariff workbook (Hon Gai customs branch, Google Drive)."""
-import io, urllib.request, pathlib
-import pandas as pd
+"""Probe 11: Mexico LIGIE consolidated text (with Tarifa)."""
+import subprocess, urllib.request, pathlib
 UA = {"User-Agent": "Mozilla/5.0 (compatible; LoadAndDuty data pipeline; https://loadandduty.com/)"}
 rep = []
-FID = "1xw13gLDwE5Syf3QMxj3u86vrjsSfNraJ"
-blob = b""
-for u in [f"https://drive.google.com/uc?export=download&id={FID}&confirm=t",
-          f"https://docs.google.com/spreadsheets/d/{FID}/export?format=xlsx"]:
-    try:
-        r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=300)
-        b = r.read(); rep.append(f"{u} -> {r.headers.get('Content-Type')} {len(b)} {b[:4]!r}")
-        if b[:2] == b"PK":
-            blob = b; break
-    except Exception as ex:
-        rep.append(f"!!! {u} {ex}")
-if blob:
-    x = pd.ExcelFile(io.BytesIO(blob))
-    rep.append("sheets: " + " | ".join(x.sheet_names))
-    for sn in x.sheet_names[:6]:
-        df = pd.read_excel(x, sheet_name=sn, header=None, dtype=str, nrows=12)
-        rep.append(f"=== {sn} cols={df.shape[1]}")
-        for i in range(len(df)):
-            rep.append("  " + " | ".join("" if str(c) == "nan" else str(c)[:28] for c in df.iloc[i].tolist()[:30]))
+u = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf"
+b = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=600).read()
+rep.append(f"{u} {len(b)} {b[:5]!r}")
+pathlib.Path("/tmp/m.pdf").write_bytes(b)
+info = subprocess.run(["pdfinfo", "/tmp/m.pdf"], capture_output=True, text=True).stdout
+rep.append(info)
+t = subprocess.run(["pdftotext", "-layout", "/tmp/m.pdf", "-"], capture_output=True).stdout.decode("utf-8", "replace")
+rep.append(f"text chars {len(t)}")
+i = t.find("9403.10")
+rep.append(t[i - 2500:i + 2500] if i > 0 else "no 9403.10")
+j = t.find("0101.21")
+rep.append(t[j - 1500:j + 1500] if j > 0 else "no 0101.21")
 pathlib.Path("probe").mkdir(exist_ok=True)
-pathlib.Path("probe/vn.txt").write_text("\n".join(rep), encoding="utf-8")
+pathlib.Path("probe/mx.txt").write_text("\n".join(rep), encoding="utf-8")
