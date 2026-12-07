@@ -1,0 +1,45 @@
+name: GCC tariff
+
+on:
+  schedule:
+    # Dubai Customs republishes the 12-digit GCC tariff workbook; check monthly.
+    - cron: "37 5 6 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "pipelines/gcc_tariff.py"
+      - ".github/workflows/gcc-tariff.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q openpyxl
+      - name: Tests
+        run: python -m unittest tests.test_gcc_tariff -v
+      - name: Fetch
+        run: python pipelines/gcc_tariff.py
+      - name: Record changes
+        run: python pipelines/tariff_changes.py gcc
+      - name: Commit data
+        run: |
+          git config user.name "loadandduty-bot"
+          git config user.email "loadandduty-bot@users.noreply.github.com"
+          git add data/gcc-tariff
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -qm "GCC tariff update"
+          git pull -q --rebase
+          git push -q

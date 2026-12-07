@@ -23,6 +23,10 @@ def rate_of(market, ln):
         return {"du": ln.get("du"), "igv": max([g.get("du") or 0 for g in ln.get("igv", [])] or [0])}
     if market == "vn":
         return {"duty": ln.get("duty"), "vat": ln.get("vat")}
+    if market in ("br", "gcc", "nz", "no"):
+        return {"duty": ln.get("duty"), "rate": ln.get("rate")} if market == "no" else ln.get("duty")
+    if market == "za":
+        return {k: ln.get(k) for k in ("general", "eu_uk", "efta", "sadc", "mercosur", "afcfta") if ln.get(k)}
     if market == "kr":
         return {"duty": ln.get("duty"), "korus": ln.get("korus")}
     if market == "mx":

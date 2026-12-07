@@ -1,0 +1,44 @@
+name: NZ tariff
+
+on:
+  schedule:
+    # NZ Customs refreshes its CusMod files daily; check weekly.
+    - cron: "53 4 * * 4"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "pipelines/nz_tariff.py"
+      - ".github/workflows/nz-tariff.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m unittest tests.test_nz_tariff -v
+      - name: Fetch
+        run: python pipelines/nz_tariff.py
+      - name: Record changes
+        run: python pipelines/tariff_changes.py nz
+      - name: Commit data
+        run: |
+          git config user.name "loadandduty-bot"
+          git config user.email "loadandduty-bot@users.noreply.github.com"
+          git add data/nz-tariff
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -qm "NZ tariff update"
+          git pull -q --rebase
+          git push -q
