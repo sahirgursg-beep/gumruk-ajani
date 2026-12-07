@@ -1,0 +1,21 @@
+OK  PH finder      200   19119   1.5s b'PTF'
+OK  MY ezhs        200   17593   1.1s b'JKDM HS Explorer'
+ERR TH customs       1.1s <HTTPError 403: 'Forbidden'>
+OK  ID insw        200    3911   1.0s b'Official Website Indonesia National Single Window'
+OK  IL shaarolami  200   43958   1.2s b'Customs Book'
+ERR IL gov           0.4s <HTTPError 403: 'Forbidden'>
+OK  CO dian        200   45318   0.7s b'Direcci&oacute;n de Impuestos y Aduanas Nacionales - DIAN'
+ERR CL aduana        0.2s <HTTPError 403: 'Forbidden'>
+OK  PE sunat       200  141434   1.5s b'SUNAT'
+OK  AR arca        200     274   0.9s b'<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"'
+OK  UA data        200   24658   1.0s b'{"help": "https://data.gov.ua/api/3/action/help_show?name=package_search", "success": true, "result": {"count": 2, "face'
+OK  ECOWAS         200  167910   1.4s b'Santo Ant\xc3\xa3o'
+OK  EAC            200  200000   1.2s b'East African Community'
+OK  EG             200   73615   1.0s b'\xd9\x85\xd8\xb5\xd9\x84\xd8\xad\xd8\xa9 \xd8\xa7\xd9\x84\xd8\xac\xd9\x85\xd8\xa7\xd8\xb1\xd9\x83 \xd8\xa7\xd9\x84\xd9\x85\xd8\xb5\xd8\xb1\xd9\x8a\xd8\xa9'
+OK  MA adii        200   31490   4.5s b'Administration des Douanes et Imp&ocirc;ts Indirects'
+OK  SG             200  200000   0.8s b'Home | Singapore Customs'
+ERR TW mof          25.5s URLError(OSError(101, 'Network is unreachable'))
+OK  KE kra         200  113123   4.8s b'Home - KRA'
+OK  GH gra         200  182712   3.1s b'GRA &#8211; Ghana Revenue Authority'
+OK  PK fbr         200   89114   1.5s b'FBR| Federal Board of Revenue - Government of Pakistan'
+OK  IN icegate     200  108874   4.1s b'Home | icegate'
