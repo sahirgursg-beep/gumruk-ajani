@@ -1,25 +1,24 @@
-"""Probe 28: CBIC tariff documents."""
-import re, ssl, urllib.request, pathlib, json, collections
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36", "Accept": "application/json, text/plain, */*"}
+"""Probe 29: Taiwan tariff open data."""
+import re, urllib.request, pathlib, json, io, zipfile, csv
+UA = {"User-Agent": "Mozilla/5.0 (compatible; LoadAndDuty data pipeline; https://loadandduty.com/)"}
 out = pathlib.Path("probe"); out.mkdir(exist_ok=True)
 rep = []
-der = urllib.request.urlopen("http://crt.sectigo.com/SectigoPublicServerAuthenticationCAOVR36.crt", timeout=60).read()
-ctx = ssl.create_default_context(); ctx.load_verify_locations(cadata=ssl.DER_cert_to_PEM_cert(der))
-def get(u, t=90):
-    return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t, context=ctx).read()
-B = "https://www.cbic.gov.in/api/"
-try:
-    d = json.loads(get(B + "getContentwithDoc/Tariff-Customs", 180))
-    rep.append(f"withDoc: {len(d)} items")
-    years = collections.Counter(x.get("year") for x in d); rep.append(f"years {years.most_common(10)}")
-    keys = collections.Counter(k for x in d for k in x); rep.append(f"keys {keys.most_common(40)}")
-    for x in d[:3]:
-        rep.append(json.dumps(x)[:1500])
-    docs = [x for x in d if x.get("cbicDocMsts") or x.get("docs") or x.get("filePath")]
-    rep.append(f"with docs {len(docs)}")
-    titles = collections.Counter((x.get("parentId"), x.get("year")) for x in d)
-    rep.append(f"parents {titles.most_common(15)}")
-    (out / "cbic_withdoc.json").write_text(json.dumps(d)[:3_000_000])
-except Exception as e:
-    rep.append(f"!! withDoc {e!r}")
-(out / "p28.txt").write_text("\n".join(rep))
+def get(u, t=300):
+    return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t).read()
+for ds in ("80871", "23994"):
+    try:
+        d = json.loads(get(f"https://data.gov.tw/api/v2/rest/dataset/{ds}"))
+        res = d.get("result", d)
+        rep.append(f"== {ds}: {json.dumps(res, ensure_ascii=False)[:2500]}")
+        for dist in res.get("distribution", []):
+            u = dist.get("resourceDownloadUrl") or dist.get("downloadURL")
+            if not u: continue
+            try:
+                b = get(u)
+                rep.append(f"  got {u} {len(b)} bytes head={b[:300]!r}")
+                (out / f"tw_{ds}_{len(rep)}.bin").write_bytes(b[:400000])
+            except Exception as e:
+                rep.append(f"  !! {u} {e!r}")
+    except Exception as e:
+        rep.append(f"!! {ds} {e!r}")
+(out / "p29.txt").write_text("\n".join(rep))
