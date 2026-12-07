@@ -158,11 +158,21 @@ def main():
     rates, sheets = {}, []
     for u in rate_files:
         wb = openpyxl.load_workbook(io.BytesIO(get(u)), read_only=True)
-        ws = wb.worksheets[0]
-        sheets.append(ws.title)
-        rates.update(read_rates(ws.iter_rows(values_only=True), today))
+        got = 0
+        for ws in wb.worksheets:  # a file may be split over several sheets
+            try:
+                part = read_rates(ws.iter_rows(values_only=True), today)
+            except ValueError:
+                continue
+            sheets.append(ws.title)
+            got += len(part)
+            rates.update(part)
+        print(f"{u.rsplit('/', 1)[-1]}: sheets {wb.sheetnames}, {got} numbers")
     wb = openpyxl.load_workbook(io.BytesIO(get(struct)), read_only=True)
-    heads = build(read_structure(wb.worksheets[0].iter_rows(values_only=True)), rates)
+    structure = read_structure(wb.worksheets[0].iter_rows(values_only=True))
+    known = {n for typ, n, _, _ in structure if typ == "TN8"}
+    print(f"structure {wb.sheetnames}: {len(known)} numbers; rated but not in structure: {len(set(rates) - known)}")
+    heads = build(structure, rates)
     lines = sum(len(v["lines"]) for v in heads.values())
     stamps = [as_date(s) for s in sheets if as_date(s)]
     updated = max(stamps).isoformat() if stamps else ""
