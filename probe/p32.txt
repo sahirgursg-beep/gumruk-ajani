@@ -1,0 +1,98 @@
+dutyrates 531024 bytes
+lines 11010
+uktzedCode,importDutyPreferentialRate,importDutyFullRate,importDutyLegalActId,exportDutyRate,exportDutyLegalActId
+0101210000,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+0101291000,5 %,5 %,ЗУ 2697-IX 19.10.2022,,
+0101299000,5 %,5 %,ЗУ 2697-IX 19.10.2022,,
+0101300000,5 %,5 %,ЗУ 2697-IX 19.10.2022,,
+0101900000,5 %,5 %,ЗУ 2697-IX 19.10.2022,,
+0102211000,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+0102213000,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+0102219000,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+0102290500,5 %,5 %,ЗУ 2697-IX 19.10.2022,,
+0102291000,5 %,5 %,ЗУ 2697-IX 19.10.2022,10 %,ЗУ 180/96-BP 07.05.1996
+0102292100,5 %,5 %,ЗУ 2697-IX 19.10.2022,10 %,ЗУ 180/96-BP 07.05.1996
+0102292900,5 %,5 %,ЗУ 2697-IX 19.10.2022,10 %,ЗУ 180/96-BP 07.05.1996
+0102294100,5 %,5 %,ЗУ 2697-IX 19.10.2022,10 %,ЗУ 180/96-BP 07.05.1996
+0102294900,15 %,15 %,ЗУ 2697-IX 19.10.2022,10 %,ЗУ 180/96-BP 07.05.1996
+0102295100,5 %,5 %,ЗУ 2697-IX 19.10.2022,10 %,ЗУ 180/96-BP 07.05.1996
+0102295900,5 %,5 %,ЗУ 2697-IX 19.10.2022,10 %,ЗУ 180/96-BP 07.05.1996
+0102296100,5 %,5 %,ЗУ 2697-IX 19.10.2022,10 %,ЗУ 180/96-BP 07.05.1996
+0102296900,5 %,5 %,ЗУ 2697-IX 19.10.2022,10 %,ЗУ 180/96-BP 07.05.1996
+0102299100,5 %,5 %,ЗУ 2697-IX 19.10.2022,10 %,ЗУ 180/96-BP 07.05.1996
+0102299900,5 %,5 %,ЗУ 2697-IX 19.10.2022,10 %,ЗУ 180/96-BP 07.05.1996
+0102310000,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+0102391000,5 %,5 %,ЗУ 2697-IX 19.10.2022,,
+0102399000,5 %,5 %,ЗУ 2697-IX 19.10.2022,10 %,ЗУ 180/96-BP 07.05.1996
+0102902000,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403105100,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403105800,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403109100,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403109300,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403109800,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403202000,0 %,5 %,ЗУ 2697-IX 19.10.2022,,
+9403208000,0 %,5 %,ЗУ 2697-IX 19.10.2022,,
+9403301100,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403301900,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403309100,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403309900,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403401000,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403409000,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403500000,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+9403601000,0 %,0 %,ЗУ 2697-IX 19.10.2022,,
+NOTES: Набір містить інформацію про cтавки ввізного мита та вивізного мита на живу худобу, шкіряну сировину, насіння деяких видів олійних культур, відходи та брухт чорних металів, брухт легованих чорних металів, брухт кольорових металів та напівфабрикати з їх використанням, природний газ у газоподібному стані, природний газ у скрапленому стані, скраплений газ (крім природного)
+  RES CSV dutyRates https://data.gov.ua/dataset/094e07c8-aa6c-42eb-9f68-edd0661e4fcb/resource/e006a64a-98f9-4074-9c3d-08da9db38e7a/download/dutyrates.csv Набір містить інформацію про ставки ввізного мита та вивізного мита на живу худобу, шкіряну сировину, насіння деяких видів олійних культур, відходи та брухт чорних металів, брухт легованих чорних металів, брухт кольорових металів та напівфабрикати з їх використанням, природний газ у газоподібному ст
+== [УКТЗЕД класифікатор] scsu-dictionary-classificators | Відомчі класифікатори інформації з питань державної митної справи, які використовуються у процесі оформлення митних декл | 2026-10-22T06:23:46.919576
+    CSV transportTypes https://data.gov.ua/dataset/eb5e64c6-b31b-439c-b4be-00c404c40367/resource/aa1b8c95-1e85-4ed9-8bea-a3fc839c50e0/download/transporttypes.csv
+    CSV packagingTypes https://data.gov.ua/dataset/eb5e64c6-b31b-439c-b4be-00c404c40367/resource/481f1dcb-5ab1-4b9d-a5ba-be350eef6806/download/packagingtypes.csv
+    CSV documents https://data.gov.ua/dataset/eb5e64c6-b31b-439c-b4be-00c404c40367/resource/e21eece7-cb91-46e3-84d7-1ec674a40d03/download/documents.csv
+    CSV guaranteeMeasures https://data.gov.ua/dataset/eb5e64c6-b31b-439c-b4be-00c404c40367/resource/a742623c-3368-4a69-ac2e-fd172de353f1/download/guaranteemeasures.csv
+== [номенклатура УКТ ЗЕД] 4c9d8ea6-5ffc-42fd-afab-d8e100725afd | Коди товарів згідно з УКТ ЗЕД, на переміщення яких через митний кордон України у відповідному напрямку встановлено обмеж | 2026-09-02T08:58:08.535507
+    CSV restrictions https://data.gov.ua/dataset/42e93932-a17a-4d8d-bead-e16b3ed48eaf/resource/b26bce00-6d6b-4a02-af24-a4621eeb9105/download/restrictions.csv
+== [номенклатура УКТ ЗЕД] scsu-product-codes-are-prohibited-from-being-moved | Коди товарів згідно з УКТ ЗЕД, на переміщення яких через митний кордон України у відповідному напрямку встановлено забор | 2026-09-02T07:35:58.559307
+    CSV prohibitions https://data.gov.ua/dataset/0b96e44e-01a5-4168-91fc-3ee94292b9a4/resource/74e0ec23-61bc-432d-99ef-e3d578c43d80/download/prohibitions.csv
+== [scsu] scsu-information-relating-to-offences | Знеособлена інформація, яка стосується правопорушень | 2026-10-28T09:34:21.853674
+    CSV offences https://data.gov.ua/dataset/072b9dd5-2d08-4f10-a950-082c7327f7ff/resource/9182090e-e484-4b48-9e6a-ff7cf48f26a7/download/offences.csv
+== [scsu] scsu-register-guarantors | Реєстр гарантів | 2026-09-22T07:53:12.962893
+    сsv Реєстр гарантів https://data.gov.ua/dataset/47c15867-b296-4bf4-8f12-efaf175cdec0/resource/f14e4a13-4223-4c3f-8fd0-0036f0d7eee8/download/reiestr-garantiv.csv
+== [scsu] scsu-structure | Інформація про структуру (організаційну структуру) розпорядника інформації | 2026-07-30T11:25:37.811912
+    CSV orgStructure https://data.gov.ua/dataset/b0b35dbd-9f01-455b-a018-60791c4e1e80/resource/85aa2bee-1ee3-4706-af82-177c1c127d88/download/orgstructure.csv
+== [scsu] scsu-registry-of-datasets | Реєстр наборів даних, що перебувають у володінні розпорядника інформації | 2025-12-29T11:08:47.242921
+    XLSX Реєстр наборів даних, що перебувають у володінні розпорядника інформації - Держмитслужби https://data.gov.ua/dataset/9e7507e6-bb7b-4182-8649-693d7520cd06/resource/42736891-dbb3-4fbc-a26f-7636d804a47f/download/reiestr-naboriv-danikh-derzhmitsluzhbi.xlsx
+== [scsu] scsu-normative-legal-acts | Інформація про нормативно-правові засади діяльності розпорядника інформації | 2026-09-22T10:09:58.099527
+    сsv legalBases https://data.gov.ua/dataset/8f2b8a94-1d3a-45c5-b88a-a00afe1188bc/resource/1daacfa5-49fa-4415-8032-70520fb6d38d/download/legalbase.csv
+== [scsu] scsu-general-information | Знеособлена інформація щодо загальних питань роботи митного органу | 2026-08-18T10:00:47.161470
+    CSV guidance https://data.gov.ua/dataset/f462f599-5d08-4512-afd8-9d06630e23d2/resource/986e5221-c1f4-4045-88a9-103045b00bd8/download/guidance.csv
+== [scsu] scsu-information-about-received-property | Інформація про отримане майно (обладнання, програмне забезпечення) у рамках міжнародної технічної допомоги | 2026-08-05T08:05:18.028511
+    CSV assets https://data.gov.ua/dataset/2203c311-db7d-45ed-a933-64199c6934f2/resource/87a78723-8fe3-4d1b-bfa9-13a6ad010ac2/download/assets.csv
+== [scsu] scsu-number-of-foreign-vehicles | Інформація про кількість іноземних транспортних засобів комерційного призначення, що в’їхали на митну територію України, | 2026-11-12T14:06:50.633747
+    CSV foreignVehicles https://data.gov.ua/dataset/c831e34e-973e-4d73-a82d-c9bc514d7285/resource/884d2c01-7027-4523-898f-291047356c87/download/foreignvehicles.csv
+== [scsu] scsu-register-duty-free-shops | Реєстр підприємств, яким надано дозвіл на відкриття та експлуатацію магазину безмитної торгівлі | 2026-07-09T09:18:30.435927
+    XLS Реєстр магазинів безмитної торгівлі https://data.gov.ua/dataset/6bec2feb-18ac-4385-a550-b8476003f6cf/resource/3c451cc2-df09-4fcd-9dae-d84c01a54836/download/reiestr-pidpriiemstv_-iakim-nadano-dozvil-na-ekspluatatsiiu-magaziniv-bezmitnoyi-torgivli_01-04-.xls
+== [scsu] scsu-register-customs-brokers | Реєстр підприємств, яким надано дозвіл на провадження митної брокерської діяльності | 2026-07-09T09:17:14.375051
+    XLSX Реєстр підприємств, яким надано дозвіл на провадження митної брокерської діяльності  https://data.gov.ua/dataset/1026093b-6e35-4d27-9091-895c7b7bc37f/resource/057edb7b-23c5-4925-b9fa-e1841aab5a46/download/reiestr-pidpriiemstv_-iakim-nadano-dozvil-na-provadzhennia-mitnoyi-brokerskoyi-diialnosti_01-04.xlsx
+== [scsu] scsu-single-window | Інформація про функціонування єдиного державного інформаційного порталу «Єдине вікно для міжнародної торгівлі» | 2026-07-09T09:12:25.692059
+    XLSX Додаток до листа на ВПСтаВзГ (про надання інформації) https://data.gov.ua/dataset/7fcb6e27-0c77-4b23-865b-0fc31f04ae50/resource/b7a8d483-29ac-4ea8-a52a-3d2ec8268143/download/dodatok-do-lista-na-vpstavzg-pro-nadannia-informatsiyi.xlsx
+== [scsu] scsu-register-customs-storages | Реєстр підприємств, яким надано дозвіл на відкриття та експлуатацію митного складу | 2026-07-09T09:25:02.720403
+    XLS Реєстр підприємств, яким надано дозвіл на відкриття та експлуатацію митного складу https://data.gov.ua/dataset/bc0b0d8c-a4ff-40fe-93eb-cda6a299cba7/resource/f2cecf91-6218-439f-b82a-a88257da3585/download/reiestr-pidpriiemstv_-iakim-nadano-dozvil-na-vidkrittia-ta-ekspluatatsiiu-mitnogo-skladu_01-04-2.xls
+== [scsu] scsu-register-temporary-customs-storages | Реєстр підприємств, яким надано дозвіл на відкриття та експлуатацію складу тимчасового зберігання | 2026-07-09T09:23:04.285045
+    XLS Реєстр підприємств, яким надано дозвіл на відкриття та експлуатацію складів тимчасового зберігання https://data.gov.ua/dataset/95e1d25d-a4dd-45e1-8a32-2d769d72afdd/resource/f2bdef5d-340d-451c-8eff-b66097d11e26/download/reiestr-pidpriiemstv_-iakim-nadano-dozvil-na-ekspluatatsiiu-skladu-timchasovogo-zberigannia-_10-.xls
+== [scsu] scsu-registe-property-limitation | Перелік об’єктів права інтелектуальної власності, зареєстрованих у митному реєстрі | 2026-11-30T14:42:14.223533
+    CSV intellectualPropertyObjects https://data.gov.ua/dataset/ce2817c8-a6da-4816-93b4-07a55085e7a7/resource/34618bd9-d4e0-443d-9837-1459a2147419/download/intellectualpropertyobjects.csv
+== [scsu] scsu-product-codes-are-prohibited-from-being-moved | Коди товарів згідно з УКТ ЗЕД, на переміщення яких через митний кордон України у відповідному напрямку встановлено забор | 2026-09-02T07:35:58.559307
+    CSV prohibitions https://data.gov.ua/dataset/0b96e44e-01a5-4168-91fc-3ee94292b9a4/resource/74e0ec23-61bc-432d-99ef-e3d578c43d80/download/prohibitions.csv
+== [scsu] scsu-register-export-import-declarations-source | Знеособлена інформація щодо конкретних експортно-імпортних операцій, внесена декларантами до митної декларації відповідн | 2026-12-05T16:26:52.059540
+    gzip CD_UA_2021-05 https://data.gov.ua/dataset/cf37fc56-2eb5-4b6c-81d2-d790e3264111/resource/b08d6c4f-6b33-4cb3-8070-b0354154eabc/download/cd_ua_2021-05-json.gz
+    gzip CD_UA_2021-04 https://data.gov.ua/dataset/cf37fc56-2eb5-4b6c-81d2-d790e3264111/resource/5249248b-1fc5-476f-b726-63cf46d5b262/download/cd_ua_2021-04-json.gz
+    gzip CD_UA_2021-03 https://data.gov.ua/dataset/cf37fc56-2eb5-4b6c-81d2-d790e3264111/resource/856c4a30-aff7-46f9-a2f2-69cf47883d40/download/cd_ua_2021-03-json.gz
+    gzip CD_UA_2021-02 https://data.gov.ua/dataset/cf37fc56-2eb5-4b6c-81d2-d790e3264111/resource/cb10b7d1-7595-42d3-b5e0-a20faa3286f9/download/cd_ua_2021-02-json.gz
+== [scsu] scsu-register-trade-entity | Інформація про взяття на облік осіб, які під час провадження діяльності є учасниками відносин, що регулюються законодавс | 2026-11-12T14:08:00.615072
+    CSV tradeEntities https://data.gov.ua/dataset/0cfd5f52-aef1-4b7b-ac71-99df94953200/resource/ba10dc41-47d4-4bac-bbb2-decc8b232e00/download/tradeentities.csv
+== [scsu] scsu-directory-of-territorial-bodies | Довідник підприємств, установ, організацій, що належать до сфери управління розпорядника інформації, та територіальних о | 2026-08-17T08:36:52.949413
+    CSV organizationUnits https://data.gov.ua/dataset/bff88be5-d72b-4f96-b0f7-f057a284a14e/resource/1fe8ac64-1d12-4ff6-9665-f84a4f666fda/download/organizationunits.csv
+    CSV organizations.csv https://data.gov.ua/dataset/bff88be5-d72b-4f96-b0f7-f057a284a14e/resource/c1ffdd8b-1fc1-4920-a6ed-7a8bfa915349/download/organizations.csv
+    CSV posts https://data.gov.ua/dataset/bff88be5-d72b-4f96-b0f7-f057a284a14e/resource/29c7e5ff-1e95-4f71-ae7e-c73f920729e6/download/posts.csv
+== [scsu] scsu-dictionary-listofdeliverypoints | Перелік місць доставки | 2026-10-06T12:00:34.745948
+    CSV deliveryPoints https://data.gov.ua/dataset/ef51769f-697e-4835-aebe-3ae528c9238b/resource/ffefb5c9-2b35-4b81-8129-0a8f035719d3/download/deliverypoints.csv
+== [scsu] scsu-register-free-customs-zone | Реєстр підприємств, яким надано дозвіл на відкриття та експлуатацію вільної митної зони комерційного або сервісного типу | 2026-07-09T09:15:58.668866
+    XLSX Реєстр підприємств, яким надано дозвіл на відкриття та експлуатацію вільної митної зони комерційного або сервісного типу https://data.gov.ua/dataset/8a2cc01c-430a-4cb9-a097-eba03dca7311/resource/f4fd67d2-4241-4b33-8d27-1270440741eb/download/reiestr-pidpriiemstv_-iakim-nadano-dozvil-na-vidkrittia-ta-ekspluatatsiiu-vilnikh-mitnikh-zon.xlsx
