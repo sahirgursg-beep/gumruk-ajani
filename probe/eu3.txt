@@ -1,0 +1,55 @@
+GET https://ec.europa.eu/taxation_customs/dds2/taric/taric_management.jsp?publicationDate=2026-12-04+19%3A23&message=extract -> application/zip 63633 bytes
+--- Goods_Nomenclature_20261204_1923.xlsx 12274
+  sheet Goods_Nomenclature
+   GOODS CODE | START_DATE | END_DATE | LANG_COD | HIER_POS | INDENTS | DESCR_TEXT | PUBLISH | DESCR_START_DATE | REC_SEQ_NUM
+   390791903080 | 23/11/2026 00:00 |  | CS | 10 | ---- | Vinylesterové pryskyřice | UPDATE | 23/11/2026 00:00 | 251
+   390791903080 | 23/11/2026 00:00 |  | DA | 10 | ---- | Vinylesterharpikser | UPDATE | 23/11/2026 00:00 | 252
+   390791903080 | 23/11/2026 00:00 |  | DE | 10 | ---- | Vinylesterharze | UPDATE | 23/11/2026 00:00 | 253
+   390791903080 | 23/11/2026 00:00 |  | EL | 10 | ---- | Ρητίνες βινυλεστέρα | UPDATE | 23/11/2026 00:00 | 254
+   390791903080 | 23/11/2026 00:00 |  | ES | 10 | ---- | Resinas de éster vinílico | UPDATE | 23/11/2026 00:00 | 255
+   390791903080 | 23/11/2026 00:00 |  | ET | 10 | ---- | Vinüülestervaigud | UPDATE | 23/11/2026 00:00 | 256
+   390791903080 | 23/11/2026 00:00 |  | FI | 10 | ---- | Vinyyliesterihartsit | UPDATE | 23/11/2026 00:00 | 257
+--- Add_Codes_20261204_1923.xlsx 6623
+  sheet Add_Codes
+   ADD_CODE | LANG_COD | DESCR_TEXT | PUBLISH | START_DATE | END_DATE | DESCR_START_DATE | REC_SEQ_NUM
+   88IT | BG | Bridgestone (Tianjin) Tire Com | INSERT | 05/12/2026 00:00 |  | 05/12/2026 00:00 | 4
+   88IT | CS | Bridgestone (Tianjin) Tire Com | INSERT | 05/12/2026 00:00 |  | 05/12/2026 00:00 | 5
+   88IT | DA | Bridgestone (Tianjin) Tire Com | INSERT | 05/12/2026 00:00 |  | 05/12/2026 00:00 | 6
+   88IT | DE | Bridgestone (Tianjin) Tire Com | INSERT | 05/12/2026 00:00 |  | 05/12/2026 00:00 | 7
+   88IT | EL | Bridgestone (Tianjin) Tire Com | INSERT | 05/12/2026 00:00 |  | 05/12/2026 00:00 | 8
+   88IT | EN | Bridgestone (Tianjin) Tire Com | INSERT | 05/12/2026 00:00 |  | 05/12/2026 00:00 | 9
+   88IT | ES | Bridgestone (Tianjin) Tire Com | INSERT | 05/12/2026 00:00 |  | 05/12/2026 00:00 | 10
+--- Certificates_20261204_1923.xlsx 3474
+  sheet Certificates
+   CERTIFICATE | LANG_COD | DESCR | PUBLISH | START_DATE | END_DATE | DESCR_START_DATE | REC_SEQ_NUM
+--- Footnotes_20261204_1923.xlsx 3557
+  sheet Footnotes
+   FOOTNOTE | LANG_COD | DESCR | PUBLISH | START_DATE | END_DATE | DESCR_START_DATE | REC_SEQ_NUM
+   CD01053 |  |  | UPDATE | 10/05/2026 00:00 |  | 10/05/2026 00:00 | 94
+--- Measures_20261204_1923.xlsx 25698
+  sheet Measures
+   GOODS CODE | ADD_CODE | ORD_NUMB | START_DATE | DESCR_START_DATE | END_DATE | RED_IND | REGULATION | DUTY | GEOGR_AREA | MEAS_TYP_ID | PUBLISH | REC_SEQ_NUM
+   4809900010 | 88FO |  | 07/08/2026 00:00 |  |  |  | REGULATION R1914/26 |  | CN | 553 | DELETE | 52
+   4809900010 | 8999 |  | 07/08/2026 00:00 |  |  |  | REGULATION R1914/26 |  | CN | 553 | DELETE | 58
+   4811900010 | 88FO |  | 07/08/2026 00:00 |  |  |  | REGULATION R1914/26 |  | CN | 553 | DELETE | 60
+   4811900010 | 8999 |  | 07/08/2026 00:00 |  |  |  | REGULATION R1914/26 |  | CN | 553 | DELETE | 66
+   4816900010 | 88FO |  | 07/08/2026 00:00 |  |  |  | REGULATION R1914/26 |  | CN | 553 | DELETE | 68
+   4816900010 | 8999 |  | 07/08/2026 00:00 |  |  |  | REGULATION R1914/26 |  | CN | 553 | DELETE | 74
+   4823908520 | 88FO |  | 07/08/2026 00:00 |  |  |  | REGULATION R1914/26 |  | CN | 553 | DELETE | 76
+--- Measure_Conditions_20261204_1923.xlsx 39531
+  sheet Measure_Conditions
+   GOODS CODE | ADD_CODE | ORDER_NUM | START_DATE | END_DATE | ORIGIN | MEAS_TYPE | MEAS_COND_CODE | MEAS_COND_SEQ | CERTIFICATE | COND_AMOUNT | COND_MON_UNIT | COND_MEAS_UNIT | COND_MEAS_UNIT_QUAL | MEAS_ACT_CODE | PUBLISH | REC_SEQ_NUM
+   4809900010 | 88FO |  | 10/05/2026 00:00 |  | CN | 554 | A | 6 |  |  |  |  |  | 01 | INSERT | 97
+   4809900010 | 88FO |  | 10/05/2026 00:00 |  | CN | 554 | A | 1 | D008 |  |  |  |  | 01 | INSERT | 98
+   4811900010 | 88FO |  | 10/05/2026 00:00 |  | CN | 554 | A | 6 |  |  |  |  |  | 01 | INSERT | 103
+   4811900010 | 88FO |  | 10/05/2026 00:00 |  | CN | 554 | A | 1 | D008 |  |  |  |  | 01 | INSERT | 104
+   4816900010 | 88FO |  | 10/05/2026 00:00 |  | CN | 554 | A | 6 |  |  |  |  |  | 01 | INSERT | 109
+   4816900010 | 88FO |  | 10/05/2026 00:00 |  | CN | 554 | A | 1 | D008 |  |  |  |  | 01 | INSERT | 110
+   4823908520 | 88FO |  | 10/05/2026 00:00 |  | CN | 554 | A | 6 |  |  |  |  |  | 01 | INSERT | 115
+--- Measure_Footnotes_20261204_1923.xlsx 3760
+  sheet Measure_Footnotes
+   GOODS CODE | ADD_CODE | ORDER_NUM | START_DATE | END_DATE | ORIGIN_CODE | MEAS_TYPE | FOOTNOTE | PUBLISH | REC_SEQ_NUM
+   4809900010 | 88FO |  | 10/05/2026 00:00 |  | CN | 554 | CD01053 | UPDATE | 94
+   4823908520 | 88FO |  | 10/05/2026 00:00 |  | CN | 554 | CD01053 | UPDATE | 94
+   4816900010 | 88FO |  | 10/05/2026 00:00 |  | CN | 554 | CD01053 | UPDATE | 94
+   4811900010 | 88FO |  | 10/05/2026 00:00 |  | CN | 554 | CD01053 | UPDATE | 94
