@@ -21,6 +21,10 @@ KEEP = 200
 def rate_of(market, ln):
     if market == "tr":
         return {"du": ln.get("du"), "igv": max([g.get("du") or 0 for g in ln.get("igv", [])] or [0])}
+    if market == "cn":
+        return {"duty": ln.get("duty"), "general": ln.get("general")}
+    if market == "jp":
+        return {"duty": ln.get("duty"), "general": ln.get("general")}
     if market == "ca":
         return {k: ln.get(k) for k in ("mfn", "ust", "ceut", "ukt", "gt") if ln.get(k)}
     return ln.get("duty")

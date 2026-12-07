@@ -1,0 +1,45 @@
+name: CN tariff
+
+on:
+  schedule:
+    # The annual tariff is published at year end; check monthly (and in January).
+    - cron: "29 6 3 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "pipelines/cn_tariff.py"
+      - ".github/workflows/cn-tariff.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -q poppler-utils
+      - name: Tests
+        run: python -m unittest tests.test_cn_tariff -v
+      - name: Fetch
+        run: python pipelines/cn_tariff.py
+      - name: Record changes
+        run: python pipelines/tariff_changes.py cn
+      - name: Commit data
+        run: |
+          git config user.name "loadandduty-bot"
+          git config user.email "loadandduty-bot@users.noreply.github.com"
+          git add data/cn-tariff
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -qm "CN tariff update"
+          git pull -q --rebase
+          git push -q
