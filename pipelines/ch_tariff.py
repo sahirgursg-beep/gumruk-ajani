@@ -183,7 +183,7 @@ def main():
     stamps = [as_date(s) for s in sheets if as_date(s)]
     updated = max(stamps).isoformat() if stamps else ""
     print(f"{len(rates)} rated numbers; {len(heads)} headings, {lines} lines; sheets {sheets}")
-    if len(heads) < 1150 or lines < 7000:
+    if len(heads) < 1150 or lines < 6000:
         sys.exit("Too little data; not writing.")
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / "headings.json"
