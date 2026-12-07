@@ -1,0 +1,82 @@
+https://drive.google.com/uc?export=download&id=1xw13gLDwE5Syf3QMxj3u86vrjsSfNraJ&confirm=t -> text/html; charset=utf-8 2485 b'<!DO'
+https://docs.google.com/spreadsheets/d/1xw13gLDwE5Syf3QMxj3u86vrjsSfNraJ/export?format=xlsx -> application/vnd.openxmlformats-officedocument.spreadsheetml.sheet 32257388 b'PK\x03\x04'
+sheets: BIA | HT | BT2026 | BANG | 6QT | PL1 | PL2 | AC | AT | AJ | VJ | AK | AANZ | AI | VK | VC | EAV | CPTPP | AKH | EV-NK | EU | VNCU | UKV | VI | RCEPT-A | B | C | D | E | F | XK | EV-XK | UKV-XK | CPTPP-XK | DB | MT | CU | MOI
+=== BIA cols=0
+=== HT cols=11
+   |  |  |  |  |  |  |  |  |  | 
+   |  |  |  |  |  |  |  |  |  | 
+   |  |  |  |  |  |  |  |  |  | 
+   |  |  |  |  |  |  |  |  |  | 
+   | STT | Nội dung cập nhật | Viết tắt | Mẫu C/O | Số văn bản | Ngày văn bản | Ngày hiệu lực | Văn bản bị sửa đổi/thay thế | Ngày hiệu lực | Ghi chú
+   | I | Danh mục hàng hóa XNK Việt N |  |  |  |  |  |  |  | 
+   | 1 | Danh mục hàng hóa XNK |  |  | 31/2022/TT-BTC | 06/08/2022 | 29/12/2022 | 65/2017/TT-BTC | 2017-06-27 00:00:00 | 
+   | II | Các biểu thuế liên quan đến  |  |  |  |  |  |  |  | 
+   | 1 | Biểu thuế nhập khẩu thông th | NKTT |  | 15/2023/QĐ-TTg | 2023-05-31 00:00:00 | 2023-07-15 00:00:00 | 45/2017/QĐ-TTg | 2017-11-16 00:00:00 | Cập nhật thay đổi theo BT NK
+   | 2 | Biểu thuế nhập khẩu ưu đãi  | NKUD |  | 26/2023/NĐ-CP
+144/2024/ND-CP | 31/05/2023
+01/11/2024
+10/02/ | 15/07/2023
+16/12/2024
+10/02/ | 57/2020/NĐ-CP | 05/20/2020 | 
+   | 3 | Biểu thuế giá trị gia tăng | VAT |  | 174/2025/NĐ-CP
+181/2025/NĐ/C | 30/06/2025
+01/07/2025 | 01/07/2025
+01/07/2025 |  |  | 
+   | 4 | Biểu thuế nhập khẩu ưu đãi đ | ACFTA | E | 118/2022/NĐ-CP | 2022-12-30 00:00:00 | 2022-12-30 00:00:00 | 153/2017/NĐ-CP | 2018-01-01 00:00:00 | 
+=== BT2026 cols=101
+  1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3 |  |  |  | V | Mã hàng | Mô tả hàng hoá - Tiếng Việt | Mô tả hàng hoá - Tiếng Anh | Đơn vị
+tính | Unit of quantity | NK
+TT | Văn bản | Ngày hiệu lực | NK
+ưu
+đãi | Văn bản | Ngày hiệu lực | VAT | Văn bản | Ngày hiệu lực | ACFTA | Văn bản | Ngày hiệu lực | ATIGA | Văn bản | Ngày hiệu lực | AJCEP | Văn bản | Ngày hiệu lực | VJEPA | Văn bản
+  4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  5 |  |  |  | A | B | C | E | D |  | 1 |  |  | 2 |  |  | 3 |  |  | 4 |  |  | 5 | 10 | 10 | 6 |  |  | 7 | 
+  6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  8 | Phần | 1 |  |  |  | PHẦN I | SECTION I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  9 | Phần 2 | 2 |  |  |  | ĐỘNG VẬT SỐNG; CÁC SẢN PHẨM  | LIVE ANIMALS; ANIMAL PRODUCT |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  10 | Chú giải phần | 7 |  |  |  | Chú giải | Notes |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  11 | 123. | 9 |  |  |  | 1. Trong phần này, khi đề cậ | 1. Any reference in this Sec |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  12 | 123. | 9 |  |  |  | 2. Trừ khi có yêu cầu khác,  | 2. Except where the context  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+=== BANG cols=12
+  1 |  |  |  |  |  |  |  |  |  |  | 
+   |  | CÁC BẢNG KÈM THEO BIỂU THUẾ |  |  |  |  |  |  |  |  | 
+  2 |  |  |  |  |  |  |  |  |  |  | 
+  3 |  | BẢNG 1 |  |  |  |  |  |  |  |  | 
+  4 |  | Ngũ cốc | Hàm lượng tinh bột | Hàm lượng tro | Tỉ lệ lọt qua sàng với kích  |  | Cereal | Starch content | Ash content | Rate of passage through a si | 
+  5 |  |  |  |  | 315 micromet (micro) | 500 micromet (micro) |  |  |  | 315 micrometres (microns) | 500 micrometres (microns)
+  6 |  | -1 | -2 | -3 | -4 | -5 | -1 | -2 | -3 | -4 | -5
+  7 |  | Lúa mỳ và lúa mạch đen | 0.45 | 2,5% | 0.8 | - | Wheat and rye | 0.45 | 0.025 | 0.8 | -
+  8 |  | Lúa đại mạch | 0.45 | 0.03 | 0.8 | - | Barley | 0.45 | 0.03 | 0.8 | -
+  9 |  | Yến mạch | 0.45 | 0.05 | 0.8 | - | Oats | 0.45 | 0.05 | 0.8 | -
+  10 |  | Ngô và lúa miến | 0.45 | 0.02 | - | 0.9 | Maize (corn) and grain sorgh | 0.45 | 0.02 | - | 0.9
+  11 |  | Gạo | 0.45 | 1,6% | 0.8 | - | Rice | 0.45 | 0.016 | 0.8 | -
+=== 6QT cols=4
+   |  |  | 
+   | Phụ lục II |  | 
+   | SÁU QUY TẮC TỔNG QUÁT |  | 
+   | Giải thích việc phân loại hà |  | 
+   | Danh mục hàng hóa xuất khẩu, |  | 
+   | dựa trên Hệ thống hài hòa mô |  | 
+   | của Tổ chức Hải quan thế giớ |  | 
+   |  (Ban hành kèm theo Thông tư |  | 
+   |  ngày 08 tháng 6 năm 2022 củ |  | 
+   | ------------------------ |  | 
+   |  |  | 
+   | Việc phân loại hàng hóa theo |  | Classification of goods in t
+=== PL1 cols=20
+   |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+   |  |  |  |  |  |  | PHỤ LỤC I |  |  |  |  |  |  |  |  |  |  |  | 
+   |  |  |  |  |  |  | DANH MỤC HÀNG HÓA, DỊCH VỤ K |  |  |  |  |  |  |  |  |  |  |  | 
+   |  |  |  |  |  |  | (Kèm theo Nghị định số 174/2 |  |  |  |  |  |  |  |  |  |  |  | 
+   |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  - Phụ lục Danh mục hàng hóa, |  |  |  |  |  |  | Cấp 1 | Cấp 2 | Cấp 3 | Cấp 4 | Cấp 5 | Cấp 6 | Cấp 7 | Cấp | Tên sản phẩm | Nội dung | Mã số HS (áp dụng đối với hà | Mã số HS
+(áp dụng đối với hà | Nội dung chi tiết
+  - Mã số HS ở cột (10) chỉ để |  |  |  |  |  |  | B |  |  |  |  |  |  | 1 | SẢN PHẨM KHAI KHOÁNG |  |  | X | 
+  - Các dòng hàng có ký hiệu ( |  |  |  |  |  |  |  | 6 |  |  |  |  |  | 2 | Dầu thô và khí đốt tự nhiên  |  | 27.07 |  | 
+   |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  | 27.09 |  | 
+   |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  | 27.1 |  | 
+   |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  | 27.11 |  | 
+   |  |  |  |  |  |  |  |  | 61 | 610 | 6100 |  |  | 5 | Dầu thô khai thác |  | 27.09 |  | 
