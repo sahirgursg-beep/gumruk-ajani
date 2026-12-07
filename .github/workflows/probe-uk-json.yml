@@ -1,10 +1,12 @@
 name: Probe UK tariff JSON
-on: { workflow_dispatch: {}, push: { branches: [probe-uk-json] } }
+on: { workflow_dispatch: {}, push: { branches: [probe-uk-json], paths: [".github/workflows/probe-uk-json.yml", "tools/probe_uk_json.py"] } }
+permissions: { contents: write }
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: python tools/probe_uk_json.py
-      - uses: actions/upload-artifact@v4
-        with: { name: uk-probe, path: probe/ }
+      - run: |
+          git config user.name probe-bot; git config user.email actions@users.noreply.github.com
+          git add probe && git commit -m "probe output" && git push
