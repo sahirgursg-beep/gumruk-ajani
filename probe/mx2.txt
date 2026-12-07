@@ -1,0 +1,56 @@
+https://www.diputados.gob.mx/LeyesBiblio/doc/LIGIE_2022.doc 26289152
+converted in 368s
+rows 20897
+9401.91.01 |  | De madera. Fracción reformada DOF 29-12-2025 (antes Imp. Ex.) | Kg | 25 | Ex.
+9401.99 | -- | Las demás. |  |  | 
+9401.99.01 |  | Reconocibles como diseñadas exclusivamente para tractores agrícolas e industriales. | Pza | Ex. | Ex.
+9401.99.99 |  | Las demás. Fracción reformada DOF 29-12-2025 (antes Imp. Ex.) | Kg | 25 | Ex.
+ |  |  |  |  | 
+94.02 |  | Mobiliario para medicina, cirugía, odontología o veterinaria (por ejemplo: mesas de operaciones o de reconocimiento, camas con mecanismo para uso clínico, sillones de dentista); sillones de peluquería y sillones similares, con dispositivos de orientación y elevación; partes de estos artíc
+9402.10 | - | Sillones de dentista, de peluquería y sillones similares, y sus partes. |  |  | 
+9402.10.01 |  | Partes. | Kg | 15 | Ex.
+9402.10.99 |  | Los demás. | Pza | 15 | Ex.
+9402.90 | - | Los demás. |  |  | 
+9402.90.01 |  | Mesas de operaciones. | Pza | 10 | Ex.
+9402.90.02 |  | Parihuelas o camillas. | Pza | 10 | Ex.
+9402.90.99 |  | Los demás. | Pza | 15 | Ex.
+ |  |  |  |  | 
+94.03 |  | Los demás muebles y sus partes. |  |  | 
+9403.10 | - | Muebles de metal de los tipos utilizados en oficinas. |  |  | 
+9403.10.03 |  | Muebles de metal de los tipos utilizados en oficinas. Arancel modificado con vigencia temporal DOF 15-08-2023 (antes Imp. 15) Arancel modificado con vigencia temporal DOF 22-04-2024 (antes Imp. 25) Fracción reformada DOF 29-12-2025 (mantiene Imp. 35) | Pza | 35 | Ex.
+9403.20 | - | Los demás muebles de metal. |  |  | 
+9403.20.91 |  | Los demás muebles de metal. Arancel modificado con vigencia temporal DOF 15-08-2023 (antes Imp. 7) Arancel modificado con vigencia temporal DOF 22-04-2024 (antes Imp. 25) Fracción reformada DOF 29-12-2025 (mantiene Imp. 35) | Pza | 35 | Ex.
+9403.30 | - | Muebles de madera de los tipos utilizados en oficinas. |  |  | 
+9403.30.01 |  | Muebles de madera de los tipos utilizados en oficinas, excepto lo comprendido en la fracción arancelaria 9403.30.02. Fracción reformada DOF 29-12-2025 (antes Imp. 10) | Pza | 25 | Ex.
+9403.30.02 |  | Llamados "estaciones de trabajo", reconocibles como diseñados para alojar un sistema de cómputo personal, conteniendo por lo menos: una cubierta para monitor, una cubierta para teclado y una cubierta para la unidad central de proceso. Fracción reformada DOF 29-12-2025 (antes Imp. 15)
+9403.40 | - | Muebles de madera de los tipos utilizados en cocinas. |  |  | 
+9403.40.01 |  | Muebles de madera de los tipos utilizados en cocinas. Fracción reformada DOF 29-12-2025 (antes Imp. 10) | Pza | 25 | Ex.
+9403.50 | - | Muebles de madera de los tipos utilizados en dormitorios. |  |  | 
+9403.50.01 |  | Muebles de madera de los tipos utilizados en dormitorios. Fracción reformada DOF 29-12-2025 (antes Imp. 10) | Pza | 25 | Ex.
+9403.60 | - | Los demás muebles de madera. |  |  | 
+9403.60.01 |  | Mesas, reconocibles como diseñadas exclusivamente para dibujo o trazado (restiradores), sin equipar. Arancel modificado con vigencia temporal DOF 15-08-2023 (antes Imp. 15) Arancel modificado con vigencia temporal DOF 22-04-2024 (antes Imp. 25) Fracción reformada DOF 29-12-2025 (mant
+9403.60.02 |  | Atriles. Arancel modificado con vigencia temporal DOF 15-08-2023 (antes Imp. 15) Arancel modificado con vigencia temporal DOF 22-04-2024 (se mantiene Imp. 25) Fracción reformada DOF 29-12-2025 (mantiene Imp. 25) | Pza | 25 | Ex.
+9403.60.03 |  | Llamados "estaciones de trabajo", reconocibles como diseñados para alojar un sistema de cómputo personal, conteniendo por lo menos: una cubierta para monitor, una cubierta para teclado y una cubierta para la unidad central de proceso. Fracción reformada DOF 29-12-2025 (antes Imp. 15)
+9403.60.99 |  | Los demás. Fracción reformada DOF 29-12-2025 (antes Imp. 10) | Pza | 25 | Ex.
+9403.70 | - | Muebles de plástico. |  |  | 
+9403.70.03 |  | Muebles de plástico. Fracción reformada DOF 29-12-2025 (antes Imp. 15) | Pza | 25 | Ex.
+ | - | Muebles de otras materias, incluidos el ratán (roten), mimbre, bambú o materias similares: |  |  | 
+9403.82 | -- | De bambú. |  |  | 
+9403.82.01 |  | De bambú. Fracción reformada DOF 29-12-2025 (antes Imp. 15) | Pza | 25 | Ex.
+9403.83 | -- | De ratán (roten). |  |  | 
+9403.83.01 |  | De ratán (roten). Fracción reformada DOF 29-12-2025 (antes Imp. 15) | Pza | 25 | Ex.
+9403.89 | -- | Los demás. |  |  | 
+9403.89.99 |  | Los demás. Arancel modificado con vigencia temporal DOF 15-08-2023 (antes Imp. 15) Arancel modificado con vigencia temporal DOF 22-04-2024 (antes Imp. 25) Fracción reformada DOF 29-12-2025 (mantiene Imp. 35) | Pza | 35 | Ex.
+Cámara de Diputados del H. Congreso de la Unión Secretaría General Secretaría de Servicios Parlamentarios | Última Reforma DOF 29-12-2025
+CÓDIGO |  | DESCRIPCIÓN | UNIDAD | CUOTA (ARANCEL)
+IMPUESTO DE IMP. | IMPUESTO DE EXP.
+01.01 |  | Caballos, asnos, mulos y burdéganos, vivos. |  |  | 
+ | - | Caballos: |  |  | 
+0101.21 | -- | Reproductores de raza pura. |  |  | 
+0101.21.01 |  | Reproductores de raza pura. | Cbza | 10 | Ex.
+0101.29 | -- | Los demás. |  |  | 
+0101.29.02 |  | Sin pedigree, para reproducción. | Pza | 10 | Ex.
+0101.29.03 |  | Para abasto, cuando la importación la realicen empacadoras Tipo Inspección Federal. | Pza | 10 | Ex.
+0101.29.99 |  | Los demás. | Pza | 20 | Ex.
+0101.30 | - | Asnos. |  |  | 
+0101.30.01 |  | Asnos. | Cbza | 20 | Ex.
