@@ -79,7 +79,11 @@ def fetch(code):
 
 def load_codes(path=CODES):
     with open(path, encoding="utf-8") as f:
-        return [r for r in csv.DictReader(f) if re.fullmatch(r"\d{10}", r["code"])]
+        rows = [r for r in csv.DictReader(f) if re.fullmatch(r"\d{8,10}", r["code"])]
+    # the portal file drops trailing zeros on some codes (01029090 is 0102909000)
+    for r in rows:
+        r["code"] = r["code"].ljust(10, "0")
+    return rows
 
 
 def build(codes, rates):
