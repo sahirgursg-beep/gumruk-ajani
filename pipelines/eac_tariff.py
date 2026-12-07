@@ -26,6 +26,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 SEARCH = "https://www.kra.go.ke/component/search/?searchword=common%20external%20tariff"
+SEARCHES = (SEARCH, "https://www.kra.go.ke/component/search/common")
 BASE = "https://www.kra.go.ke"
 OUT = Path(os.environ.get("EAC_TARIFF_DIR", Path(__file__).resolve().parent.parent / "data" / "eac-tariff"))
 UA = "Mozilla/5.0 (compatible; LoadAndDuty data pipeline; https://loadandduty.com/)"
@@ -146,8 +147,14 @@ def parse(text):
 
 
 def newest_pdf():
-    html = get(SEARCH, 120).read().decode("utf-8", "replace")
-    cands = sorted(set(re.findall(r'href="(/images/publications/[^"]*cet-2022-version[^"]*\.pdf)"', html, re.I)))
+    cands = set()
+    for page in SEARCHES:  # KRA's search pages list different subsets of its CET files
+        try:
+            html = get(page, 120).read().decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            continue
+        cands |= set(re.findall(r'href="(/images/publications/[^"]*cet-2022-version[^"]*\.pdf)"', html, re.I))
+    cands = sorted(cands)
     best = None
     for c in cands:
         try:
