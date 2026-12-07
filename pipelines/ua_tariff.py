@@ -45,6 +45,20 @@ def pct(text):
     return v.rstrip("0").rstrip(".") if "." in v else v
 
 
+UNITS = {"л": "l", "кг": "kg", "шт": "piece", "т": "t", "пар": "pair", "м": "m", "м2": "m²", "м3": "m³",
+         "1000 шт": "1000 pieces", "г": "g", "кар": "carat", "л 100% спирту": "l of pure alcohol"}
+
+
+def english(rate):
+    """'0,05 EUR за л' -> '0.05 EUR per l' (numbers and units only; the rate itself is unchanged)."""
+    rate = re.sub(r"(\d),(\d)", r"\1.\2", (rate or "").strip())
+    m = re.match(r"^(.*?)\s+за\s+(.+)$", rate)
+    if m:
+        unit = m.group(2).strip()
+        rate = f"{m.group(1)} per {UNITS.get(unit, unit)}"
+    return rate
+
+
 def eu_names(doc):
     """({10-digit code: desc}, {4-digit heading: desc})."""
     lines, heads = {}, {}
@@ -81,12 +95,12 @@ def build(rows, names, heads):
         code = re.sub(r"\D", "", r.get("uktzedCode", ""))
         if len(code) != 10:
             continue
-        mfn, full = (r.get("importDutyPreferentialRate") or "").strip(), (r.get("importDutyFullRate") or "").strip()
+        mfn, full = english(r.get("importDutyPreferentialRate")), english(r.get("importDutyFullRate"))
         desc, src = describe(code, names, pre)
         ln = {"code": f"{code[:4]}.{code[4:6]}.{code[6:8]}.{code[8:]}", "desc": desc, "desc_from": src,
               "mfn": mfn, "full": full}
         if (r.get("exportDutyRate") or "").strip():
-            ln["export"] = r["exportDutyRate"].strip()
+            ln["export"] = english(r["exportDutyRate"])
         if (r.get("importDutyLegalActId") or "").strip():
             ln["act"] = r["importDutyLegalActId"].strip()
         ln["duty"] = pct(mfn)

@@ -22,7 +22,8 @@ class UaTariff(unittest.TestCase):
         self.assertEqual(h["desc"], "Other furniture and parts thereof")
         self.assertEqual((a["code"], a["desc"], a["desc_from"], a["mfn"], a["full"], a["duty"]),
                          ("9403.20.20.00", "Other metal furniture – Beds", "EU 10", "0 %", "5 %", "0"))
-        self.assertEqual((b["desc_from"], b["duty"]), ("EU 8", "2.5"))
+        self.assertEqual((b["desc_from"], b["duty"], b["mfn"]), ("EU 8", "2.5", "2.5 %"))
+        self.assertEqual(t.english("0,05 EUR за л"), "0.05 EUR per l")
 
 
 if __name__ == "__main__":
