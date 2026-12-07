@@ -1,5 +1,6 @@
 """HTS code lookup, heading pages and import duty calculator, from hts/ (built by pipelines/usitc_hts.py)."""
 import json
+import uk_compare
 import pga, shutil
 from html import escape as e
 from pathlib import Path
@@ -9,7 +10,7 @@ HMF = 0.125
 
 CSS = """<style>.hts{width:100%;border-collapse:collapse;font-size:15px}.hts th,.hts td{text-align:left;padding:8px 10px;border-bottom:1px solid #E3E5EA;vertical-align:top}
 .hts th{background:#F2F3F5;font-size:13px}.hts td.c{white-space:nowrap;font-variant-numeric:tabular-nums}.hts tr.h td{font-weight:700;background:#FAFAFB}
-.hts tr:target td{background:#FFF4E5}.hts .n{display:block;font-size:13px;color:#5B5F6B;margin-top:4px}.hts .r{white-space:nowrap}
+.hts tr:target td{background:#FFF4E5}.hts.uk tr.g td{border-top:2px solid #D5D8DE}.hts .n{display:block;font-size:13px;color:#5B5F6B;margin-top:4px}.hts .r{white-space:nowrap}
 .hl{list-style:none;padding:0;margin:0}.hl li{padding:10px 0;border-bottom:1px solid #E3E5EA}.hl b{display:inline-block;min-width:76px;font-variant-numeric:tabular-nums}
 .chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}.chg a{display:block;text-align:center;padding:10px 0;background:#fff;border:1px solid #DFE1E6;border-radius:10px;text-decoration:none;font-weight:700;color:#18171C}
 .sres{list-style:none;padding:0;margin:12px 0 0}.sres li{padding:10px 0;border-bottom:1px solid #E3E5EA}.sres a{font-weight:700}
@@ -80,7 +81,7 @@ def short(t, n=70):
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 
-def build(pages, page, intro, others, src, dist, cpsc=None):
+def build(pages, page, intro, others, src, dist, cpsc=None, uk=None):
     meta, chapters = load(src)
     tool = "/hts-code-lookup/"
     crumbs = [("/", "LoadAndDuty"), (tool, "HTS code lookup")]
@@ -229,10 +230,11 @@ F.addEventListener('input',go);F.addEventListener('change',go);var h=location.ha
 <p>{nav}</p></div></section>
 {f'<section style="padding-top:0"><div class="wrap">{calc}<div style="margin-top:16px">{WARN}</div></div></section>' if calc else ''}
 {pga.section(h[0], cpsc)}
+{uk_compare.section(h[0], rows, uk)}
 <section style="padding-top:0"><div class="wrap"><p class="note">Source: U.S. International Trade Commission, Harmonized Tariff Schedule ({rel}), public domain. <a href="{tool}">Search all HTS codes</a></p>
 <p><a href="/guides/find-hts-code-import-duty/">How to find the right HTS code</a> · <a href="/import-duty-calculator/">Import duty calculator</a> · <a href="/guides/how-to-import-into-the-us/">How to import into the U.S.</a> · <a href="/hts/popular-imports/">HTS codes for common imports</a></p></div></section>"""
             g = sorted({r[3] for r in rated if r[3]})
             gtxt = (g[0] if len(g) == 1 else f"{len(g)} rates") if g else "see lines"
             pages[hu] = page(hu, f"HTS {h[0]}: {short(h[2], 55)} – duty rate | LoadAndDuty",
-                             f"HTS heading {h[0]} ({short(h[2], 80)}): U.S. general duty {gtxt}, special and Column 2 rates for every tariff line, plus a duty calculator.", body, tool)
+                             f"HTS heading {h[0]} ({short(h[2], 80)}): U.S. general duty {gtxt}, special and Column 2 rates for every tariff line, plus a duty calculator" + (" and the UK import duty for the same goods." if uk and h[0] in uk.get("headings", {}) else "."), body, tool)
     return meta

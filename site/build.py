@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
-import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo
+import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare
 from html import escape as e
 from pathlib import Path
 
@@ -430,7 +430,7 @@ def build():
     forwarders.build(pages, page, intro, others)
     ifta.build(pages, page, intro, others, SRC.parent / "data" / "ifta")
     cpsc = pga.build(pages, page, intro, SRC.parent / "data")
-    hts.build(pages, page, intro, others, SRC.parent / "hts", DIST, cpsc)
+    hts.build(pages, page, intro, others, SRC.parent / "hts", DIST, cpsc, uk_compare.load(SRC.parent / "data"))
     guides.build(pages, page, intro, others)
     refund.build(pages, page, intro, others)
 
