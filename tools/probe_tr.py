@@ -1,24 +1,26 @@
-"""Probe 20: Sri Lanka all chapters to text; Switzerland raw links."""
-import re, urllib.request, pathlib, zipfile, io, subprocess, tarfile
+"""Probe 21: Switzerland BAZG xlsx structure."""
+import urllib.request, pathlib, io, openpyxl
 UA = {"User-Agent": "Mozilla/5.0 (compatible; LoadAndDuty data pipeline; https://loadandduty.com/)"}
 out = pathlib.Path("probe"); out.mkdir(exist_ok=True)
-def get(u, t=600):
-    return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t).read()
+B = "https://www.bazg.admin.ch/dam/en/sd-web/"
+files = ["pcDe6DdNlvTV/file_description_duty_rates.xlsx", "zl4E6TBoieGW/file_descriptiontariff8digit.xlsx",
+         "F1BV6N4GlA4l/tariff_8_digit.xlsx", "x0cFz-OgqaF2/Tarifstruktur.xlsx", "vCLXp0mDCgBz/duty_rates_chapter_84_to_97.xlsx"]
 rep = []
-z = zipfile.ZipFile(io.BytesIO(get("https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff-Guide-Updated-03.11.2026.zip")))
-txt = pathlib.Path("/tmp/lk"); txt.mkdir(exist_ok=True)
-for n in z.namelist():
-    if not n.lower().endswith(".pdf"): continue
-    rep.append(n)
-    m = re.search(r"Chap[_ .]*(\d+)", n)
-    name = (f"ch{int(m.group(1)):02d}" if m else re.sub(r"\W+", "_", n)[-40:]) + ("N" if re.search(r"Chap_?\d+N", n) else "")
-    pathlib.Path("/tmp/x.pdf").write_bytes(z.read(n))
-    t = subprocess.run(["pdftotext", "-layout", "/tmp/x.pdf", "-"], capture_output=True, text=True).stdout
-    (txt / f"{name}.txt").write_text(t)
-with tarfile.open(out / "lk.tar.gz", "w:gz") as tf:
-    tf.add(txt, arcname="lk")
-h = get("https://www.bazg.admin.ch/en/tares-free-data-delivery-on-customers-request").decode("utf-8", "replace")
-rep.append("== CH")
-rep += sorted(set(re.findall(r'(?:https?:)?[\w/.:-]*?/dam/[^"\'\s<>\\]+', h)))[:200]
-rep += sorted(set(re.findall(r'[^"\'\s<>]+\.xlsx[^"\'\s<>]*', h)))[:100]
-(out / "p20.txt").write_text("\n".join(rep))
+for f in files:
+    b = urllib.request.urlopen(urllib.request.Request(B + f, headers=UA), timeout=600).read()
+    wb = openpyxl.load_workbook(io.BytesIO(b), read_only=True)
+    rep.append(f"== {f} {len(b)} bytes sheets={wb.sheetnames}")
+    for ws in wb.worksheets[:3]:
+        rep.append(f" -- {ws.title}")
+        n = 0
+        for r in ws.iter_rows(values_only=True):
+            n += 1
+            if n <= (60 if "description" in f else 25) or (n % 5000 == 0):
+                rep.append("   " + repr(r)[:500])
+        rep.append(f"   rows={n}")
+    if "84_to_97" in f:
+        ws = wb.worksheets[0]
+        for r in ws.iter_rows(values_only=True):
+            if any(isinstance(c, str) and c.startswith("9403") for c in r if c) or any(str(c).startswith("9403") for c in r if c is not None):
+                rep.append("   9403: " + repr(r)[:500])
+(out / "p21.txt").write_text("\n".join(rep), encoding="utf-8")
