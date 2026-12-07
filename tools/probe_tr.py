@@ -11,7 +11,14 @@ rep = []
 for key, url in FILES.items():
     u = urllib.parse.quote(url, safe=":/")
     req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (LoadAndDuty data pipeline)"})
-    blob = urllib.request.urlopen(req, timeout=180).read()
+    blob = None
+    for attempt in range(5):
+        try:
+            blob = urllib.request.urlopen(req, timeout=180).read(); break
+        except Exception as ex:
+            rep.append(f"!!! {key} attempt {attempt}: {ex}"); import time; time.sleep(10 * (attempt + 1))
+    if blob is None:
+        continue
     rep.append(f"=== {key} {len(blob)} bytes")
     z = zipfile.ZipFile(io.BytesIO(blob))
     for info in z.infolist():
