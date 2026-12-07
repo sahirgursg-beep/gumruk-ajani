@@ -1,0 +1,389 @@
+--- 9403 @5576570
+   <td>9402</td>
+        <td>90</td>
+        <td>9000</td>
+        <td>kg</td>
+        <td><div class="wrap" style="width: 300px;">- - Other    </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>10%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>9403</td>
+        <td>10</td>
+        <td>0000</td>
+        <td>kg</td>
+        <td><div class="wrap" style="width: 300px;">- Metal furniture of a kind used in offices     </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>10%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>9403</td>
+        <td>20</td>
+        <td></td>
+        <td></td>
+        <td><div class="wrap" style="width: 300px;">- Other metal furniture :     </div></a>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>9403</td>
+        <td>20</td>
+        <td>1000</td>
+        <td>kg</td>
+        <td><div class="wrap" style="width: 300px;">- - Fume cupboards    </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>10%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>9403</td>
+        <td>20</td>
+        <td>9000</td>
+        <td>kg</td>
+        <td><div class="wrap" style="width: 300px;">- - Other    </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>10%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>9403</td>
+        <td>30</td>
+        <td>0000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- Wooden furniture of a kind used in offices     </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>10%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>9403</td>
+        <td>40</td>
+        <td>0000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- Wooden furniture of a kind used in the kitchen     </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>10%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>9403</td>
+        <td>50</td>
+        <td>0000</td>
+        <td>u</td>
+        <td><div 
+--- 8471 @4216703
+    <td>8470</td>
+        <td>90</td>
+        <td>9000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- - Other    </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>10%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>8471</td>
+        <td>30</td>
+        <td></td>
+        <td></td>
+        <td><div class="wrap" style="width: 300px;">- Portable automatic data processing machines, weighing not more than 10 kg, consisting of at least a central processing unit, a keyboard and a display :     </div></a>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>8471</td>
+        <td>30</td>
+        <td>2000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- - Laptops including notebooks and subnotebooks    </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>5%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>8471</td>
+        <td>30</td>
+        <td>9000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- - Other    </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>5%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>8471</td>
+        <td>41</td>
+        <td></td>
+        <td></td>
+        <td><div class="wrap" style="width: 300px;">- - Comprising in the same housing at least a central processing unit and an input and output unit, whether or not combined :     </div></a>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>8471</td>
+        <td>41</td>
+        <td>1000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- - - Personal computers excluding portable computers of  subheading 8471.30          </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>5%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>8471</td>
+        <td>41</td>
+        <td>9000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- - - Other   </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>5%</td>
+        <td></td>
+        <td></t
+--- 0102 @14869
+      <td>0101</td>
+        <td>90</td>
+        <td>0000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- Other     </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>5%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0102</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><div class="wrap" style="width: 300px;">Live bovine animals.      </div></a>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0102</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><div class="wrap" style="width: 300px;">- Cattle :     </div></a>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0102</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><div class="wrap" style="width: 300px;">- - - Male cattle :   </div></a>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0102</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><div class="wrap" style="width: 300px;">- Buffalo :     </div></a>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0102</td>
+        <td>21</td>
+        <td>0000</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- - Pure-bred breeding animals    </div></a>
+        <td>0%</td>
+        <td>5%</td>
+        <td></td>
+        <td>0%</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0102</td>
+        <td>29</td>
+        <td></td>
+        <td></td>
+        <td><div class="wrap" style="width: 300px;">- - Other :     </div></a>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>  
+      </tr>
+
+            <tr>
+        <td>0102</td>
+        <td>29</td>
+        <td>1100</td>
+        <td>u</td>
+        <td><div class="wrap" style="width: 300px;">- - - - Oxen  </div></a>
+        <td>0%</td>
+        <td>0%</td>
+        <td></td>
+        <td>0%</td>
+   
