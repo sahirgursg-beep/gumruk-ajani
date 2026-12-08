@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
-import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes, products, free_tools
+import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes, products, free_tools, legal
 from html import escape as e
 from pathlib import Path
 
@@ -113,7 +113,7 @@ def page(path, title, desc, body, current=""):
 <footer class="foot"><div class="wrap">
 <div><b>LoadAndDuty</b>Freight, trucking and import calculators built on published rules and official data. Estimates only: the carrier, tax authority or customs makes the final call.</div>
 <div><b>Tools</b><ul>{"".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, _, t, _ in TOOLS)}<li><a href="/diesel-prices/">Diesel prices this week</a></li><li><a href="/tariff-changes/">Tariff changes by market</a></li></ul></div>
-<div><b>About</b><ul><li><a href="/about/">About and sources</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><b>About</b><ul><li><a href="/about/">About and sources</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/contact/">Contact</a></li></ul><b style="display:block;margin-top:14px">Legal</b><ul><li><a href="/terms/">Terms of Service</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/dpa/">Data Processing Addendum</a></li><li><a href="/subprocessors/">Sub-processors</a></li></ul></div>
 </div>
 <div class="wrap" style="margin-top:18px;font-size:13px;opacity:.8">LoadAndDuty is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom.</div>
 </footer>
@@ -491,19 +491,7 @@ def build():
 <h2>Corrections</h2><p>If you spot an error, email <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
 </div></div></section>"""
     pages["/about/"] = page("/about/", "About and sources | LoadAndDuty", "Where LoadAndDuty’s rules come from and how they are kept current.", about, "/about/")
-    privacy = intro("Privacy", "What LoadAndDuty collects about visitors.")
-    privacy += """<section><div class="wrap"><div class="prose">
-<h2>Who we are</h2>
-<p>LoadAndDuty is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom. We are the controller of the personal data described on this page.</p>
-<p>LoadAndDuty has no accounts. Every calculator runs in your browser: the sizes and weights you type are not sent anywhere. Our hosting provider keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
-<h2>Analytics</h2>
-<p>We use Google Analytics to see which pages are read and how visitors find the site. Google may set cookies and process your IP address and device information to do this. You can block it in any browser with <a href="https://tools.google.com/dlpage/gaoptout">Google’s opt-out add-on</a>.</p>
-<h2>Advertising</h2>
-<p>LoadAndDuty shows ads served by Google AdSense, which keeps the tools free. Google and its partners use cookies to show ads and measure them, and may personalise ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com">Google’s Ad Settings</a> and learn more in <a href="https://policies.google.com/technologies/ads">how Google uses cookies in advertising</a>.</p>
-<p>Visitors in the United Kingdom, the European Economic Area and Switzerland are asked for consent before any advertising or analytics cookies are used.</p>
-<p>Questions: <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
-</div></div></section>"""
-    pages["/privacy/"] = page("/privacy/", "Privacy | LoadAndDuty", "What LoadAndDuty collects about visitors.", privacy)
+    legal.build(pages, page, intro)
 
     # ---- trust pages
     contact = intro("Contact", "How to reach the people behind LoadAndDuty.", [("/", "LoadAndDuty"), ("/contact/", "Contact")])
