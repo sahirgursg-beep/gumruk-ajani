@@ -122,7 +122,8 @@ def build(pages, page, intro, data_dir, site):
     recent.sort(key=lambda x: (x[0], x[1]), reverse=True)
     idx = "/tariff-changes/"
     crumbs = [("/", "LoadAndDuty"), (idx, "Tariff changes")]
-    body = intro("Import tariff changes in 14 markets",
+    n = len(status.get("markets", [])) or 19
+    body = intro(f"Import tariff changes in {n} markets",
                  "We re-read the official tariff of each market below on a fixed schedule (weekly for most, monthly where the tariff "
                  "is published once a year) and record what changed: rate increases and cuts, new and removed tariff lines.", crumbs)
     if recent:
@@ -139,7 +140,7 @@ def build(pages, page, intro, data_dir, site):
 {status_table(status)}
 <p class="note">Last checked: the last successful read of the official source. Data last changed: the last time the published tariff differed from the previous read. Rates shown are each market's general (non-preferential) duty; preferential rates, VAT and trade remedies are not tracked here. Changes in how we read a source are not listed as tariff changes. Status generated {e(status.get("generated", "")[:16].replace("T", " "))} UTC.</p>
 <p><a href="{idx}feed.xml">RSS feed of tariff changes</a> · <a href="/hts-code-lookup/">HTS codes and duty in 10 markets</a></p></div></section>"""
-    pages[idx] = page(idx, "Import tariff changes in 14 markets | LoadAndDuty",
+    pages[idx] = page(idx, f"Import tariff changes in {n} markets | LoadAndDuty",
                       "Record of import duty rate increases, cuts and new tariff lines in the EU, UK, Canada, Japan, China, Mexico, Brazil, the GCC and more, from official customs files.", body, idx)
     items = []
     for k, log in logs.items():
