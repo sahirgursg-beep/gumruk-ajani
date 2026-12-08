@@ -15,8 +15,27 @@ var API='%s',APP='%s';
 function post(path,body){return fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
  .then(function(r){return r.json().then(function(j){j._status=r.status;return j;});});}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function limitBox(j){return '<div class="limit"><b>That was today’s free allowance.</b> '+esc(j.message||'')+
- ' <a class="btn" href="'+APP+'">Open the LoadAndDuty app</a></div>';}
+var WHAT={search:'free searches',ai:'free AI review',consol:'free load plans',landed:'free calculations'};
+function limitBox(j){signup(j.kind);return '<div class="limit"><b>You have used today’s '+(WHAT[j.kind]||'free allowance')+'.</b> It resets at midnight UTC. '+
+ '<a href="#" class="btn" onclick="LADsignup(\''+(j.kind||'')+'\');return false">Create a free account</a></div>';}
+// sign-up dialog: shown when today's free allowance is used up
+function signup(kind){var d=document.getElementById('su');if(!d){d=document.createElement('dialog');d.id='su';d.className='su';d.setAttribute('aria-labelledby','su-h');
+ d.innerHTML='<form method="dialog" class="su-x"><button aria-label="Close">×</button></form><h2 id="su-h"></h2><p class="su-sub">Create a free account to keep going: <b>14 days with everything on</b>, no card needed.</p>'+
+ '<ul class="su-list"><li>Unlimited HS code search and AI reviews with reasoning</li><li>Load plans across several containers and trucks, Excel packing lists, PDF reports</li><li>Landed cost quotes, document checks and job files for your team</li></ul>'+
+ '<form id="su-f" novalidate><label>Your name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label>'+
+ '<label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required><small>At least 8 characters.</small></label>'+
+ '<p class="su-err" role="alert" hidden></p><button class="btn" type="submit">Create free account</button></form>'+
+ '<p class="su-foot">Already have an account? <a href="'+APP+'">Sign in</a> · After the trial: free plan, or paid plans from $29 a month. <a href="/pricing/">Pricing</a><br>By creating an account you agree to our <a href="/privacy/">Privacy Policy</a>.</p>';
+ document.body.appendChild(d);var f=d.querySelector('#su-f');
+ f.addEventListener('submit',function(e){e.preventDefault();var er=d.querySelector('.su-err'),b=f.querySelector('button');er.hidden=true;
+  var miss=[].slice.call(f.elements).filter(function(x){return x.name&&!x.value.trim();})[0];if(miss){miss.focus();return;}
+  b.disabled=true;b.textContent='Creating your account…';
+  post('/pub/signup',{name:f.name.value,email:f.email.value,password:f.password.value}).then(function(j){
+   if(j.ok&&j.next){location.href=j.next;return;}er.textContent=j.error||'Something went wrong.';er.hidden=false;b.disabled=false;b.textContent='Create free account';})
+  .catch(function(){er.textContent='The service could not be reached. Please try again.';er.hidden=false;b.disabled=false;b.textContent='Create free account';});});}
+ d.querySelector('#su-h').textContent=kind&&WHAT[kind]?'You have used today’s '+WHAT[kind]:'Try LoadAndDuty free';
+ if(!d.open)d.showModal();setTimeout(function(){d.querySelector('[name=name]').focus();},50);}
+window.LADsignup=signup;
 function failBox(){return '<div class="limit"><b>The service could not be reached.</b> Please try again in a minute.</div>';}
 """ % (API, APP_URL)
 
@@ -36,6 +55,30 @@ def ask_box():
 <details class="mk"><summary>Duty rates for: <span id="mklist">United States, European Union, United Kingdom</span></summary><div class="chips">{mk}</div><p class="note">Up to four markets.</p></details>
 </form>
 <p class="ask-left" id="askleft">10 free searches a day, no account needed.</p>"""
+
+
+def pricing(pages, page, intro, others, checked):
+    url = "/pricing/"
+    plans = [("Free", "$0", "", ["10 HS code searches a day, 1 with AI review", "3 load plans and 3 landed cost calculations a day", "No account needed"], "Use the tools", "/"),
+             ("Starter", "$29", "For one-person brokerages and importers", ["1 user", "100 AI reviews and 30 document checks a month", "Unlimited code search, load plans, landed cost and job files"], "Start free trial", "signup"),
+             ("Professional", "$79", "For small teams and forwarders", ["5 users", "500 AI reviews and 150 document checks a month", "Invoice line checks, tariff change alerts, shared job files"], "Start free trial", "signup"),
+             ("Business", "$199", "For offices with several branches", ["15 users", "2,000 AI reviews and 600 document checks a month", "Everything in Professional"], "Start free trial", "signup")]
+    cards = "".join(f'''<section class="pcard{" best" if n == "Professional" else ""}"><h3>{e(n)}</h3><p class="pd">{e(d)}</p><div class="pp">{e(pr)}<span>{"" if pr == "$0" else " / month"}</span></div>
+<ul>{"".join(f"<li>{e(x)}</li>" for x in feats)}</ul>{f'<a class="btn" href="#" onclick="LADsignup();return false">{e(b)}</a>' if href == "signup" else f'<a class="btn ghost" href="{href}">{e(b)}</a>'}</section>''' for n, pr, d, feats, b, href in plans)
+    body = intro("Pricing", "Every paid plan starts with a 14-day free trial with everything on. No card needed; when the trial ends you move to the free plan and your data stays.",
+                 [("/", "LoadAndDuty"), (url, "Pricing")])
+    body += f"""<section><div class="wrap"><div class="pgrid">{cards}</div>
+<p class="note" style="margin-top:14px">Prices in U.S. dollars, before any VAT that applies. Pay yearly and get two months free. Plans can be changed or cancelled at any time.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="prose"><h2>Questions</h2>
+<h3>What counts as an AI review?</h3><p>Each product description the AI reads against the tariff notes and explains, on its own or as a line of an invoice. Searching codes without the AI review is unlimited on every paid plan.</p>
+<h3>What counts as a document check?</h3><p>Each document read when you compare an invoice, packing list, bill of lading or certificate of origin with the others.</p>
+<h3>Are my files private?</h3><p>Yes. Each company has its own space: files, documents, decisions and users are only visible to your team.</p>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Free tools</h2>{others(url)}</div></section>
+<script>(function(){{{JS_API}}})();</script>"""
+    pages[url] = page(url, "Pricing: LoadAndDuty plans for customs brokers, forwarders and importers",
+                      "LoadAndDuty plans from $29 a month: HS code classification with AI reviews, container load planning, landed cost and document checks. 14-day free trial, no card.",
+                      body, url)
 
 
 ASK_JS = r"""<script>(function(){""" + JS_API + r"""

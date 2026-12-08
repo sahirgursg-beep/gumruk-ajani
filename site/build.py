@@ -65,7 +65,7 @@ TOOLS = [
 SOON = []
 NAV = [  # short top menu; every tool is also on the home page cards
     ("/import-duty-calculator/", "Duty"), ("/hts-code-lookup/", "HTS codes"), ("/import-requirements/", "Import rules"),
-    ("/container-loading-calculator/", "Load plan"), ("/landed-cost-calculator/", "Landed cost"),
+    ("/container-loading-calculator/", "Load plan"), ("/landed-cost-calculator/", "Landed cost"), ("/pricing/", "Pricing"),
     ("/freight-class-calculator/", "Freight class"), ("/dim-weight-calculator/", "Dim weight"), ("/cbm-calculator/", "CBM"),
     ("/dot-number-lookup/", "DOT lookup"), ("/ifta-calculator/", "IFTA"), ("/diesel-prices/", "Diesel"),
     ("/freight-forwarders/", "Forwarders"), ("/guides/", "Guides"),
@@ -458,6 +458,7 @@ def build():
     refund.build(pages, page, intro, others)
     free_tools.container(pages, page, intro, others, CHECKED)
     free_tools.landed(pages, page, intro, others, CHECKED)
+    free_tools.pricing(pages, page, intro, others, CHECKED)
 
     cards = "".join(f'<a class="card" href="{u}"><div class="tool-ico">{ICONS[k]}</div><h3>{e(t)}</h3><p>{e(d)}</p></a>' for u, k, t, d in TOOLS)
     soon = "".join(f"<li>{e(s)}</li>" for s in SOON)
