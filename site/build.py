@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
-import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes, products
+import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes, products, free_tools
 from html import escape as e
 from pathlib import Path
 
@@ -41,6 +41,8 @@ ICONS = {  # small white line icons for tool cards
     "pallet": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="7" height="6"/><rect x="13" y="3" width="7" height="6"/><rect x="4" y="11" width="16" height="6"/><path d="M2 19h20M5 19v2M12 19v2M19 19v2"/></svg>',
     "cbm": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M6 6v12M10 6v12M14 6v12M18 6v12"/></svg>',
     "refund": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4"/><path d="M12 8v8M14.2 9.8c-.5-.7-1.3-1-2.2-1-1.2 0-2.1.6-2.1 1.6 0 2.2 4.4 1 4.4 3.3 0 1-1 1.6-2.3 1.6-1 0-1.9-.4-2.4-1.1"/></svg>',
+    "load": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5v9l-10 5-10-5z"/><path d="M2 8l10 5 10-5M12 13v9"/><path d="M7 10.5v5M17 10.5v5"/></svg>',
+    "landed": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9.5 14.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.5-1 1.3-2.5 1.5-2.5.6-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5M12 11.5v1.5M12 19v1"/></svg>',
     "dim": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="13" rx="1"/><path d="M4 4h14M4 3v2M18 3v2M21 7v13M20 7h2M20 20h2"/></svg>',
 }
 
@@ -51,6 +53,8 @@ TOOLS = [
     ("/dim-weight-calculator/", "dim", "Dimensional weight calculator", "Billable weight for UPS, FedEx and USPS (139 divisor) and international air and express."),
     ("/dot-number-lookup/", "dot", "DOT and MC number lookup", "Find a carrier or broker by USDOT or MC number: name, location, fleet and safety rating."),
     ("/freight-forwarders/", "dir", "Freight forwarder directory", "Major forwarders and logistics companies in 40 countries with their websites, services and office finders."),
+    ("/container-loading-calculator/", "load", "Container loading calculator", "The tightest 3D load plan for your cartons and pallets in a 20′ or 40′ container or a truck."),
+    ("/landed-cost-calculator/", "landed", "Landed cost calculator", "Duty, import VAT and fees for imports into the US, the EU, the UK and Türkiye."),
     ("/hts-code-lookup/", "hts", "HTS code lookup", "Search the U.S. tariff schedule by product or code and see the duty rate for every line."),
     ("/import-requirements/", "req", "Import requirements by HTS code", "See which agencies, such as FDA, USDA, EPA or CPSC, may need documents or permits for your product."),
     ("/tariff-refund-calculator/", "refund", "IEEPA tariff refund calculator", "Estimate your IEEPA tariff refund with interest and see which CBP refund route applies to your entries."),
@@ -61,6 +65,7 @@ TOOLS = [
 SOON = []
 NAV = [  # short top menu; every tool is also on the home page cards
     ("/import-duty-calculator/", "Duty"), ("/hts-code-lookup/", "HTS codes"), ("/import-requirements/", "Import rules"),
+    ("/container-loading-calculator/", "Load plan"), ("/landed-cost-calculator/", "Landed cost"),
     ("/freight-class-calculator/", "Freight class"), ("/dim-weight-calculator/", "Dim weight"), ("/cbm-calculator/", "CBM"),
     ("/dot-number-lookup/", "DOT lookup"), ("/ifta-calculator/", "IFTA"), ("/diesel-prices/", "Diesel"),
     ("/freight-forwarders/", "Forwarders"), ("/guides/", "Guides"),
@@ -451,13 +456,15 @@ def build():
     (DIST / "tariff-changes").mkdir(parents=True, exist_ok=True)
     (DIST / "tariff-changes" / "feed.xml").write_text(feed, encoding="utf-8")
     refund.build(pages, page, intro, others)
+    free_tools.container(pages, page, intro, others, CHECKED)
+    free_tools.landed(pages, page, intro, others, CHECKED)
 
     cards = "".join(f'<a class="card" href="{u}"><div class="tool-ico">{ICONS[k]}</div><h3>{e(t)}</h3><p>{e(d)}</p></a>' for u, k, t, d in TOOLS)
     soon = "".join(f"<li>{e(s)}</li>" for s in SOON)
-    body = intro("Freight math, without the guesswork",
-                 "Calculators for shippers, owner-operators and importers, kept current with the rules carriers and agencies actually use, "
-                 "starting with the 2025 freight class change.")
-    body += f"""<section style="padding-top:0"><div class="wrap"><div class="hero-tools">{cards}</div></div></section>
+    body = (f'<section class="intro ask-hero">{ROUTE}<div class="wrap"><h1>Find the HS code for any product</h1>'
+            '<p>Describe it in plain words and get the matching tariff codes with duty rates for the U.S., the EU, the U.K. and more. '
+            'Free, no account needed.</p>' + free_tools.ask_box() + '</div></section><div class="wrap"><div id="askout" aria-live="polite"></div></div>')
+    body += f"""<section style="padding-top:0"><div class="wrap"><h2 class="tools-h">Freight and customs calculators</h2><div class="hero-tools">{cards}</div></div></section>
 {f'<section style="padding-bottom:0"><div class="wrap"><a class="card" href="/diesel-prices/" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div><div class="note">U.S. diesel, week of {dz["week"]}</div><div style="font-size:30px;font-weight:800">${dz["price"]:.3f}<span class="note"> per gallon</span></div></div><span class="go" style="margin:0 0 0 auto">See prices by region</span></a></div></section>' if dz else ""}
 <section><div class="wrap"><div class="notice"><p><b>Freight class changed on July 19, 2025.</b> About 2,000 NMFC items moved to a 13-tier density scale, and classes 50 and 55 now exist for very dense freight. Calculators built before then can put dense shipments in class 60 when they now rate 55 or 50. <a href="/freight-class-calculator/">Check your class</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="prose">
@@ -465,8 +472,8 @@ def build():
 {f'<h2>Coming next</h2><ul>{soon}</ul>' if soon else ''}
 <h2>How LoadAndDuty works</h2>
 <p>Every calculator states the rule it follows, where the rule comes from and when it was last checked. Results are estimates for planning and quoting; the carrier, the tax authority or customs makes the final decision on your shipment.</p>
-</div></div></section>"""
-    pages["/"] = page("/", "LoadAndDuty: freight, IFTA, HTS and import duty calculators",
+</div></div></section>""" + free_tools.ASK_JS
+    pages["/"] = page("/", "LoadAndDuty: free HS code finder, container loading and landed cost calculators",
                       "Free freight and customs tools kept current: freight class, dim weight, CBM, IFTA fuel tax, HTS codes and U.S. import duty, DOT lookup and diesel prices.", body)
 
     about = intro("About and sources", "What LoadAndDuty is, where its rules come from and what it can’t tell you.", [("/", "LoadAndDuty"), ("/about/", "About")])
