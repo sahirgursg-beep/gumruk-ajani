@@ -1,0 +1,45 @@
+== https://shaarolami-query.customs.mof.gov.il/CustomspilotWeb/en/CustomsBook/Import/CustomsTaarifEntry 43738
+  /CustomspilotWeb/en/CustomsBook/Import/CustomsTaarifEntry
+  /CustomspilotWeb/en/CustomsBook/Import/DiscountCodes
+  /CustomspilotWeb/en/CustomsBook/Import/LocatingClassificationGuidanceIndex
+  /CustomspilotWeb/en/CustomsBook/Import/OrderFrame
+  https://www.google.com/recaptcha/enterprise.js?onload=onloadReCaptchaCallback&render=explicit
+PH app.js routes: ['/item_search']
+PH axios: ['/item_search']
+== https://finder.tariffcommission.gov.ph/search-by-code 78998
+  #offcanvasSearchCode
+  https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js
+  https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js
+  https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js
+  https://cdn.jsdelivr.net/npm/xlsx-style@0.8.13/dist/xlsx.full.min.js
+  https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js
+  https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.1/html2pdf.bundle.min.js
+  https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js
+  https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js
+  https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/css/selectize.bootstrap3.min.css
+  https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/js/standalone/selectize.min.js
+  https://cdnjs.cloudflare.com/ajax/libs/simplePagination.js/1.6/jquery.simplePagination.js
+  https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/shim.min.js
+  https://finder.tariffcommission.gov.ph/js/app.js
+  https://finder.tariffcommission.gov.ph/js/bootstrap.min.js
+  https://finder.tariffcommission.gov.ph/js/jquery.vmap.js
+  https://finder.tariffcommission.gov.ph/js/jquery.vmap.world.js
+  https://finder.tariffcommission.gov.ph/js/jquery.vmap.world_mill.js
+  https://finder.tariffcommission.gov.ph/js/pagination.min.js
+  https://finder.tariffcommission.gov.ph/js/reference_only_base64.js
+  https://finder.tariffcommission.gov.ph/js/utils.js
+  https://finder.tariffcommission.gov.ph/js/xlsx.bundle.js
+  https://fonts.googleapis.com/css2?family=Montserrat&display=swap
+  https://fonts.googleapis.com/css2?family=Noto+Serif&display=swap
+== https://www.fbr.gov.pk/categ/customs-tariff/51147/30859/71167 22715
+  /categ/customs-tariff/51147/30859/ 71168 
+  /categ/customs-tariff/51147/30859/ 71169 
+  /categ/customs-tariff/51147/30859/ 71170 
+  /categ/customs-tariff/51147/30859/71168
+  https://download1.fbr.gov.pk/MediaManager/english/images/FBR-Logo.png
+  https://download1.fbr.gov.pk/MediaManager/english/images/ITO_logo.png
+  https://download1.fbr.gov.pk/MediaManager/english/images/pral.png
+!! https://www.dian.gov.co/normatividad/Normatividad/Paginas/Arancel.aspx <HTTPError 404: 'Not Found'>
+!! https://www.sunat.gob.pe/legislacion/aduanera/arancel/ <HTTPError 404: 'Not Found'>
+== https://www.customs.gov.eg/ 68944
+  /PDF_Docs/CustomsGuidingManuals/AdvanceRulings_Ar.pdf
