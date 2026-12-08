@@ -57,7 +57,7 @@ F.addEventListener('submit',function(ev){ev.preventDefault();var q=F.q.value.tri
   if(j.error==='limit'){O.innerHTML=limitBox(j);return;}if(j.error){O.innerHTML='<div class="limit">'+esc(j.message||'Something went wrong.')+'</div>';return;}
   var h='<div class="ask-res">';
   if(j.review){var r=j.review;h+='<div class="review"><div class="rv-h"><b>AI review</b><span class="code">HS '+esc(r.hs6||'–')+'</span>'+(r.us_code?'<span class="code">US '+esc(r.us_code)+'</span>':'')+
-   (r.confidence?'<span class="conf">'+esc(r.confidence)+' confidence</span>':'')+'</div><p>'+esc(r.reasoning||'')+'</p>'+
+   (r.confidence!=null?'<span class="conf">'+(typeof r.confidence==='number'?Math.round(r.confidence*100)+'%':esc(r.confidence))+' confidence</span>':'')+'</div><p>'+esc(r.reasoning||'')+'</p>'+
    (r.questions&&r.questions.length?'<p class="note"><b>To be sure, check:</b> '+r.questions.map(esc).join(' · ')+'</p>':'')+'</div>';}
   else if(j.ai_failed)h+='<p class="note">The AI review is not available right now; the search results are below.</p>';
   if(!j.candidates.length)h+='<p>No matching tariff lines. Try other words: the material, what it is used for and how it is made.</p>';
