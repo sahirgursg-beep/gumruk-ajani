@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
+import seo_len
 import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes, products, free_tools, legal, dim_carriers
 from html import escape as e
 from pathlib import Path
@@ -81,6 +82,7 @@ DATASETS = {}  # path -> schema.org Dataset fields (filled in build())
 
 
 def page(path, title, desc, body, current=""):
+    title, desc = seo_len.short_title(title), seo_len.short_desc(desc)
     nav = [(u, t, u) for u, t in NAV]
     links = "".join(f'<a href="{h}"{" aria-current=page" if k == current else ""}>{e(t)}</a>' for h, t, k in nav)
     robots = ('<meta name="robots" content="noindex, follow">\n' if thin(path) else "") if INDEX else '<meta name="robots" content="noindex">\n'
