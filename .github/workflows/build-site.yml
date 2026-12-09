@@ -11,6 +11,11 @@ on:
     workflows: ["EIA diesel prices", "IFTA fuel tax rates", "CPSC HTS flags", "UK tariff", "TR tariff", "EU tariff", "CA tariff", "JP tariff", "CN tariff", "VN tariff", "MX tariff", "KR tariff", "BR tariff", "GCC tariff", "ZA tariff", "NZ tariff", "NO tariff", "LK tariff", "CH tariff", "UA tariff", "EAC tariff", "MY tariff"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: Send every indexable page to IndexNow, not only changed ones
+        type: boolean
+        default: false
   schedule:
     - cron: "19 3 * * *"  # daily: refresh the tariff feed status
 
@@ -83,4 +88,4 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
       - name: Notify IndexNow of changed pages
         continue-on-error: true
-        run: sleep 90 && python tools/indexnow.py dist /tmp/prev https://loadandduty.com 1f5f8d967ef6a526e23db974be6a43ca
+        run: sleep 90 && python tools/indexnow.py dist ${{ inputs.indexnow_all && '/tmp/none' || '/tmp/prev' }} https://loadandduty.com 1f5f8d967ef6a526e23db974be6a43ca
