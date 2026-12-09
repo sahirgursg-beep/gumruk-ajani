@@ -32,7 +32,8 @@ def privacy():
 <h3>App users</h3>
 <ul><li><b>Account details</b>: your name, email address, password (stored only as a salted hash), language and role; for the account, its name and, if you add them, billing details such as legal name, tax number, address and billing email. We use them to provide the service under our contract with you.</li>
 <li><b>Content you put in the app</b>: job files, notes, classification decisions, landed cost and load plan calculations, and documents you upload (such as invoices, packing lists and bills of lading). We store and process them only to provide the service to your organisation. Only users of your organisation can see them.</li>
-<li><b>Usage records</b>: when you signed in, and how many AI reviews and document checks your organisation used each month, to apply plan allowances and keep the service secure.</li>
+<li><b>Usage records</b>: when you signed in, and how many AI reviews, document checks and automatic load placements your organisation used, to apply allowances and keep the service secure.</li>
+<li><b>Product usage events in the app</b>: which screens you open, which actions you run (for example “optimise load plan”), whether a request failed and how long it took. We record names, counts and timings only, never what you type, your product descriptions or your documents, and no IP address. We use them to find what is hard to use or broken and to decide what to improve, on the basis of our legitimate interest in running and improving the service.</li>
 <li><b>Emails we send</b>: confirmation of your email address and password-reset links. We do not send marketing emails without your consent.</li></ul>
 
 <h2>Legal bases</h2>
@@ -47,7 +48,7 @@ def privacy():
 <h2>How long we keep it</h2>
 <ul><li>Account details and content: for as long as the account is open. When an account is closed, we delete its content within 30 days, unless you ask us to export it first.</li>
 <li>Billing records: six years, as UK law requires.</li>
-<li>Free-tool allowance hashes: three days. Server logs: up to 90 days.</li>
+<li>Free-tool allowance hashes: three days. Server logs: up to 90 days. Product usage events in the app: 180 days.</li>
 <li>Email confirmation and password-reset links expire after 72 hours and one hour.</li></ul>
 
 <h2>Security</h2>
@@ -81,8 +82,8 @@ def terms():
 <li>Account admins can add and remove users of their organisation and are responsible for what those users do.</li>
 <li>You must be at least 18 and use the Service for business or professional purposes.</li></ul>
 
-<h2>5. Trial, plans and fees</h2>
-<p>New accounts get a 14-day free trial with the features of the Professional plan; no payment card is needed. When the trial ends, the account moves to the free plan unless a paid plan is chosen, and your data stays. Each plan has the number of users and monthly allowances shown on the pricing page. Paid plans are billed in advance; prices exclude VAT and other taxes that apply. We will tell you about any price change at least 30 days before it applies to you. Paid plans can be cancelled at any time and run until the end of the paid period; fees already paid are not refunded except where the law requires.</p>
+<h2>5. Beta, plans and fees</h2>
+<p>The app is currently in an open beta. During the beta every account is free, with the monthly limits shown on the pricing page and in Account settings, and no payment card is needed. Features may change and the service may be interrupted more often than after launch. When the beta ends we will offer paid plans and tell you by email at least 30 days before any fee would apply to you; you can then choose a plan or keep using the free plan, and your data stays. Paid plans will be billed in advance; prices exclude VAT and other taxes that apply. Paid plans can be cancelled at any time and run until the end of the paid period; fees already paid are not refunded except where the law requires.</p>
 
 <h2>6. Your content</h2>
 <p>You keep all rights to the files, documents and data you put in the Service (“Customer Content”). You give us the right to host, copy and process it only to provide, secure and support the Service for you. You confirm that you may share it with us, including any personal data of your own clients, and our <a href="/dpa/">Data Processing Addendum</a> applies to that personal data. You can export or delete your content; when your account closes we delete it as described in the <a href="/privacy/">Privacy Policy</a>.</p>
@@ -161,7 +162,7 @@ def build(pages, page, intro):
         ("/privacy/", "Privacy Policy", "What personal data LoadAndDuty collects, why, and your rights.",
          "How LoadAndDuty and the LoadAndDuty app collect, use and protect personal data, and how to use your rights.", privacy()),
         ("/terms/", "Terms of Service", "The rules for using the LoadAndDuty website and app.",
-         "Terms of Service for the LoadAndDuty website, free tools and app: accounts, trial and plans, your content, acceptable use and liability.", terms()),
+         "Terms of Service for the LoadAndDuty website, free tools and app: accounts, the beta and plans, your content, acceptable use and liability.", terms()),
         ("/cookies/", "Cookie Policy", "The cookies the website and the app use, and how to control them.",
          "Which cookies the LoadAndDuty website and app use and how to change your choice.", cookies()),
         ("/dpa/", "Data Processing Addendum", "How we process personal data in the documents and files business customers put in the app.",
