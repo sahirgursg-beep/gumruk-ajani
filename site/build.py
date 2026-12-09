@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, shutil
-import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes, products, free_tools, legal
+import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes, products, free_tools, legal, dim_carriers
 from html import escape as e
 from pathlib import Path
 
@@ -27,7 +27,7 @@ ROUTE = ('<svg class="route" viewBox="0 0 520 300" aria-hidden="true"><g fill="n
          + "".join(f'<path d="M{20 + k * 40} {300 - k * 4}L{170 + k * 40} {150 - k * 4}C{186 + k * 40} {134 - k * 4} {208 + k * 40} {132 - k * 4} {224 + k * 40} {146 - k * 4}'
                    f'C{232 + k * 40} {153 - k * 4} {240 + k * 40} {153 - k * 4} {248 + k * 40} {145 - k * 4}L{380 + k * 40} {13 - k * 4}" stroke="#FF5236" stroke-opacity="{0.10 + k * 0.16:.2f}" stroke-width="{6 + k * 2}"/>'
                    for k in range(4)) + '</g><circle cx="500" cy="22" r="11" fill="#FFA514"/></svg>')
-CHECKED = "November 23, 2026"
+CHECKED = "December 9, 2026"
 
 ICONS = {  # small white line icons for tool cards
     "req": '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>',
@@ -370,6 +370,7 @@ def dim():
 <ul><li>Use the smallest box that protects the item; every inch counts on all three sides.</li>
 <li>Measure after packing, at the widest bulge, and round up as the carrier will.</li>
 <li>For dense, heavy items the actual weight usually wins, so box size matters less.</li></ul>
+<p>Carrier pages with each carrier's own rules: <a href="/dim-weight-calculator/fedex/">FedEx</a> · <a href="/dim-weight-calculator/ups/">UPS</a> · <a href="/dim-weight-calculator/usps/">USPS</a> · <a href="/dim-weight-calculator/dhl/">DHL Express</a></p>
 <p class="note">Divisors as published by the carriers for US domestic service; negotiated contracts may use other divisors. Last checked {CHECKED}.</p>
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Other tools</h2>{others(url)}</div></section>
@@ -492,6 +493,7 @@ def build():
 </div></div></section>"""
     pages["/about/"] = page("/about/", "About and sources | LoadAndDuty", "Where LoadAndDuty’s rules come from and how they are kept current.", about, "/about/")
     legal.build(pages, page, intro)
+    dim_carriers.build(pages, page, intro, others, unit_toggle, JS_BASE, CHECKED)
 
     # ---- trust pages
     contact = intro("Contact", "How to reach the people behind LoadAndDuty.", [("/", "LoadAndDuty"), ("/contact/", "Contact")])
