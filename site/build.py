@@ -477,7 +477,7 @@ def build():
 <h2>How LoadAndDuty works</h2>
 <p>Every calculator states the rule it follows, where the rule comes from and when it was last checked. Results are estimates for planning and quoting; the carrier, the tax authority or customs makes the final decision on your shipment.</p>
 </div></div></section>""" + free_tools.ASK_JS
-    pages["/"] = page("/", "LoadAndDuty: free HS code finder, container loading and landed cost calculators",
+    pages["/"] = page("/", "LoadAndDuty: free HS code finder, load planner and landed cost",
                       "Free freight and customs tools kept current: freight class, dim weight, CBM, IFTA fuel tax, HTS codes and U.S. import duty, DOT lookup and diesel prices.", body)
 
     about = intro("About and sources", "What LoadAndDuty is, where its rules come from and what it can’t tell you.", [("/", "LoadAndDuty"), ("/about/", "About")])
