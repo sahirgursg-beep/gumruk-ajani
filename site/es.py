@@ -127,7 +127,7 @@ def build(pages, page, intro, src, mx, site):
 <p class="note">Fuentes: Comisión de Comercio Internacional de EE. UU. (USITC), Harmonized Tariff Schedule; Ley de los Impuestos Generales de Importación y de Exportación (LIGIE), texto vigente publicado por la Cámara de Diputados (última reforma DOF {e(mx.get("reform", ""))}). Solo con fines informativos; no es asesoría legal ni aduanal. La clasificación final la determina su agente aduanal o la aduana.</p>
 </div></section>"""
             pages[u] = localize(page(u, f"HTS {h} {title}: arancel de importación de EE. UU. | LoadAndDuty",
-                                     f"Aranceles de EE. UU. y códigos HTS para {title[:1].lower() + title[1:]} (partida {h}), comparados con la tarifa mexicana (LIGIE) por subpartida.", body, "/es/hts/"))
+                                     f"Partida {h}: aranceles de EE. UU. y códigos HTS para {title[:1].lower() + title[1:]}, comparados con la tarifa mexicana (LIGIE) por subpartida.", body, "/es/hts/"))
             made.append((h, title, ch))
             link_versions(pages, [("en", en), ("zh-Hans", f"/zh/hts/{h}/"), ("es", u)], site)
     by_ch = {}

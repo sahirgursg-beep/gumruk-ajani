@@ -110,7 +110,8 @@ def build(pages, page, intro, others, data_dir, checked):
                       "Free trucking fuel surcharge calculator using this week's EIA diesel price by region: surcharge per mile, per trip and as a share of linehaul.", body, url)
 
     # ---- diesel prices: national page
-    rows = "".join(f'<tr><td><a href="/diesel-prices/{k}/">{e(regs[k]["name"])}</a></td><td class="num"><b>${series[k][-1][1]:.3f}</b></td>'
+    region = lambda k: e(regs[k]["name"]) if k == "us" else f'<a href="/diesel-prices/{k}/">{e(regs[k]["name"])}</a>'  # the national row is this page
+    rows = "".join(f'<tr><td>{region(k)}</td><td class="num"><b>${series[k][-1][1]:.3f}</b></td>'
                    f'<td class="num">{chg(series[k][-1][1], ago(series[k], 1))}</td><td class="num">{chg(series[k][-1][1], ago(series[k], 52))}</td></tr>'
                    for k in ORDER if k in series)
     table = ('<div class="tablewrap"><table><thead><tr><th>Region</th><th class="num">Price per gallon</th><th class="num">vs last week</th>'

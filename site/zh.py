@@ -112,7 +112,11 @@ def build(pages, page, intro, src, cn, site):
 <p><a href="{en}" hreflang="en">English: HTS {h} duty rates and all 10-digit lines</a> · <a href="/zh/hts/">全部章节</a></p>
 <p class="note">数据来源：美国国际贸易委员会（USITC）协调关税表；国务院关税税则委员会《中华人民共和国进出口税则（{e(cn.get("edition", ""))}）》。仅供参考，不构成法律或报关意见；最终归类由报关行或海关确定。</p>
 </div></section>"""
-            html = page(u, f"HTS {h} {title_zh} 美国进口关税税率 | LoadAndDuty", f"{title_zh}（HTS {h}）出口美国的关税税率与美国HTS编码，按6位子目与中国税则对照，并说明原产于中国商品的附加关税。", body, "/zh/hts/")
+            short = title_zh
+            if len(short) > 44:  # Chinese has no spaces to cut at: stop at the last list comma that fits
+                cut = max(short.rfind(x, 0, 44) for x in "、，；,;")
+                short = (short[:cut] if cut >= 8 else short[:43]) + "等"
+            html = page(u, f"HTS {h} {short} 美国进口关税税率 | LoadAndDuty", f"{title_zh}（HTS {h}）出口美国的关税税率与美国HTS编码，按6位子目与中国税则对照，并说明原产于中国商品的附加关税。", body, "/zh/hts/")
             html = localize(html, en).replace('<link rel="icon"', hreflang(en, u, site) + '<link rel="icon"', 1)
             pages[u] = html
             made.append((h, title_zh, ch))
