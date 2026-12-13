@@ -64,6 +64,8 @@ TOOLS = [
     ("/fuel-surcharge-calculator/", "fuel", "Fuel surcharge calculator", "Per-mile surcharge from this week’s EIA diesel price, national or by region."),
 ]
 SOON = []
+APP = "https://app.loadandduty.com"  # the LoadAndDuty app: log in and sign-up live there
+
 NAV = [  # short top menu; every tool is also on the home page cards
     ("/import-duty-calculator/", "Duty"), ("/hts-code-lookup/", "HTS codes"), ("/import-requirements/", "Import rules"),
     ("/container-loading-calculator/", "Load plan"), ("/landed-cost-calculator/", "Landed cost"), ("/pricing/", "Pricing"),
@@ -108,6 +110,7 @@ def page(path, title, desc, body, current=""):
 <header class="top"><div class="wrap">
 <a class="brand" href="/">{MARK}LoadAndDuty</a>
 <nav class="nav" aria-label="Main">{links}</nav>
+<div class="auth"><a href="{APP}/login">Log in</a><a class="go" href="{APP}/signup">Start free</a></div>
 </div></header>
 <main id="main">
 {body}
