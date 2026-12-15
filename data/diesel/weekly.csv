@@ -1707,6 +1707,7 @@ date,region,price
 2026-11-23,us,5.695
 2026-11-30,us,5.474
 2026-12-07,us,5.286
+2026-12-14,us,5.015
 1994-03-21,east-coast,1.119
 1994-03-28,east-coast,1.115
 1994-04-04,east-coast,1.122
@@ -3415,6 +3416,7 @@ date,region,price
 2026-11-23,east-coast,5.619
 2026-11-30,east-coast,5.449
 2026-12-07,east-coast,5.327
+2026-12-14,east-coast,5.155
 1997-05-26,new-england,1.238
 1997-06-02,new-england,1.238
 1997-06-09,new-england,1.237
@@ -4957,6 +4959,7 @@ date,region,price
 2026-11-23,new-england,6.064
 2026-11-30,new-england,5.868
 2026-12-07,new-england,5.774
+2026-12-14,new-england,5.636
 1997-05-26,central-atlantic,1.254
 1997-06-02,central-atlantic,1.254
 1997-06-09,central-atlantic,1.249
@@ -6499,6 +6502,7 @@ date,region,price
 2026-11-23,central-atlantic,6.146
 2026-11-30,central-atlantic,5.945
 2026-12-07,central-atlantic,5.831
+2026-12-14,central-atlantic,5.675
 1997-05-26,lower-atlantic,1.148
 1997-06-02,lower-atlantic,1.140
 1997-06-09,lower-atlantic,1.135
@@ -8041,6 +8045,7 @@ date,region,price
 2026-11-23,lower-atlantic,5.378
 2026-11-30,lower-atlantic,5.223
 2026-12-07,lower-atlantic,5.094
+2026-12-14,lower-atlantic,4.913
 1994-03-21,midwest,1.087
 1994-03-28,midwest,1.089
 1994-04-04,midwest,1.087
@@ -9749,6 +9754,7 @@ date,region,price
 2026-11-23,midwest,5.671
 2026-11-30,midwest,5.388
 2026-12-07,midwest,5.161
+2026-12-14,midwest,4.828
 1994-03-21,gulf-coast,1.065
 1994-03-28,gulf-coast,1.064
 1994-04-04,gulf-coast,1.069
@@ -11457,6 +11463,7 @@ date,region,price
 2026-11-23,gulf-coast,5.294
 2026-11-30,gulf-coast,5.104
 2026-12-07,gulf-coast,4.943
+2026-12-14,gulf-coast,4.713
 1994-03-21,rocky-mountain,1.105
 1994-03-28,rocky-mountain,1.100
 1994-04-04,rocky-mountain,1.103
@@ -13165,6 +13172,7 @@ date,region,price
 2026-11-23,rocky-mountain,5.772
 2026-11-30,rocky-mountain,5.528
 2026-12-07,rocky-mountain,5.247
+2026-12-14,rocky-mountain,4.892
 1994-03-21,west-coast,1.209
 1994-03-28,west-coast,1.220
 1994-04-04,west-coast,1.219
@@ -14873,6 +14881,7 @@ date,region,price
 2026-11-23,west-coast,6.709
 2026-11-30,west-coast,6.501
 2026-12-07,west-coast,6.258
+2026-12-14,west-coast,5.894
 1995-07-03,california,1.277
 1995-07-10,california,1.274
 1995-07-17,california,1.264
@@ -16514,6 +16523,7 @@ date,region,price
 2026-11-23,california,7.436
 2026-11-30,california,7.184
 2026-12-07,california,6.942
+2026-12-14,california,6.522
 2011-12-12,west-coast-less-california,3.990
 2011-12-19,west-coast-less-california,3.928
 2011-12-26,west-coast-less-california,3.906
@@ -17297,3 +17307,4 @@ date,region,price
 2026-11-23,west-coast-less-california,6.079
 2026-11-30,west-coast-less-california,5.910
 2026-12-07,west-coast-less-california,5.666
+2026-12-14,west-coast-less-california,5.350
