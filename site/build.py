@@ -51,6 +51,7 @@ TOOLS = [
     ("/freight-class-calculator/", "class", "Freight class calculator", "Density and LTL class on the 13-tier scale in effect since July 19, 2025."),
     ("/pallet-calculator/", "pallet", "Pallet calculator", "Boxes per layer and per pallet, stack height, gross weight and the class it lands in."),
     ("/cbm-calculator/", "cbm", "CBM and container calculator", "Cubic meters, sea and air chargeable weight, and how full a 20', 40' or 40' HC gets."),
+    ("/revenue-ton-calculator/", "cbm", "Revenue ton calculator", "CBM and weight to revenue tons (W/M) for LCL sea freight, and the charge at your rate."),
     ("/dim-weight-calculator/", "dim", "Dimensional weight calculator", "Billable weight for UPS, FedEx and USPS (139 divisor) and international air and express."),
     ("/dot-number-lookup/", "dot", "DOT and MC number lookup", "Find a carrier or broker by USDOT or MC number: name, location, fleet and safety rating."),
     ("/freight-forwarders/", "dir", "Freight forwarder directory", "Major forwarders and logistics companies in 40 countries with their websites, services and office finders."),
@@ -311,7 +312,7 @@ def cbm():
 <section style="padding-top:0"><div class="wrap"><div class="prose">
 <h2>How the numbers are calculated</h2>
 <ul><li><b>CBM</b> is length × width × height in meters, times the number of cartons. In centimeters, divide by 1,000,000.</li>
-<li><b>Sea freight (LCL)</b> is usually charged per revenue ton, the greater of the volume in cubic meters and the weight in metric tons (1 m³ against 1,000 kg).</li>
+<li><b>Sea freight (LCL)</b> is usually charged per revenue ton, the greater of the volume in cubic meters and the weight in metric tons (1 m³ against 1,000 kg). See the <a href="/revenue-ton-calculator/">revenue ton calculator</a>.</li>
 <li><b>Air cargo</b> uses the IATA volume ratio of 6,000 cm³ per kilogram; you pay for the greater of actual and volume weight.</li>
 <li><b>Express couriers</b> such as DHL, FedEx and UPS international mostly divide by 5,000 cm³ per kilogram.</li></ul>
 <p class="note">Estimates for planning. Your forwarder’s rate sheet decides the ratios and minimums that apply. Last checked {CHECKED}.</p>
@@ -339,6 +340,67 @@ $('msg').textContent='Plan for about 85% of the container volume to be usable.';
 units(go);R.addEventListener('input',go);wire();go();}})();</script>"""
     return url, page(url, "CBM Calculator: cubic meters, container fill and chargeable weight | LoadAndDuty",
                      "Free CBM calculator for cartons in cm or inches: total cubic meters, cubic feet, LCL revenue tons, air and express chargeable weight, and 20ft/40ft/40HC container fill.", body, url)
+
+
+def revenue_ton():
+    url = "/revenue-ton-calculator/"
+    ex = [("2.4 m³, 600 kg", 2.4, 600), ("1.2 m³, 1,850 kg", 1.2, 1850), ("0.6 m³, 240 kg", 0.6, 240), ("3.0 m³, 3,000 kg", 3.0, 3000)]
+    erow = "".join(f'<tr><td>{n}</td><td class="num">{v:g}</td><td class="num">{w / 1000:g}</td><td class="num"><b>{max(v, w / 1000):g}</b></td>'
+                   f'<td>{"Weight" if w / 1000 > v else "Volume" if v > w / 1000 else "Either"}</td></tr>' for n, v, w in ex)
+    body = intro("Revenue ton calculator (W/M)",
+                 "Convert CBM and weight to revenue tons, see whether your LCL shipment is charged by weight or by measure, and price it at your rate per W/M.",
+                 [("/", "LoadAndDuty"), (url, "Revenue ton calculator")])
+    body += f"""<section><div class="wrap calc">
+<div class="panel"><h2>Shipment</h2>
+<div class="pair"><label class="f">Total volume<input name="vol" inputmode="decimal" autocomplete="off" placeholder="e.g. 2.4"></label>
+<label class="f">Volume unit<select name="vu"><option value="1">Cubic meters (CBM)</option><option value="0.0283168">Cubic feet</option></select></label></div>
+<div class="pair"><label class="f">Total gross weight<input name="wt" inputmode="decimal" autocomplete="off" placeholder="e.g. 600"></label>
+<label class="f">Weight unit<select name="wu"><option value="1">Kilograms</option><option value="0.453592">Pounds</option><option value="1000">Metric tons</option></select></label></div>
+<div class="pair"><label class="f">Rate per W/M (optional)<input name="rate" inputmode="decimal" autocomplete="off" placeholder="e.g. 65"></label>
+<label class="f">Minimum charge, in revenue tons (optional)<input name="min" inputmode="decimal" autocomplete="off" placeholder="e.g. 1"></label></div>
+<p class="note">Use the totals for the whole shipment. To get the volume from carton sizes, use the <a href="/cbm-calculator/">CBM calculator</a>.</p></div>
+<aside class="result" aria-live="polite"><div class="k">Revenue tons</div><div class="v" id="rt">–</div><div class="bar"></div>
+<dl><dt>Charged by</dt><dd id="by">–</dd><dt>Volume</dt><dd id="v3">–</dd><dt>Weight</dt><dd id="w3">–</dd><dt>Density</dt><dd id="den">–</dd><dt>Freight at your rate</dt><dd id="cost">–</dd></dl>
+<p class="msg" id="msg">Enter the total volume and weight.</p></aside>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="prose">
+<h2>What a revenue ton is</h2>
+<p>A revenue ton (RT), also written W/M for “weight or measure”, is the unit LCL ocean freight is billed in. The carrier compares the shipment’s volume in cubic meters with its weight in metric tons and charges for whichever number is larger:</p>
+<p><b>Revenue tons = the greater of volume (m³) and weight (kg ÷ 1,000)</b></p>
+<p>So 1 revenue ton is 1 CBM or 1,000 kg. Cargo lighter than 1,000 kg per cubic meter is charged by volume, which covers most consumer goods; denser cargo such as machinery, tiles or liquids is charged by weight.</p>
+<h2>Revenue ton to CBM</h2>
+<p>There is no fixed conversion, because the answer depends on which side of the comparison wins:</p>
+<ul><li>When the shipment is charged by <b>volume</b>, revenue tons and CBM are the same number: 2.4 CBM is 2.4 RT.</li>
+<li>When it is charged by <b>weight</b>, revenue tons equal the metric tons, and the CBM is smaller: 1.2 CBM weighing 1,850 kg is 1.85 RT.</li></ul>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Shipment</th><th class="num">Volume (m³)</th><th class="num">Weight (t)</th><th class="num">Revenue tons</th><th>Charged by</th></tr></thead><tbody>{erow}</tbody></table></div>
+<div class="prose">
+<h2>From revenue tons to a freight charge</h2>
+<p>Multiply the revenue tons by the rate per W/M on the quote. Most LCL rate sheets also set a minimum, usually 1 revenue ton, so a 0.6 CBM shipment weighing 240 kg is billed as 1 RT. Origin and destination charges are often quoted per W/M as well, each with its own minimum.</p>
+<h2>Units to check on the quote</h2>
+<ul><li><b>1 CBM</b> is 35.315 cubic feet. <b>1 metric ton</b> is 1,000 kg, or 2,204.6 lb.</li>
+<li>Some US tariffs quote a measurement ton of 40 cubic feet (1.133 m³) against a ton of 2,000 lb or 2,240 lb instead. The comparison works the same way, with different units.</li>
+<li>The 1 m³ to 1,000 kg ratio is the ocean convention. Air cargo compares 1 m³ with 167 kg, and express couriers with 200 kg, so the same carton can be volume cargo by air and weight cargo by sea.</li></ul>
+<p class="note">Estimates for planning. Your forwarder’s rate sheet decides the ratio, the minimum and the surcharges that apply. Last checked {CHECKED}.</p>
+<p>More: <a href="/guides/cbm-container-loading/">CBM, revenue tons and how much fits in a container</a> · <a href="/dim-weight-calculator/">Dimensional weight calculator</a></p>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Other tools</h2>{others(url)}</div></section>
+<script>(function(){{{JS_BASE}
+var $=function(i){{return document.getElementById(i);}},q=function(n){{return document.querySelector('[name='+n+']');}};
+function go(){{var v=num(q('vol').value),w=num(q('wt').value),r=num(q('rate').value),mn=num(q('min').value);
+var ids=['rt','by','v3','w3','den','cost'];
+if(v===null&&w===null){{ids.forEach(function(i){{$(i).textContent='–';}});$('msg').textContent='Enter the total volume and weight.';return;}}
+if([v,w,r,mn].some(function(x){{return x!==null&&isNaN(x);}})||v===null||w===null||v===0){{ids.forEach(function(i){{$(i).textContent='–';}});$('msg').textContent='Enter both the volume and the weight as numbers above zero.';return;}}
+var m3=v*parseFloat(q('vu').value),kg=w*parseFloat(q('wu').value),t=kg/1000,rt=Math.max(m3,t),bill=mn!==null&&mn>rt?mn:rt;
+$('rt').innerHTML=fmt(rt,3)+'<small>RT</small>';
+$('by').textContent=t>m3?'Weight':(m3>t?'Volume (measure)':'Weight and volume are equal');
+$('v3').textContent=fmt(m3,3)+' m³ ('+fmt(m3*35.3147,1)+' ft³)';$('w3').textContent=fmt(kg,0)+' kg ('+fmt(t,3)+' t)';
+$('den').textContent=fmt(kg/m3,0)+' kg per m³';
+$('cost').textContent=r===null?'Enter a rate':fmt(bill*r,2)+' ('+fmt(bill,3)+' RT × '+fmt(r,2)+')';
+$('msg').textContent=(bill>rt?'The minimum applies: you are billed for '+fmt(bill,3)+' RT. ':'')+(t>m3?'Dense cargo: above 1,000 kg per m³, weight sets the charge.':'Below 1,000 kg per m³, volume sets the charge.');}}
+document.querySelector('.panel').addEventListener('input',go);document.querySelector('.panel').addEventListener('change',go);go();}})();</script>"""
+    return url, page(url, "Revenue Ton Calculator: CBM to RT for LCL freight | LoadAndDuty",
+                     "Convert CBM and kilograms to revenue tons (W/M), see whether LCL freight is charged by weight or volume, and price it at your rate. With the formula and examples.", body, url)
 
 
 def dim():
@@ -435,7 +497,7 @@ def build():
         shutil.copy(f, DIST / f.name)
     shutil.copy(SRC / "static" / ".htaccess", DIST / ".htaccess")
     datasets()
-    pages = dict([freight_class(), pallet(), cbm(), dim()])
+    pages = dict([freight_class(), pallet(), cbm(), revenue_ton(), dim()])
     dz = diesel.build(pages, page, intro, others, SRC.parent / "data", CHECKED)
     cz = carriers.build(pages, page, intro, others, SRC.parent, DIST, CHECKED)
     forwarders.build(pages, page, intro, others)

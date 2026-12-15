@@ -181,7 +181,7 @@ GUIDES = [
 <h2>Calculating CBM</h2>
 <p>Length × width × height in meters gives the volume of one carton; multiply by the number of cartons. In centimeters, divide the result by 1,000,000. A carton 60 × 40 × 40 cm is 0.096 m³, so 100 cartons are 9.6 CBM.</p>
 <h2>How LCL is charged</h2>
-<p>Less-than-container-load (LCL) ocean freight is charged per <b>revenue ton</b> (also called W/M): the greater of the volume in cubic meters and the weight in metric tons, comparing 1 m³ with 1,000 kg. 9.6 CBM weighing 2,400 kg is charged as 9.6 revenue tons; 3 CBM weighing 4,500 kg as 4.5.</p>
+<p>Less-than-container-load (LCL) ocean freight is charged per <b>revenue ton</b> (also called W/M): the greater of the volume in cubic meters and the weight in metric tons, comparing 1 m³ with 1,000 kg. 9.6 CBM weighing 2,400 kg is charged as 9.6 revenue tons; 3 CBM weighing 4,500 kg as 4.5. The <a href="/revenue-ton-calculator/">revenue ton calculator</a> does the comparison and prices it at your rate.</p>
 <h2>How air is charged</h2>
 <p>Air cargo uses a chargeable weight: the greater of the actual weight and the volume in cubic centimeters divided by 6,000. Express services usually divide by 5,000. The same 9.6 CBM is 1,600 kg chargeable as air cargo.</p>
 <h2>Container sizes</h2>

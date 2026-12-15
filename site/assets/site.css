@@ -194,3 +194,5 @@ dialog.su::backdrop{background:rgba(24,23,28,.6)}
 .pcard ul{padding-left:18px;margin:0 0 16px;font-size:14.5px;line-height:1.6;flex:1}.pcard .btn{justify-content:center}
 .pcard.best{border:2px solid var(--signal-ink)}
 @media(max-width:900px){.pgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;align-items:end}
