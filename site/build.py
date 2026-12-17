@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
-import json, shutil
+import json, re, shutil
 import seo_len
 import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes, products, free_tools, legal, dim_carriers
 from html import escape as e
