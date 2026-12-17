@@ -35,7 +35,7 @@ def localize(html):
 
 def link_versions(pages, versions, site):
     """versions: [(hreflang, path)], English first. Each page that exists gets the full set once."""
-    live = [(lang, p) for lang, p in versions if p in pages]
+    live = [(lang, p) for lang, p in versions if p in pages and 'name="robots" content="noindex' not in pages[p]]  # no alternates to pages kept out of the index
     if len(live) < 2:
         return
     block = "".join(f'<link rel="alternate" hreflang="{lang}" href="{site}{p}">' for lang, p in live)

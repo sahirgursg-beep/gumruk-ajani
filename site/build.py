@@ -76,9 +76,13 @@ NAV = [  # short top menu; every tool is also on the home page cards
 ]
 
 
+TRANSLATED_HTS = re.compile(r"^/(zh|es)/hts/[^/]+/")  # one page per heading; the two index pages stay in
+
+
 def thin(path):
-    """Short company profiles: kept for visitors, out of the index (the country pages carry the content)."""
-    return path.startswith("/freight-forwarders/company/")
+    """Kept for visitors, out of the index: short company profiles (the country pages carry the content)
+    and the Chinese and Spanish heading pages, which repeat the English tariff tables (decided 2026-12-17)."""
+    return path.startswith("/freight-forwarders/company/") or bool(TRANSLATED_HTS.match(path))
 
 
 DATASETS = {}  # path -> schema.org Dataset fields (filled in build())
