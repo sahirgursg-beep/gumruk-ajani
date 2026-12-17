@@ -117,11 +117,8 @@ def build(pages, page, intro, src, cn, site):
                 cut = max(short.rfind(x, 0, 44) for x in "、，；,;")
                 short = (short[:cut] if cut >= 8 else short[:43]) + "等"
             html = page(u, f"HTS {h} {short} 美国进口关税税率 | LoadAndDuty", f"{title_zh}（HTS {h}）出口美国的关税税率与美国HTS编码，按6位子目与中国税则对照，并说明原产于中国商品的附加关税。", body, "/zh/hts/")
-            html = localize(html, en).replace('<link rel="icon"', hreflang(en, u, site) + '<link rel="icon"', 1)
-            pages[u] = html
+            pages[u] = localize(html, en)  # heading pages are noindex (build.thin), so no hreflang pair with the English page
             made.append((h, title_zh, ch))
-            if en in pages:
-                pages[en] = pages[en].replace('<link rel="icon"', hreflang(en, u, site) + '<link rel="icon"', 1)
     # index
     by_ch = {}
     for h, t, ch in made:
