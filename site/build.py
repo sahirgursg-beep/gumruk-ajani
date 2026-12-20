@@ -76,12 +76,13 @@ NAV = [  # short top menu; every tool is also on the home page cards
 ]
 
 
-TRANSLATED_HTS = re.compile(r"^/(zh|es)/hts/[^/]+/")  # one page per heading; the two index pages stay in
+TRANSLATED_HTS = re.compile(r"^/zh/hts/[^/]+/")  # one page per heading; the index page stays in
 
 
 def thin(path):
     """Kept for visitors, out of the index: short company profiles (the country pages carry the content)
-    and the Chinese and Spanish heading pages, which repeat the English tariff tables (decided 2026-12-17)."""
+    and the Chinese heading pages (2026-12-17). The Spanish ones went back in on 2026-12-20: they rank for
+    real queries such as "fraccion arancelaria" and carry the comparison with the Mexican tariff."""
     return path.startswith("/freight-forwarders/company/") or bool(TRANSLATED_HTS.match(path))
 
 
