@@ -83,13 +83,52 @@ def _igi(lines):
     return ", ".join(vals) or "–"
 
 
+def _pct(v):
+    v = (v or "").strip()
+    if not v:
+        return "–"
+    if v in ("0", "Ex.", "Ex"):
+        return "Ex."
+    return f"{v}%" if re.fullmatch(r"[\d.]+", v) else v
+
+
+def _fraction_rows(mxh):
+    """One row per 8-digit Mexican tariff line (fracción arancelaria) of a heading."""
+    trs = ""
+    for ln in mxh["lines"]:
+        parts = []
+        for t in ln["path"] + [ln["desc"]]:
+            if t and t != mxh["desc"] and (not parts or parts[-1] != t):
+                parts.append(t)
+        trs += (f'<tr><td class="c">{e(ln["code"])}</td><td>{e(" › ".join(parts) or mxh["desc"])}</td><td class="c">{e(ln.get("unit") if ln.get("unit") not in (None, "", "Prohibida") else "–")}</td>'
+                f'<td class="r">{e(_pct(ln.get("duty") or ln.get("igi")))}</td><td class="r">{e(_pct(ln.get("exp")))}</td></tr>')
+    return trs
+
+
+def _title(h, name):
+    """Fits the 65-character title limit without the automatic cut, which would drop the product name."""
+    head = f"Fracción arancelaria {h} y HTS: "
+    room = 65 - len(head)
+    if len(name) > room:
+        cut = name[:room + 1]
+        i = max(cut.rfind(", "), cut.rfind("; "))
+        name = (cut[:i] if i >= 12 else cut.rsplit(" ", 1)[0]).rstrip(" ,;:")
+        words = name.split(" ")
+        while len(words) > 1 and words[-1].lower() in ("y", "o", "u", "e", "de", "del", "la", "el", "las", "los", "para", "con", "en", "a", "sin", "incluso", "incluidos", "incluidas", "excepto"):
+            words.pop()
+        name = " ".join(words).rstrip(" ,;:")
+        while name.count("(") > name.count(")"):                   # never end inside a bracket
+            name = name[:name.rfind("(")].rstrip(" ,;:")
+    return head + name
+
+
 def build(pages, page, intro, src, mx, site):
     if not mx:
         return 0
     meta, chapters = hts_mod.load(src)
     if not meta:
         return 0
-    made = []
+    made, n_frac = [], 0
     for ch, rows in chapters.items():
         for head_row, lines in hts_mod.headings(rows):
             h = head_row[0][:4]
@@ -117,17 +156,26 @@ def build(pages, page, intro, src, mx, site):
             u, en = f"/es/hts/{h}/", f"/hts/{h}/"
             title = mxh["desc"] or h
             crumbs = [("/es/", "LoadAndDuty en español"), ("/es/hts/", "Códigos HTS"), (u, h)]
-            body = intro(f"{h} {title}: arancel de importación de EE. UU. (HTS)",
-                         f"Qué códigos HTS y qué aranceles aplica Estados Unidos a {e(title[:1].lower() + title[1:])}. "
-                         "Los primeros 6 dígitos del HTS de EE. UU. coinciden con la tarifa mexicana (LIGIE); la tabla compara cada subpartida.", crumbs)
+            nf = len(mxh["lines"])
+            n_frac += nf
+            lower = e(title[:1].lower() + title[1:])
+            body = intro(f"{h} {title}: fracciones arancelarias de México y arancel de EE. UU. (HTS)",
+                         f"La partida {h} tiene {nf} {'fracción arancelaria' if nf == 1 else 'fracciones arancelarias'} en la tarifa mexicana (LIGIE) para {lower}. "
+                         "Abajo están, con su arancel de importación (IGI), junto a los códigos HTS y los aranceles que aplica Estados Unidos a las mismas subpartidas.", crumbs)
             body += f"""<section><div class="wrap">
+<h2>Subpartidas de la {h}: códigos HTS y arancel de EE. UU. frente a México</h2>
+<p>Los primeros 6 dígitos son el Sistema Armonizado y coinciden en los dos países; a partir del séptimo cada país subdivide por su cuenta.</p>
 <div class="tablewrap"><table class="hts"><thead><tr><th>Subpartida</th><th>Descripción (LIGIE, México)</th><th>Códigos HTS de EE. UU.</th><th>Arancel general EE. UU.</th><th>IGI México</th></tr></thead><tbody>{trs}</tbody></table></div>
 <p class="note" style="margin-top:10px">El arancel general (General) de EE. UU. se aplica a los países con relaciones comerciales normales. Las mercancías que califican como originarias bajo el T-MEC (USMCA) pueden entrar con arancel preferencial; las que no califican pueden pagar además derechos adicionales del capítulo 99, que cambian con la política comercial. Los dígitos 7 a 10 del código son subdivisiones propias de EE. UU.: confirme con la versión en inglés y con CBP. El IGI de México es el impuesto general de importación para orígenes sin tratado comercial con México; «Ex.» significa exento.</p>
+<h2>Fracciones arancelarias de México en la partida {h}</h2>
+<p>La fracción arancelaria mexicana tiene 8 dígitos y es la que fija el arancel. En el pedimento se declara además el número de identificación comercial (NICO), de 2 dígitos, que no cambia el arancel y no se muestra aquí.</p>
+<div class="tablewrap"><table class="hts"><thead><tr><th>Fracción arancelaria</th><th>Descripción (LIGIE)</th><th>Unidad</th><th>IGI (importación)</th><th>Exportación</th></tr></thead><tbody>{_fraction_rows(mxh)}</tbody></table></div>
+<p class="note" style="margin-top:10px">IGI: impuesto general de importación de México para orígenes sin tratado comercial; no incluye las preferencias del T-MEC ni de otros tratados, el IVA, el DTA, cupos ni cuotas compensatorias. «Ex.» significa exento. Antes de declarar, confirme la fracción y sus regulaciones con su agente aduanal.</p>
 <p><a href="{en}" hreflang="en">English: HTS {h} duty rates and all 10-digit lines</a> · <a href="/es/hts/">Todos los capítulos</a></p>
 <p class="note">Fuentes: Comisión de Comercio Internacional de EE. UU. (USITC), Harmonized Tariff Schedule; Ley de los Impuestos Generales de Importación y de Exportación (LIGIE), texto vigente publicado por la Cámara de Diputados (última reforma DOF {e(mx.get("reform", ""))}). Solo con fines informativos; no es asesoría legal ni aduanal. La clasificación final la determina su agente aduanal o la aduana.</p>
 </div></section>"""
-            pages[u] = localize(page(u, f"HTS {h} {title}: arancel de importación de EE. UU. | LoadAndDuty",
-                                     f"Partida {h}: aranceles de EE. UU. y códigos HTS para {title[:1].lower() + title[1:]}, comparados con la tarifa mexicana (LIGIE) por subpartida.", body, "/es/hts/"))
+            pages[u] = localize(page(u, _title(h, title),
+                                     f"Partida {h}: {nf} {'fracción arancelaria' if nf == 1 else 'fracciones arancelarias'} de México (LIGIE) con su IGI, y los códigos HTS y aranceles de EE. UU. para {title[:1].lower() + title[1:]}.", body, "/es/hts/"))
             made.append((h, title, ch))
             link_versions(pages, [("en", en), ("zh-Hans", f"/zh/hts/{h}/"), ("es", u)], site)
     by_ch = {}
@@ -136,23 +184,24 @@ def build(pages, page, intro, src, mx, site):
     secs = "".join(f"<h2>Capítulo {int(ch)}</h2><ul>" + "".join(f'<li><a href="/es/hts/{h}/"><b>{h}</b> {e(t)}</a></li>' for h, t in items) + "</ul>"
                    for ch, items in sorted(by_ch.items()))
     u = "/es/hts/"
-    body = intro("Códigos HTS y aranceles de importación de EE. UU. (en español)",
-                 f"Busque por capítulo el código HTS y el arancel de EE. UU. de su producto: {len(made)} partidas, comparadas con la tarifa mexicana (LIGIE) a 6 dígitos.",
+    body = intro("Fracciones arancelarias de México y códigos HTS de EE. UU., por capítulo",
+                 f"Busque su producto por capítulo: {len(made)} partidas con las {n_frac} fracciones arancelarias de la tarifa mexicana (LIGIE) y su IGI, junto a los códigos HTS y los aranceles de importación de Estados Unidos.",
                  [("/es/", "LoadAndDuty en español"), (u, "Códigos HTS")])
     body += f'<section><div class="wrap prose">{secs}<p><a href="/hts-code-lookup/" hreflang="en">English: HTS code lookup</a></p></div></section>'
-    pages[u] = localize(page(u, "Códigos HTS y aranceles de importación de EE. UU. en español | LoadAndDuty",
-                             "Códigos HTS y aranceles de importación de Estados Unidos por capítulo, comparados con la tarifa mexicana (LIGIE).", body, u))
+    pages[u] = localize(page(u, "Fracción arancelaria (México) y HTS de EE. UU. por capítulo",
+                             f"Fracciones arancelarias de México (LIGIE) con su IGI y códigos HTS con el arancel de EE. UU., por capítulo: {len(made)} partidas.", body, u))
     link_versions(pages, [("en", "/hts-code-lookup/"), ("zh-Hans", "/zh/hts/"), ("es", u)], site)
     u = "/es/"
-    body = intro("LoadAndDuty en español", "Aranceles de importación de Estados Unidos para exportadores de México y América Latina: códigos HTS, arancel general y comparación con la LIGIE.", [(u, "LoadAndDuty en español")])
+    body = intro("LoadAndDuty en español", "Fracciones arancelarias de México y aranceles de importación de Estados Unidos, partida por partida: la fracción de la LIGIE con su IGI junto al código HTS y el arancel general de EE. UU.", [(u, "LoadAndDuty en español")])
     body += """<section><div class="wrap prose">
-<p><a class="btn" href="/es/hts/">Buscar códigos HTS y aranceles por capítulo</a></p>
+<p><a class="btn" href="/es/hts/">Buscar fracciones arancelarias y códigos HTS por capítulo</a></p>
 <h2>Cómo usar estas páginas</h2>
-<ul><li>El código HTS de EE. UU. tiene 10 dígitos; los primeros 6 son el Sistema Armonizado (SA), los mismos que en la fracción arancelaria mexicana.</li>
+<ul><li>El código HTS de EE. UU. tiene 10 dígitos; los primeros 6 son el Sistema Armonizado (SA), los mismos que en la fracción arancelaria mexicana, que tiene 8.</li>
+<li>Cada partida muestra sus fracciones arancelarias de la LIGIE con el impuesto general de importación (IGI) y el de exportación.</li>
 <li>Si su mercancía califica como originaria bajo el T-MEC (USMCA), puede entrar a EE. UU. con arancel preferencial. Confirme las reglas de origen y los derechos adicionales vigentes con su agente aduanal antes de exportar.</li>
 <li>La calculadora de aranceles y el resto del contenido están en la <a href="/" hreflang="en">versión en inglés</a>.</li></ul>
 </div></section>"""
-    pages[u] = localize(page(u, "LoadAndDuty en español: aranceles de importación de EE. UU. y códigos HTS",
-                             "Aranceles de importación de EE. UU. para exportadores de México y América Latina: códigos HTS y comparación con la LIGIE.", body, u))
+    pages[u] = localize(page(u, "Fracción arancelaria de México y HTS de EE. UU. | LoadAndDuty",
+                             "Fracciones arancelarias de México (LIGIE) con su IGI, junto a los códigos HTS y aranceles de importación de EE. UU., partida por partida.", body, u))
     link_versions(pages, [("en", "/"), ("zh-Hans", "/zh/"), ("es", u)], site)
     return len(made)
