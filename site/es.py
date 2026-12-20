@@ -105,10 +105,8 @@ def _fraction_rows(mxh):
     return trs
 
 
-def _title(h, name):
-    """Fits the 65-character title limit without the automatic cut, which would drop the product name."""
-    head = f"Fracción arancelaria {h} y HTS: "
-    room = 65 - len(head)
+def _short(name, room):
+    """A product name cut to fit, at a list break or a whole word, never inside a bracket."""
     if len(name) > room:
         cut = name[:room + 1]
         i = max(cut.rfind(", "), cut.rfind("; "))
@@ -119,7 +117,13 @@ def _title(h, name):
         name = " ".join(words).rstrip(" ,;:")
         while name.count("(") > name.count(")"):                   # never end inside a bracket
             name = name[:name.rfind("(")].rstrip(" ,;:")
-    return head + name
+    return name
+
+
+def _title(h, name):
+    """Fits the 65-character title limit without the automatic cut, which would drop the product name."""
+    head = f"Fracción arancelaria {h} y HTS: "
+    return head + _short(name, 65 - len(head))
 
 
 def build(pages, page, intro, src, mx, site):
@@ -159,7 +163,7 @@ def build(pages, page, intro, src, mx, site):
             nf = len(mxh["lines"])
             n_frac += nf
             lower = e(title[:1].lower() + title[1:])
-            body = intro(f"{h} {title}: fracciones arancelarias de México y arancel de EE. UU. (HTS)",
+            body = intro(f"{h} {_short(title, 60)}: fracciones arancelarias de México y HTS de EE. UU.",
                          f"La partida {h} tiene {nf} {'fracción arancelaria' if nf == 1 else 'fracciones arancelarias'} en la tarifa mexicana (LIGIE) para {lower}. "
                          "Abajo están, con su arancel de importación (IGI), junto a los códigos HTS y los aranceles que aplica Estados Unidos a las mismas subpartidas.", crumbs)
             body += f"""<section><div class="wrap">
