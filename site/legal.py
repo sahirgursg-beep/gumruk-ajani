@@ -1,7 +1,7 @@
 """Legal pages for the website and the LoadAndDuty app: privacy, terms, cookies, data processing and sub-processors."""
 
 EFFECTIVE = "8 December 2026"
-CONTACT = '<a href="mailto:info@sahirgur.com">info@sahirgur.com</a>'
+CONTACT = '<a href="mailto:info@loadandduty.com">info@loadandduty.com</a>'
 COMPANY = ("ZAL Enterprise Ltd (trading as Zync AI Labs), a company registered in England and Wales under number 17616821, "
            "registered office 128 City Road, London, EC1V 2NX, United Kingdom")
 

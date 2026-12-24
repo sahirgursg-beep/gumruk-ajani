@@ -557,11 +557,20 @@ def build():
 <ul><li><b>Freight class:</b> the 13-subprovision density scale adopted in NMFTA Docket 2025-1, effective July 19, 2025. We do not publish NMFC item numbers, which are licensed by NMFTA.</li>
 <li><b>Dimensional weight:</b> divisors published by UPS, FedEx and USPS, including the USPS change to 139 on July 12, 2026; IATA’s 6,000 cm³/kg ratio for air cargo.</li>
 <li><b>Diesel prices:</b> the U.S. Energy Information Administration’s weekly retail on-highway diesel prices, collected automatically every week.</li>
-<li><b>Containers:</b> typical inside dimensions of ISO containers; exact sizes vary by line.</li></ul>
+<li><b>Containers:</b> typical inside dimensions of ISO containers; exact sizes vary by line.</li>
+<li><b>U.S. tariff (HTS) pages:</b> the Harmonized Tariff Schedule published by the U.S. International Trade Commission, which is in the public domain. Every heading page shows the HTS release it was built from.</li>
+<li><b>Other countries’ tariffs:</b> each country’s own published customs tariff, such as Mexico’s LIGIE on the Spanish pages. The source is named on each comparison.</li>
+<li><b>IFTA fuel tax rates:</b> the quarterly IFTA-105 rate sheets published by the New York State Department of Taxation and Finance.</li>
+<li><b>Carrier and forwarder listings:</b> the Federal Motor Carrier Safety Administration’s Company Census File for U.S. carriers, and public company information for freight forwarders. Nobody pays to be listed.</li></ul>
 <p>Rules were last checked on {CHECKED}.</p>
 <h2>What it can’t tell you</h2>
 <p>Results are estimates. Your carrier, your forwarder’s rate sheet, the tax authority or customs decides what you pay. Always check before you ship or sign.</p>
-<h2>Corrections</h2><p>If you spot an error, email <a href="mailto:info@sahirgur.com">info@sahirgur.com</a>.</p>
+<h2>Who runs LoadAndDuty</h2>
+<p>LoadAndDuty is published by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821) that builds data tools under the name Zync AI Labs. The site is edited by Sahir Gür. Alongside the free tools and tariff pages here, the same team builds the <a href="https://app.loadandduty.com/">LoadAndDuty app</a> for customs brokers and forwarders.</p>
+<h2>How pages are made and kept current</h2>
+<p>The tariff, diesel and fuel-tax pages are generated directly from the official files, so a rate on the site is the rate in the source. Automated jobs check each source on its own schedule, from weekly for diesel prices to each new HTS release, and keep the earlier versions so changes can be shown. If a file’s layout changes or records disappear, nothing is published until a person has checked it. The calculators and guides are written from the published rules named above and are reviewed when those rules change.</p>
+<p>The website is free and paid for by advertising; advertisers have no say in what is published. The <a href="/editorial-policy/">editorial policy</a> explains how listings, updates and corrections work.</p>
+<h2>Corrections</h2><p>If you spot an error, email <a href="mailto:info@loadandduty.com">info@loadandduty.com</a> with the page address and, if you can, a link to the official source. Confirmed errors are fixed, usually within the week.</p>
 </div></div></section>"""
     pages["/about/"] = page("/about/", "About and sources | LoadAndDuty", "Where LoadAndDuty’s rules come from and how they are kept current.", about, "/about/")
     legal.build(pages, page, intro)
@@ -571,13 +580,13 @@ def build():
     contact = intro("Contact", "How to reach the people behind LoadAndDuty.", [("/", "LoadAndDuty"), ("/contact/", "Contact")])
     contact += """<section><div class="wrap prose">
 <p>LoadAndDuty is an independent site published by ZAL Enterprise Ltd (Zync AI Labs) and edited by Sahir Gür (<a href="https://sahirgur.com/">sahirgur.com</a>). It is not affiliated with any government agency.</p>
-<h2>Email</h2><p><a href="mailto:info@sahirgur.com">info@sahirgur.com</a>. We read every message and usually reply within two working days.</p>
+<h2>Email</h2><p><a href="mailto:info@loadandduty.com">info@loadandduty.com</a>. We read every message and usually reply within two working days.</p>
 <h2>Corrections</h2><p>If a number, rule or link on the site is wrong or out of date, please tell us the page address and what you found, with a link to the official source if you have one. We check every report against the source and fix confirmed errors, usually the same week.</p>
 <h2>What we cannot help with</h2><p>We cannot give advice on individual cases, file applications or contact agencies on your behalf. For that, please speak to a qualified professional.</p>
 <h2>Company details</h2>
 <p>LoadAndDuty is operated by ZAL Enterprise Ltd, a company registered in England and Wales (company number 17616821). Registered office: 128 City Road, London, EC1V 2NX, United Kingdom.</p>
 </div></section>"""
-    pages["/contact/"] = page("/contact/", "Contact | LoadAndDuty", "How to contact LoadAndDuty and report a correction.", contact)
+    pages["/contact/"] = page("/contact/", "Contact LoadAndDuty: email and corrections", "How to contact LoadAndDuty, report a correction or an out-of-date rate, and the company details of the publisher.", contact)
     ed = intro("Editorial policy", "How LoadAndDuty collects, checks and updates the information it publishes.", [("/", "LoadAndDuty"), ("/editorial-policy/", "Editorial policy")])
     ed += """<section><div class="wrap prose">
 <h2>What we publish</h2><p>Free calculators and data tools for freight, fuel tax and U.S. customs, and guides that explain the rules behind them.</p>
