@@ -105,6 +105,12 @@ def page(path, title, desc, body, current=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoadAndDuty">
+<meta property="og:image" content="{SITE}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#18171C">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 {TAGS}
