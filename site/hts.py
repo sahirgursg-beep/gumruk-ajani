@@ -103,7 +103,11 @@ def chapter_summary(ch, hs, e=lambda x: x):
     sec = next((x for x in SECTIONS if x[0] <= n <= x[1]), None)
     trs, tot, free, top = "", 0, 0, (None, None)
     for h, rows in hs:
-        rated = [r for r in rows if r[3] and len(r[0]) == 10] or [r for r in rows if r[3]]
+        by8 = {}
+        for r in rows:                                   # one entry per 8-digit line, wherever its rate is printed
+            if r[3] and len(r[0]) >= 10:
+                by8.setdefault(r[0][:10], r)
+        rated = [[k] + list(r[1:]) for k, r in by8.items()]
         vals = [(_adval(r[3]), r) for r in rated]
         tot += len(rated)
         free += sum(1 for v, _ in vals if v == 0)
@@ -126,7 +130,9 @@ def chapter_summary(ch, hs, e=lambda x: x):
     parts = [f"Chapter {n} of the Harmonized Tariff Schedule has {len(hs)} heading{'s' if len(hs) != 1 else ''} and {tot} rated tariff lines at the 8-digit level."] if tot else []
     if sec:
         parts.insert(0, f"Chapter {n} belongs to Section {sec[2]} of the tariff, {sec[3]}.")
-    if tot:
+    if n >= 98:
+        parts = parts[:1] + [f"It has {len(hs)} headings. Its provisions work differently from the rest of the tariff: they set special treatment, temporary reductions and additional duties that apply on top of the rate in chapters 1 to 97, so the rates below are not ordinary import duties."]
+    elif tot:
         if free == tot:
             parts.append("Every one of them is free of duty at the general (most-favored-nation) rate.")
         elif free:
