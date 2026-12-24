@@ -77,6 +77,70 @@ def headings(rows):
     return out
 
 
+SECTIONS = [(1, 5, "I", "live animals and animal products"), (6, 14, "II", "vegetable products"), (15, 15, "III", "animal, vegetable or microbial fats and oils"),
+            (16, 24, "IV", "prepared foodstuffs, beverages and tobacco"), (25, 27, "V", "mineral products"), (28, 38, "VI", "products of the chemical or allied industries"),
+            (39, 40, "VII", "plastics and rubber"), (41, 43, "VIII", "hides, skins, leather and furskins"), (44, 46, "IX", "wood, cork and plaiting materials"),
+            (47, 49, "X", "pulp, paper and printed matter"), (50, 63, "XI", "textiles and textile articles"), (64, 67, "XII", "footwear, headgear, umbrellas and similar articles"),
+            (68, 70, "XIII", "articles of stone, ceramic and glass"), (71, 71, "XIV", "pearls, precious stones and precious metals"), (72, 83, "XV", "base metals and articles of base metal"),
+            (84, 85, "XVI", "machinery and electrical equipment"), (86, 89, "XVII", "vehicles, aircraft and vessels"), (90, 92, "XVIII", "optical, measuring and medical instruments, clocks and musical instruments"),
+            (93, 93, "XIX", "arms and ammunition"), (94, 96, "XX", "miscellaneous manufactured articles"), (97, 97, "XXI", "works of art and antiques"),
+            (98, 99, "XXII", "special classification provisions and temporary modifications, which are specific to the United States")]
+
+
+def _adval(x):
+    """A plain percentage rate as a number, 0 for Free, None for specific or compound rates."""
+    if x == "Free":
+        return 0.0
+    try:
+        return float(x.rstrip("%")) if x.endswith("%") else None
+    except ValueError:
+        return None
+
+
+def chapter_summary(ch, hs, e=lambda x: x):
+    """Summary paragraph and per-heading table for a chapter page, computed from the tariff lines themselves."""
+    n = int(ch)
+    sec = next((x for x in SECTIONS if x[0] <= n <= x[1]), None)
+    trs, tot, free, top = "", 0, 0, (None, None)
+    for h, rows in hs:
+        rated = [r for r in rows if r[3] and len(r[0]) == 10] or [r for r in rows if r[3]]
+        vals = [(_adval(r[3]), r) for r in rated]
+        tot += len(rated)
+        free += sum(1 for v, _ in vals if v == 0)
+        for v, r in vals:
+            if v is not None and (top[0] is None or v > top[0]):
+                top = (v, r)
+        simple = sorted({v for v, _ in vals if v is not None})
+        other = sum(1 for v, _ in vals if v is None)
+        if not rated:
+            rng = "see heading"
+        elif simple and not other:
+            f = lambda v: "Free" if v == 0 else f"{v:g}%"
+            rng = f(simple[0]) if len(simple) == 1 else f"{f(simple[0])} to {f(simple[-1])}"
+        elif simple:
+            f = lambda v: "Free" if v == 0 else f"{v:g}%"
+            rng = (f(simple[0]) if len(simple) == 1 else f"{f(simple[0])} to {f(simple[-1])}") + ", plus specific rates"
+        else:
+            rng = "specific rates"
+        trs += f'<tr><td class="c"><a href="/hts/{h[0]}/"><b>{h[0]}</b></a></td><td>{e(short(h[2], 160))}</td><td class="r">{len(rated) or ""}</td><td class="r">{rng}</td></tr>'
+    parts = [f"Chapter {n} of the Harmonized Tariff Schedule has {len(hs)} heading{'s' if len(hs) != 1 else ''} and {tot} rated tariff lines at the 8-digit level."] if tot else []
+    if sec:
+        parts.insert(0, f"Chapter {n} belongs to Section {sec[2]} of the tariff, {sec[3]}.")
+    if tot:
+        if free == tot:
+            parts.append("Every one of them is free of duty at the general (most-favored-nation) rate.")
+        elif free:
+            parts.append(f"{free} of them ({free * 100 // tot}%) are free of duty at the general (most-favored-nation) rate.")
+        else:
+            parts.append("None of them is free of duty at the general (most-favored-nation) rate.")
+        if top[0]:
+            parts.append(f'The highest percentage rate in the chapter is {top[0]:g}%, on <a href="/hts/{top[1][0][:4]}/">{top[1][0]}</a>.')
+    note = ("The general rate is only the starting point: additional duties under Section 232, Section 301 and other measures, and lower rates under trade agreements, "
+            "are applied on top of or instead of it. Open a heading for its special and Column 2 rates and a duty calculator.")
+    return (f'<div class="prose"><p>{" ".join(parts)}</p><p>{note}</p></div>'
+            f'<div class="tablewrap"><table class="hts"><thead><tr><th>Heading</th><th>Description</th><th>Rated lines</th><th>General duty</th></tr></thead><tbody>{trs}</tbody></table></div>')
+
+
 def short(t, n=70):
     t = t.rstrip(":;,. ")
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
@@ -197,7 +261,8 @@ F.addEventListener('submit',function(ev){{ev.preventDefault();find();}});var p=n
                f'{" · " if i and i < len(chs) - 1 else ""}{f"<a href=/hts/chapter-{chs[i+1]}/>Chapter {int(chs[i+1])}</a>" if i < len(chs) - 1 else ""}</p>')
         lis = "".join(f'<li><a href="/hts/{h[0][0]}/"><b>{h[0][0]}</b></a> {e(short(h[0][2], 160))}</li>' for h in hs)
         body = intro(f"HTS Chapter {int(ch)}", f"Headings {first}–{last} of the U.S. Harmonized Tariff Schedule, {rel}.", crumbs + [(cu, f"Chapter {int(ch)}")])
-        body += f"""{CSS}<section><div class="wrap"><ul class="hl">{lis}</ul>{nav}</div></section>"""
+        body += f"""{CSS}<section><div class="wrap">{chapter_summary(ch, hs, e)}{nav}
+<p class="note">Source: U.S. International Trade Commission, Harmonized Tariff Schedule ({rel}), public domain. <a href="/guides/find-hts-code-import-duty/">How to find the right HTS code</a></p></div></section>"""
         lead = short(hs[0][0][2], 60) if hs else ""
         pages[cu] = page(cu, f"HTS Chapter {int(ch)}: headings {first}–{last}{', ' + lead if lead else ''} | LoadAndDuty",
                          f"U.S. HTS Chapter {int(ch)}, headings {first} to {last}, with links to duty rates for every tariff line.", body, tool)
