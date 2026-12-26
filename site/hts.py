@@ -1,5 +1,6 @@
 """HTS code lookup, heading pages and import duty calculator, from hts/ (built by pipelines/usitc_hts.py)."""
 import json
+import tool_notes
 import re
 import uk_compare
 import world_compare
@@ -308,6 +309,7 @@ def build(pages, page, intro, others, src, dist, cpsc=None, uk=None, world=None)
 <p>The first six digits are the international Harmonized System code, shared by more than 200 countries. The United States adds two digits for the duty rate (the 8-digit subheading) and two more for statistics (the 10-digit line you declare on the entry).</p>
 <p>Each line has three rate columns. <b>General</b> is the normal rate for most countries. <b>Special</b> lists lower rates under free trade agreements and preference programs, by program code. <b>Column 2</b> applies to the few countries without normal trade relations with the United States.</p>
 {WARN}
+{tool_notes.HTS}{tool_notes.HTS_SRC}
 <p class="note">Source: U.S. International Trade Commission, Harmonized Tariff Schedule ({rel}), public domain. Classification is the importer’s responsibility; CBP rulings (CROSS) and a licensed customs broker can confirm it.</p>
 <p><a href="/import-duty-calculator/">Open the import duty calculator</a></p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Other tools</h2>{others(tool)}</div></section>

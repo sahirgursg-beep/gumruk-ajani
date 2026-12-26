@@ -2,7 +2,7 @@
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, re, shutil
 import seo_len
-import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes, products, free_tools, legal, dim_carriers
+import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes, products, free_tools, legal, dim_carriers, tool_notes
 from html import escape as e
 from pathlib import Path
 
@@ -442,14 +442,7 @@ def dim():
 <p>Multiply length × width × height in inches, rounding each side up to the next whole inch, and divide by 139. Round the result up to the next pound. The carrier bills whichever is greater: that number or the actual weight.</p>
 <p><b>Example:</b> an 18 × 14 × 12 inch box is 3,024 cubic inches. 3,024 ÷ 139 = 21.8, so the dimensional weight is 22 lb. If the box weighs 9 lb, you pay for 22 lb; if it weighs 25 lb, you pay for 25 lb.</p>
 <p>In centimeters, international express divides cubic centimeters by 5,000 and air cargo by 6,000, giving kilograms: a 45 × 35 × 30 cm box is 47,250 cm³, or 9.5 kg at 5,000.</p>
-<h2>What changed in 2026</h2>
-<p>On July 12, 2026 USPS lowered its dimensional weight divisor from 166 to 139 for Priority Mail Express, Priority Mail, Ground Advantage and Parcel Select packages larger than one cubic foot (1,728 cubic inches), and began rounding fractional inches up. That matches UPS daily rates and FedEx, which have used 139 since 2017. The same box now bills about 19% heavier at USPS than before.</p>
-<h2>How to lower dimensional weight</h2>
-<ul><li>Use the smallest box that protects the item; every inch counts on all three sides.</li>
-<li>Measure after packing, at the widest bulge, and round up as the carrier will.</li>
-<li>For dense, heavy items the actual weight usually wins, so box size matters less.</li></ul>
-<p>Carrier pages with each carrier's own rules: <a href="/dim-weight-calculator/fedex/">FedEx</a> · <a href="/dim-weight-calculator/ups/">UPS</a> · <a href="/dim-weight-calculator/usps/">USPS</a> · <a href="/dim-weight-calculator/dhl/">DHL Express</a></p>
-<p class="note">Divisors as published by the carriers for US domestic service; negotiated contracts may use other divisors. Last checked {CHECKED}.</p>
+{tool_notes.DIM}
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Other tools</h2>{others(url)}</div></section>
 <script>(function(){{{JS_BASE}

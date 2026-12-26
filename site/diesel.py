@@ -1,5 +1,6 @@
 """Diesel price pages and the fuel surcharge calculator, built from data/diesel (EIA weekly retail on-highway diesel)."""
 import csv, json
+import tool_notes
 from collections import defaultdict
 from datetime import date
 from html import escape as e
@@ -185,7 +186,8 @@ def build(pages, page, intro, others, data_dir, checked):
     spread = series[top][-1][1] - series[low][-1][1]
     national_text = f"""<section style="padding-top:0"><div class="wrap"><div class="prose"><h2>What changed</h2>
 <p>The U.S. average is {moved(us[-1][1], ago(us, 4))} from four weeks earlier and {moved(us[-1][1], yr)} from a year earlier. {year_range(us)}</p>
-<p>Among the EIA districts, {region(top)} is the most expensive at ${series[top][-1][1]:.3f} and {region(low)} the cheapest at ${series[low][-1][1]:.3f}. Filling 100 gallons costs ${spread * 100:.0f} more in the first than in the second.</p></div></div></section>"""
+<p>Among the EIA districts, {region(top)} is the most expensive at ${series[top][-1][1]:.3f} and {region(low)} the cheapest at ${series[low][-1][1]:.3f}. Filling 100 gallons costs ${spread * 100:.0f} more in the first than in the second.</p>
+{tool_notes.diesel(us[-1][1], ago(us, 4) or us[-1][1], h(latest))}</div></div></section>"""
     states_table = ('<div class="tablewrap"><table><thead><tr><th>EIA region</th><th>States</th><th class="num">Price this week</th></tr></thead><tbody>'
                     + "".join(f'<tr><td>{region(k)}</td><td>{", ".join(STATES[k])}</td><td class="num">${series[k][-1][1]:.3f}</td></tr>' for k in sub)
                     + '</tbody></table></div><p class="note" style="margin-top:10px">California also has its own weekly price. Alaska and Hawaii belong to the West Coast district but are not part of the price survey.</p>')

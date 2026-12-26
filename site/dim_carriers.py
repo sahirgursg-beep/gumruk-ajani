@@ -1,6 +1,9 @@
 """Carrier dimensional weight pages: FedEx, UPS, USPS and DHL Express, each with its own rules and a calculator."""
 import json
 from html import escape as e
+import tool_notes
+
+STORY = {"fedex": tool_notes.FEDEX, "ups": tool_notes.UPS}
 
 CARRIERS = {
     "fedex": {
@@ -28,7 +31,7 @@ CARRIERS = {
             "<b>Daily rates:</b> 139 cubic inches per pound, for business accounts that ship regularly.",
             "<b>Retail rates:</b> 166 cubic inches per pound, for packages shipped at The UPS Store and other retail counters.",
             "<b>Rounding:</b> each side is rounded to the next whole inch, and the dimensional weight is rounded up to the next pound.",
-            "<b>Large packages:</b> UPS also applies a minimum billable weight and surcharges to packages over set sizes; check the UPS service guide for those limits.",
+            "<b>Large packages:</b> size limits, extra charges and minimum billable weights are in the table below.",
         ],
         "example": "An 18 × 14 × 12 inch box is 3,024 cubic inches: 22 lb at daily rates (÷ 139) and 19 lb at retail rates (÷ 166).",
         "faq": [("What is the UPS dimensional weight divisor?", "139 for daily rates and 166 for retail rates. International shipments measured in centimeters use 5,000."),
@@ -91,6 +94,7 @@ def build(pages, page, intro, others, unit_toggle, js_base, checked):
 <section style="padding-top:0"><div class="wrap"><div class="prose">
 <h2>{e(c['name'])} dimensional weight rules</h2><ul>{"".join(f"<li>{r}</li>" for r in c["rules"])}</ul>
 <h2>Example</h2><p>{e(c['example'])}</p>
+{STORY.get(key, '')}
 <h2>Questions</h2>{faq_html}
 <p>Other carriers: {links} · <a href="/dim-weight-calculator/">compare all carriers</a></p>
 <p class="note">Rules as published by {e(c['name'])}; negotiated contracts may use other divisors. Last checked {checked}.</p>
