@@ -2,6 +2,7 @@
 import json
 from html import escape as e
 from forwarders_data import COUNTRIES, COMPANIES, FIND, CHECKED, NOTES
+from forwarder_notes import WRITTEN
 
 MODES = {"air": "Air freight", "ocean": "Ocean freight", "road": "Road freight", "rail": "Rail freight", "customs": "Customs brokerage",
          "warehousing": "Warehousing", "courier": "Courier and parcel", "project": "Project cargo"}
@@ -57,7 +58,7 @@ def count_text(local, gl, code, region, countries):
     return text, near
 
 
-CSS = """<style>.fwlist{display:grid;gap:14px}@media(min-width:760px){.fwlist{grid-template-columns:1fr 1fr}}
+CSS = """<style>.prose .tablewrap{margin:0 0 16px}.fwlist{display:grid;gap:14px}@media(min-width:760px){.fwlist{grid-template-columns:1fr 1fr}}
 .fw{background:#fff;border:1px solid #DFE1E6;border-radius:14px;padding:16px 18px}.fw h3{margin:0;font-size:19px}.fw h3 a{color:inherit;text-decoration:none}
 .fw p{margin:0 0 8px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:13px;background:#F2F3F5;border-radius:999px;padding:3px 10px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px!important}.btn.ghost{background:#fff;color:#C2381F;border:1.5px solid #C2381F}
@@ -125,7 +126,7 @@ def build(pages, page, intro, others):
         text, near = count_text(local, gl, code, region, countries)
         body += f"""{CSS}<section><div class="wrap">{text}<h2>Headquartered in {e(the(code))}</h2><div class="fwlist">{"".join(card(c) for c in local)}</div>
 {by_service(local, gl, code)}
-{f'<div class="prose">{NOTES[code]["html"]}</div>' if code in NOTES else ""}
+{f'<div class="prose">{WRITTEN.get(code) or NOTES[code]["html"]}</div>' if code in WRITTEN or code in NOTES else ""}
 <h2 style="margin-top:32px">Global networks with offices worldwide</h2><p class="note">These companies run offices or partner agents in most countries. Use “Find an office” to see their branches in {e(the(code))}.</p>
 <div class="fwlist">{"".join(card(c) for c in gl)}</div>
 <p style="margin-top:24px"><a href="{url}?country={code}">Search all companies for {e(the(code))}</a></p>
