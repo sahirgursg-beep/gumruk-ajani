@@ -173,6 +173,8 @@ COMPANIES = [
     ("SCGJWD", "scgjwd", "TH", "regional", "road warehousing", "https://www.scgjwd.com/", "Thai logistics company."),
     ("Gemadept", "gemadept", "VN", "national", "ocean road warehousing", "https://www.gemadept.com.vn/", "Vietnamese port and logistics company."),
     ("Transimex", "transimex", "VN", "national", "ocean air road warehousing customs", "https://www.transimex.com.vn/", "Vietnamese logistics company based in Ho Chi Minh City."),
+    ("Royal Cargo", "royal-cargo", "PH", "national", "air ocean road customs warehousing project", "https://www.royalcargo.com/", "Philippine forwarder and customs broker based in Parañaque City, with locations in China, Thailand, Vietnam and the United Kingdom."),
+    ("Airspeed", "airspeed", "PH", "national", "air ocean road customs warehousing", "https://airspeed.ph/", "Philippine freight forwarder and customs broker with its main office in Parañaque City."),
     ("2GO", "2go", "PH", "national", "ocean road courier", "https://2go.com.ph/", "Philippine shipping and logistics company."),
     ("LBC Express", "lbc-express", "PH", "national", "courier air ocean", "https://www.lbcexpress.com/", "Philippine courier and cargo company."),
     ("Linfox", "linfox", "AU", "regional", "road warehousing", "https://www.linfox.com/", "Australian logistics company."),
@@ -234,6 +236,27 @@ FIND = {
     "dimerco": "https://dimerco.com/global-logistics-network/", "ych": "https://www.ych.com/locate-us/",
     "tiong-nam": "https://www.tiongnam.com/network", "scgjwd": "https://www.scgjwd.com/contact-us",
     "gemadept": "https://www.gemadept.com.vn/lien-he/", "lbc-express": "https://www.lbcexpress.com/branches",
+    "royal-cargo": "https://www.royalcargo.com/locations/", "airspeed": "https://airspeed.ph/contact-us/",
     "linfox": "https://www.linfox.com/about-linfox/locations/", "qube": "https://qube.com.au/about/locations/",
     "mainfreight": "https://www.mainfreight.com/company-directory", "freightways": "https://www.freightways.co.nz/contact/",
+}
+
+# Country rules worth knowing before choosing a forwarder. Every statement comes from the sources listed.
+NOTES = {
+    "PH": {
+        "checked": "2026-12-26",
+        "html": """<h2 style="margin-top:32px">How to check a forwarder in the Philippines</h2>
+<p>Sea freight forwarders are accredited by the government. The Department of Trade and Industry (DTI) runs the scheme, sets minimum requirements for the companies in it and publishes the list of accredited firms. It accredits three kinds of company:</p>
+<ul><li><b>Non-vessel operating common carriers (NVOCC)</b>, which sell space on ships they do not operate and issue their own bills of lading.</li>
+<li><b>International freight forwarders (IFF)</b>, which arrange transport into and out of the country.</li>
+<li><b>Domestic freight forwarders (DFF)</b>, which arrange transport between the islands.</li></ul>
+<p>DTI also keeps a separate list of accredited sea freight forwarders and their foreign agents that handle balikbayan boxes. Look up the company, and for a box sent from abroad its agent in your country, before you pay. The lists carry a date, so ask DTI’s Business Licensing and Accreditation Division if a company says it was accredited later.</p>
+<h2>Balikbayan boxes and small shipments</h2>
+<ul><li><b>Limit:</b> Filipino citizens can send boxes free of duty and tax up to three times in a calendar year, as long as the total value for the year is not more than ₱150,000.</li>
+<li><b>Contents:</b> personal effects and household goods. Goods in commercial quantities, or meant for sale, do not qualify.</li>
+<li><b>Above the limit:</b> duty and tax are charged on the excess. Ask the forwarder which declaration and proof of citizenship the box needs.</li>
+<li><b>Small imports:</b> goods worth ₱10,000 or less enter without duty and tax.</li></ul>
+<h2>Shipping from the Philippines to the United States</h2>
+<p>A commercial shipment needs a U.S. tariff code and, for ocean freight, a choice between a full container and shared space. <a href="/hts-code-lookup/">Look up the HTS code</a> for the duty rate, then use the <a href="/cbm-calculator/">CBM calculator</a> to get the volume a forwarder will ask for and the <a href="/landed-cost-calculator/">landed cost calculator</a> to compare quotes.</p>
+<p class="note">Sources: <a href="https://dti.gov.ph/konsyumer/accredited-seafreight-forwarders" rel="noopener">DTI, accredited sea freight forwarders</a>; <a href="https://customs.gov.ph/?p=40141" rel="noopener">Bureau of Customs, passenger guidelines</a>; <a href="https://pomportal.customs.gov.ph/kb/faq.php?id=13" rel="noopener">Bureau of Customs, balikbayan box FAQ</a>. Checked 2026-12-26.</p>"""},
 }

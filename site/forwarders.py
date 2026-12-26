@@ -1,7 +1,7 @@
 """Freight forwarder directory: /freight-forwarders/, one page per country and one per company."""
 import json
 from html import escape as e
-from forwarders_data import COUNTRIES, COMPANIES, FIND, CHECKED
+from forwarders_data import COUNTRIES, COMPANIES, FIND, CHECKED, NOTES
 
 MODES = {"air": "Air freight", "ocean": "Ocean freight", "road": "Road freight", "rail": "Rail freight", "customs": "Customs brokerage",
          "warehousing": "Warehousing", "courier": "Courier and parcel", "project": "Project cargo"}
@@ -125,6 +125,7 @@ def build(pages, page, intro, others):
         text, near = count_text(local, gl, code, region, countries)
         body += f"""{CSS}<section><div class="wrap">{text}<h2>Headquartered in {e(the(code))}</h2><div class="fwlist">{"".join(card(c) for c in local)}</div>
 {by_service(local, gl, code)}
+{f'<div class="prose">{NOTES[code]["html"]}</div>' if code in NOTES else ""}
 <h2 style="margin-top:32px">Global networks with offices worldwide</h2><p class="note">These companies run offices or partner agents in most countries. Use “Find an office” to see their branches in {e(the(code))}.</p>
 <div class="fwlist">{"".join(card(c) for c in gl)}</div>
 <p style="margin-top:24px"><a href="{url}?country={code}">Search all companies for {e(the(code))}</a></p>

@@ -134,15 +134,47 @@ def build(pages, page, intro, src, cn, site):
         pages["/hts-code-lookup/"] = pages["/hts-code-lookup/"].replace('<link rel="icon"', hreflang("/hts-code-lookup/", u, site) + '<link rel="icon"', 1)
     # home
     u = "/zh/"
-    body = intro("LoadAndDuty 中文", "面向中国出口企业的美国进口关税资料：HTS编码、美国一般税率，以及与中国税则的对照。", [(u, "LoadAndDuty 中文")])
-    body += f"""<section><div class="wrap prose">
+    names = {h: hts_mod.POPULAR_LOCAL[h][0] for h, _, _ in made if h in hts_mod.POPULAR_LOCAL}
+    zero = lambda v: "免税" if v == 0 else f"{v:g}%"
+    prow = ""
+    for h, (lo, hi, other) in hts_mod.popular(chapters):
+        if h not in names:
+            continue
+        rng = "从量或复合税率" if lo is None else (zero(lo) if lo == hi else f"{zero(lo)}至{zero(hi)}") + ("，另有从量或复合税率" if other else "")
+        prow += f'<tr><td class="c"><a href="/zh/hts/{h}/"><b>{h}</b></a></td><td>{e(names[h])}</td><td class="r">{rng}</td></tr>'
+    mpf = hts_mod.MPF
+    body = intro("美国进口关税与HTS编码查询（中文）", f"面向中国出口企业的美国进口关税资料：{len(made)} 个税目的美国HTS编码、一般税率，以及与中国税则的对照。", [(u, "LoadAndDuty 中文")])
+    body += f"""{hts_mod.CSS}<section><div class="wrap"><div class="prose">
 <p><a class="btn" href="/zh/hts/">按章节查找美国HTS编码与关税</a></p>
-<h2>使用说明</h2>
-<ul><li>美国HTS编码共10位，前6位为国际通用的协调制度（HS）编码，与中国税则前6位一致。</li>
-<li>美国一般税率之外，原产于中国的商品可能需要缴纳第99章的附加关税，请在申报前与美国报关行确认。</li>
-<li>关税计算器和完整的英文资料见 <a href="/" hreflang="en">英文版首页</a>。</li></ul>
-</div></section>"""
-    pages[u] = localize(page(u, "LoadAndDuty 中文：美国进口关税与HTS编码", "面向中国出口企业的美国进口关税资料：HTS编码、美国税率与附加关税提示。", body, u), "/") \
+<h2>常见出口商品的美国一般税率</h2>
+<p>下表列出中国企业常见出口商品的4位税目。税率范围取自美国《协调关税表》（{e(meta["release"])}）中该税目下所有8位税号的一般税率（General）。点击税目可查看各子目的编码、美国税率和中国最惠国税率。</p></div>
+<div class="tablewrap"><table class="hts"><thead><tr><th>税目</th><th>商品</th><th>美国一般税率</th></tr></thead><tbody>{prow}</tbody></table></div>
+<p class="note" style="margin-top:8px">以上不含第99章附加关税。原产于中国的商品，实际税负往往高于一般税率。</p>
+<div class="prose">
+<h2>怎样确定一件商品的美国关税</h2>
+<ol><li><b>确定前6位编码。</b>协调制度（HS）的前6位各国通用，中国出口报关单上商品编号的前6位可以作为起点。</li>
+<li><b>找到美国的8位税号。</b>第7、8位由美国自行划分，税率定在8位税号上。同一个6位子目下可能有几个税率，取决于材质、价格或用途。</li>
+<li><b>补足10位编码。</b>最后两位用于统计，报关时需要填写，但不影响税率。</li>
+<li><b>查看第99章附加关税。</b>针对特定国家或商品的附加关税（例如301条款、232条款）列在第99章，与一般税率叠加计算，并随政策变化。</li>
+<li><b>请美国报关行确认。</b>如果归类有争议，可以查询美国海关（CBP）的归类裁定数据库CROSS，或申请预先裁定。</li></ol>
+<h2>三栏税率的含义</h2>
+<ul><li><b>一般税率（General）：</b>适用于与美国有正常贸易关系的国家，包括中国。</li>
+<li><b>特惠税率（Special）：</b>适用于自由贸易协定伙伴国和优惠安排下的原产货物，括号内的字母是协定代码。中国没有与美国签订自由贸易协定，因此不适用。货物经第三国转运不会改变原产地。</li>
+<li><b>第二栏税率（Column 2）：</b>适用于少数没有正常贸易关系的国家。</li></ul>
+<h2>关税以外的费用</h2>
+<ul><li><b>货物处理费（MPF）：</b>正式报关（货值超过2,500美元）按货值的{mpf["rate"]}%收取，每票最低{mpf["min"]:.2f}美元，最高{mpf["max"]:.2f}美元（2027财年，自2026年10月1日起）。</li>
+<li><b>港口维护费（HMF）：</b>海运进口按货值的{hts_mod.HMF}%收取，空运不收。</li></ul>
+<p>举例：一批海运货物的货值为20,000美元，适用4%的一般税率。关税为800美元，货物处理费为{20000 * mpf["rate"] / 100:.2f}美元，港口维护费为{20000 * hts_mod.HMF / 100:.2f}美元，合计{800 + 20000 * mpf["rate"] / 100 + 20000 * hts_mod.HMF / 100:.2f}美元，不含第99章附加关税、报关行费用和运费。</p>
+<h2>数据来源与更新</h2>
+<p>美国税率来自美国国际贸易委员会（USITC）公布的协调关税表，中文货品名称和中国税率来自国务院关税税则委员会公布的《中华人民共和国进出口税则》。美国公布新版本后，本站会自动更新。本页内容仅供参考，不构成法律或报关意见。</p>
+<h2>英文工具</h2>
+<ul><li><a href="/import-duty-calculator/" hreflang="en">进口关税计算器</a>：输入HTS编码和货值，计算关税、MPF和HMF。</li>
+<li><a href="/landed-cost-calculator/" hreflang="en">到岸成本计算器</a>：把运费、保险和关税分摊到每件商品。</li>
+<li><a href="/cbm-calculator/" hreflang="en">CBM体积计算器</a>：计算海运立方数。</li>
+<li><a href="/tariff-changes/" hreflang="en">关税变动记录</a>：查看各国税则的最新变化。</li>
+<li><a href="/" hreflang="en">英文版首页</a></li></ul>
+</div></div></section>"""
+    pages[u] = localize(page(u, "美国进口关税与HTS编码查询（中文） | LoadAndDuty", "面向中国出口企业的美国进口关税资料：常见商品的HTS编码与一般税率、三栏税率的含义、第99章附加关税，以及MPF和HMF费用的计算示例。", body, u), "/") \
         .replace('<link rel="icon"', hreflang("/", u, site) + '<link rel="icon"', 1)
     if "/" in pages:
         pages["/"] = pages["/"].replace('<link rel="icon"', hreflang("/", u, site) + '<link rel="icon"', 1)

@@ -157,6 +157,41 @@ def state_text(j, qs):
     return f"<h2>How {e(name)} compares</h2>{out}"
 
 
+FEDERAL_GAS = 0.184  # 18.3 cents excise tax + 0.1 cent LUST fee, 26 U.S.C. 4081; EIA FAQ 10
+
+
+def gas_text(j, qs):
+    """The state's gasoline rate from the same sheet: rank, change and the federal tax on top.
+    IFTA surcharges are left out: Kentucky and Virginia charge them to carriers on their return, not at the pump."""
+    if j in CANADA:
+        return ""
+    d = qs[-1]
+    js = compact(d)
+    base = lambda x: x[1].get("G", [None, None])[0]
+    when = lambda q: f'{QN[q["q"]]} quarter of {q["year"]}'
+    name, r = js[j][0], base(js[j])
+    h = f"<h2>{e(name)} gas tax</h2>"
+    if r is None:
+        return h + (f"<p>The IFTA sheet for the {when(d)} lists no gasoline rate for {e(name)}. That does not mean gasoline is untaxed there: it only means the state does not collect tax on gasoline through IFTA. "
+                    "Ask the state’s tax or transportation agency for its pump tax.</p>")
+    states = [base(x) for k, x in js.items() if k not in CANADA and base(x) is not None]
+    above, below = sum(v > r for v in states), sum(v < r for v in states)
+    verb = lambda n: "charges" if n == 1 else "charge"
+    out = f"<p>The state gasoline rate for {e(name)} in the {when(d)} is <b>{usd(r)} per gallon</b>. Of the {len(states)} states with a gasoline rate on the sheet, {above} {verb(above)} more and {below} {verb(below)} less."
+    dz = js[j][1].get("D", [None, None])[0]
+    if dz is not None:
+        out += " Diesel is taxed at the same rate." if dz == r else f" Diesel is taxed {usd(round(abs(dz - r), 4))} a gallon {'more' if dz > r else 'less'}."
+    out += "</p>"
+    o = compact(qs[-2]).get(j) if len(qs) > 1 else None
+    o = base(o) if o else None
+    if o is not None:
+        out += (f"<p>It has not changed since the {when(qs[-2])}." if o == r else f"<p>It was {usd(o)} in the {when(qs[-2])}, so it went {'up' if r > o else 'down'} by {usd(round(abs(r - o), 4))} a gallon.") + "</p>"
+    out += (f"<p>The federal tax on gasoline is a further $0.184 a gallon. The two rates add up to {usd(round(r + FEDERAL_GAS, 4))} a gallon, or ${15 * (r + FEDERAL_GAS):.2f} on 15 gallons. "
+            "What you pay at the pump can differ: city and county fuel taxes, inspection fees and sales tax on fuel are not always part of the IFTA rate.</p>"
+            '<p class="note">Federal rate: <a href="https://www.eia.gov/tools/faqs/faq.php?id=10&amp;t=5" rel="noopener">U.S. Energy Information Administration</a>. State rate: IFTA-105 rate sheet.</p>')
+    return h + out
+
+
 def rate_table(d, fuels=("D", "G")):
     js = compact(d)
     head = "".join(f"<th>{FUELS[f]} $/gal</th>" for f in fuels)
@@ -241,13 +276,14 @@ def build(pages, page, intro, others, data_dir):
         b = intro(f"{name} IFTA fuel tax rates", lead, crumbs + [(rurl, "IFTA fuel tax rates"), (ju, name)])
         b += f"""<section><div class="wrap"><div class="tablewrap"><table><thead><tr><th>Quarter</th>{"".join(f"<th>{FUELS[f]}</th>" for f in FUELS)}</tr></thead><tbody>{trs}</tbody></table></div>
 <p class="note" style="margin-top:8px">U.S. dollars per gallon{", converted from Canadian dollars per liter on the official sheet" if j in CANADA else ""}. “–” means no IFTA rate for that fuel. * Rate changed during the quarter.</p>
-<div class="prose">{state_text(j, qs)}<h2>Using these rates</h2>
+<div class="prose">{state_text(j, qs)}{gas_text(j, qs)}<h2>Using these rates</h2>
 <p>On an IFTA return, miles driven in {e(name)} are turned into taxable gallons using your fleet’s miles per gallon, then multiplied by the rate for the quarter. Fuel bought in the {where} with tax paid at the pump earns a credit at the same rate{"; the surcharge is charged on taxable gallons but gets no credit" if sz else ""}.</p>
 <p><a class="btn" href="/ifta-calculator/">Calculate your IFTA return</a></p>
 <p class="note">Source: New York State Department of Taxation and Finance, IFTA-105 rate sheets. <a href="{rurl}">All jurisdictions</a></p>
 <h2>Other jurisdictions</h2><p>{" · ".join(f'<a href="{rurl}{re_slug(n2)}/">{e(n2)}</a>' for j2, (n2, _, _) in allj.items() if j2 != j)}</p>
 <p><a href="/guides/ifta-quarterly-return/">How to file an IFTA quarterly return</a> · <a href="/diesel-prices/">This week’s diesel prices</a></p></div></div></section>"""
-        pages[ju] = page(ju, f"{name} IFTA Fuel Tax Rate {label(latest)}: diesel and gasoline | LoadAndDuty",
+        kind = "Fuel Tax" if j in CANADA else "Gas and Diesel Tax"
+        pages[ju] = page(ju, f"{name} {kind}: IFTA rates, {label(latest)} | LoadAndDuty",
                          f"{name} IFTA fuel tax rates by quarter: diesel, gasoline, biodiesel, propane, CNG and ethanol per gallon, with surcharges.", b, "/ifta-calculator/")
 
     rates_page(latest, rurl, True)

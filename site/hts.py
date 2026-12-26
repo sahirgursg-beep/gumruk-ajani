@@ -1,5 +1,6 @@
 """HTS code lookup, heading pages and import duty calculator, from hts/ (built by pipelines/usitc_hts.py)."""
 import json
+import re
 import uk_compare
 import world_compare
 import pga, shutil
@@ -97,17 +98,147 @@ def _adval(x):
         return None
 
 
+PROGRAMS = {"AU": "Australia", "BH": "Bahrain", "CL": "Chile", "CO": "Colombia", "IL": "Israel", "JO": "Jordan", "JP": "Japan", "KR": "South Korea", "MA": "Morocco", "OM": "Oman",
+            "P": "the Dominican Republic and Central America (CAFTA-DR)", "PA": "Panama", "PE": "Peru", "S": "Canada and Mexico (USMCA)", "SG": "Singapore"}
+
+
+def rate_lines(rows):
+    """One row per 8-digit line of a heading, wherever its rate is printed, with the code cut to 8 digits."""
+    by8 = {}
+    for r in rows:
+        if r[3] and len(r[0]) >= 10:
+            by8.setdefault(r[0][:10], r)
+    return [[k] + list(r[1:]) for k, r in by8.items()]
+
+
+def _pct(v):
+    return "Free" if v == 0 else f"{v:g}%"
+
+
+def rate_range(rated):
+    """(lowest, highest, number of non-percentage rates) of the general column; None where there is no percentage rate."""
+    vals = [_adval(r[3]) for r in rated]
+    simple = [v for v in vals if v is not None]
+    return (min(simple), max(simple), len(vals) - len(simple)) if simple else (None, None, len(vals))
+
+
+# heading: everyday Chinese and Spanish names; the official wording is on each heading page
+POPULAR_LOCAL = {
+    "8471": ("计算机及其部件", "Computadoras y sus unidades"),
+    "8517": ("手机与网络通信设备", "Teléfonos y equipos de red"),
+    "8528": ("显示器、投影机与电视机", "Monitores, proyectores y televisores"),
+    "8518": ("麦克风、扬声器与耳机", "Micrófonos, altavoces y audífonos"),
+    "8504": ("变压器、电源适配器与充电器", "Transformadores y fuentes de poder"),
+    "8507": ("蓄电池（含锂电池）", "Acumuladores y baterías recargables"),
+    "9403": ("家具（坐具除外）", "Muebles, excepto asientos"),
+    "9401": ("坐具：椅子与沙发", "Asientos, sillas y sofás"),
+    "9405": ("灯具与照明装置", "Lámparas y aparatos de alumbrado"),
+    "6109": ("针织T恤衫与背心", "Camisetas de punto"),
+    "6110": ("针织毛衣与套头衫", "Suéteres y pulóveres de punto"),
+    "6203": ("男式西服、外套与长裤", "Trajes, chaquetas y pantalones para hombre"),
+    "6204": ("女式套装、连衣裙与裤子", "Trajes, vestidos y pantalones para mujer"),
+    "6403": ("皮革制鞋面的鞋靴", "Calzado con parte superior de cuero"),
+    "4202": ("箱包与手提袋", "Maletas, bolsas y estuches"),
+    "8708": ("汽车零件与附件", "Partes y accesorios para automóviles"),
+    "8712": ("自行车", "Bicicletas"),
+    "4011": ("新的橡胶充气轮胎", "Neumáticos nuevos"),
+    "9503": ("玩具", "Juguetes"),
+    "9506": ("体育与健身用品", "Artículos deportivos y de gimnasio"),
+    "8481": ("阀门与水龙头", "Válvulas y grifos"),
+    "8414": ("泵、压缩机与风扇", "Bombas, compresores y ventiladores"),
+    "3926": ("其他塑料制品", "Las demás manufacturas de plástico"),
+    "7326": ("其他钢铁制品", "Las demás manufacturas de hierro o acero"),
+}
+
+
+def popular(chapters):
+    """[(heading, general-rate range)] for commonly imported products, in the order of POPULAR_LOCAL (used by the Chinese and Spanish home pages)."""
+    out = {}
+    for rows in chapters.values():
+        for h, lines in headings(rows):
+            if h[0] in POPULAR_LOCAL:
+                out[h[0]] = rate_range(rate_lines(lines))
+    return [(h, out[h]) for h in POPULAR_LOCAL if h in out]
+
+
+def programs(rated):
+    """Trade agreement partners whose goods enter free on every dutiable line of the heading, and on some of them."""
+    dutiable = [r for r in rated if r[3] != "Free"]
+    if not dutiable:
+        return [], []
+    sets = []
+    for r in dutiable:
+        m = re.match(r"Free \(([^)]*)\)", r[4])
+        sets.append({x.strip().rstrip("+*") for x in m.group(1).split(",")} if m else set())
+    every, some = set.intersection(*sets), set.union(*sets)
+    names = lambda codes: [n for c, n in PROGRAMS.items() if c in codes]
+    return names(every), names(some - every)
+
+
+def _join(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def heading_summary(h, rows, ch, chapter_rates):
+    """What the tariff lines of one heading say, computed from the lines themselves."""
+    n = int(ch)
+    rated = rate_lines(rows)
+    if not rated or n >= 98:
+        return ""
+    lo, hi, other = rate_range(rated)
+    free = sum(r[3] == "Free" for r in rated)
+    stat = sum(len(r[0]) == 13 for r in rows)
+    k = len(rated)
+    out = [f"Heading {h} has {k} tariff line{'s' if k != 1 else ''} with a duty rate" + (f" and {stat} ten-digit code{'s' if stat != 1 else ''} to choose from on an entry" if stat else "") + "."]
+    if free == k:
+        out.append("The line is free of duty at the general rate, whatever country with normal trade relations the goods come from." if k == 1 else
+                   "All of them are free of duty at the general rate, whatever country with normal trade relations the goods come from.")
+    else:
+        if free:
+            out.append(f"{free} of the {k} {'is' if free == 1 else 'are'} free of duty at the general rate.")
+        elif k > 1:
+            out.append("None of them is free of duty at the general rate.")
+        if hi:
+            tops = [r for r in rated if _adval(r[3]) == hi]
+            low = min((v for v in (_adval(r[3]) for r in rated) if v), default=None)
+            if k == 1:
+                out.append(f"Its general rate is {hi:g}%.")
+            elif low == hi:
+                out.append(f"The {'only percentage rate' if other else 'only rate above zero'} is {hi:g}%.")
+            else:
+                out.append(f"Percentage rates above zero run from {low:g}% to {hi:g}%; the highest applies to {tops[0][0]}" + (f" and {len(tops) - 1} more line{'s' if len(tops) > 2 else ''}" if len(tops) > 1 else "") + ".")
+        if other:
+            out.append(("The rate" if k == 1 else "The rate on all of them" if other == k else f"The rate on {other} line{'s' if other != 1 else ''}") + " is not a plain percentage: it depends on weight, count or other measures, so two shipments of the same value can owe different duty.")
+    cmp_ = ""
+    if hi is not None and not other and len(chapter_rates) > 5:
+        dut = sum(v > hi for v in chapter_rates)
+        if hi > 0:
+            cmp_ = (f"Across chapter {n}, {dut * 100 // len(chapter_rates)}% of lines with a percentage rate are taxed at more than {hi:g}%." if dut else
+                    f"No line in chapter {n} has a percentage rate above {hi:g}%, so this heading sits at the top of its chapter.")
+    para2 = ""
+    if free < k:
+        every, some = programs(rated)
+        if every:
+            para2 = f"Goods that qualify as originating in {_join(every)} enter free on every dutiable line here."
+        if some:
+            para2 += (" " if para2 else "") + f"For {_join(some)}, only some of the lines are free."
+        if not every and not some:
+            para2 = "No free trade agreement partner is listed as free on these lines, so check the Special column for reduced rates."
+        para2 += " Origin has to be proved under the rules of each agreement; shipping from a partner country is not enough."
+    c2 = [_adval(r[5]) for r in rated if _adval(r[5]) is not None]
+    para3 = (f"Column 2, for the few countries without normal trade relations, goes up to {max(c2):g}% in this heading. " if c2 and max(c2) > 0 else "") + \
+        "Additional duties under Chapter 99, such as Section 232 and Section 301, come on top of these rates and are not included."
+    paras = "".join(f"<p>{p.strip()}</p>" for p in (" ".join(out) + (" " + cmp_ if cmp_ else ""), para2, para3) if p.strip())
+    return f'<div class="prose" style="margin-bottom:20px"><h2>Duty on heading {h} in brief</h2>{paras}</div>'
+
+
 def chapter_summary(ch, hs, e=lambda x: x):
     """Summary paragraph and per-heading table for a chapter page, computed from the tariff lines themselves."""
     n = int(ch)
     sec = next((x for x in SECTIONS if x[0] <= n <= x[1]), None)
     trs, tot, free, top = "", 0, 0, (None, None)
     for h, rows in hs:
-        by8 = {}
-        for r in rows:                                   # one entry per 8-digit line, wherever its rate is printed
-            if r[3] and len(r[0]) >= 10:
-                by8.setdefault(r[0][:10], r)
-        rated = [[k] + list(r[1:]) for k, r in by8.items()]
+        rated = rate_lines(rows)
         vals = [(_adval(r[3]), r) for r in rated]
         tot += len(rated)
         free += sum(1 for v, _ in vals if v == 0)
@@ -273,6 +404,7 @@ F.addEventListener('submit',function(ev){{ev.preventDefault();find();}});var p=n
         pages[cu] = page(cu, f"HTS Chapter {int(ch)}: headings {first}–{last}{', ' + lead if lead else ''} | LoadAndDuty",
                          f"U.S. HTS Chapter {int(ch)}, headings {first} to {last}, with links to duty rates for every tariff line.", body, tool)
 
+        ch_rates = [v for _, rows in hs for v in (_adval(r[3]) for r in rate_lines(rows)) if v is not None]
         for hi, (h, rows) in enumerate(hs):
             hu = f"/hts/{h[0]}/"
             rated = [r for r in rows if r[3] or r[8]]
@@ -297,8 +429,8 @@ F.addEventListener('input',go);F.addEventListener('change',go);var h=location.ha
             nav = " · ".join(x for x in [f'<a href="/hts/{prev}/">{prev}</a>' if prev else "", f'<a href="{cu}">Chapter {int(ch)}</a>', f'<a href="/hts/{nxt}/">{nxt}</a>' if nxt else ""] if x)
             body = intro(f"HTS {h[0]}: {short(h[2], 90)}", f"U.S. duty rates for heading {h[0]}, {rel}. {len(rated)} rated tariff lines.",
                          crumbs + [(cu, f"Chapter {int(ch)}"), (hu, h[0])])
-            body += f"""{CSS}<section><div class="wrap"><div class="tablewrap"><table class="hts"><thead><tr><th>Code</th><th>Description</th><th>Unit</th><th>General</th><th>Special</th><th>Column 2</th></tr></thead><tbody>{trs}</tbody></table></div>
-<p class="note" style="margin-top:8px">Special rates apply under the trade programs whose codes are listed in brackets (for example A for GSP, AU for Australia, MX and CA for USMCA). Statistical (10-digit) lines use the rate of the 8-digit line above them.</p>
+            body += f"""{CSS}<section><div class="wrap">{heading_summary(h[0], rows, ch, ch_rates)}<div class="tablewrap"><table class="hts"><thead><tr><th>Code</th><th>Description</th><th>Unit</th><th>General</th><th>Special</th><th>Column 2</th></tr></thead><tbody>{trs}</tbody></table></div>
+<p class="note" style="margin-top:8px">Special rates apply under the trade programs whose codes are listed in brackets (for example A for GSP, AU for Australia, S and S+ for USMCA). Statistical (10-digit) lines use the rate of the 8-digit line above them.</p>
 <p>{nav}</p></div></section>
 {f'<section style="padding-top:0"><div class="wrap">{calc}<div style="margin-top:16px">{WARN}</div></div></section>' if calc else ''}
 {pga.section(h[0], cpsc)}

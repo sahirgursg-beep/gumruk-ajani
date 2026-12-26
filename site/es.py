@@ -196,16 +196,51 @@ def build(pages, page, intro, src, mx, site):
                              f"Fracciones arancelarias de México (LIGIE) con su IGI y códigos HTS con el arancel de EE. UU., por capítulo: {len(made)} partidas.", body, u))
     link_versions(pages, [("en", "/hts-code-lookup/"), ("zh-Hans", "/zh/hts/"), ("es", u)], site)
     u = "/es/"
-    body = intro("LoadAndDuty en español", "Fracciones arancelarias de México y aranceles de importación de Estados Unidos, partida por partida: la fracción de la LIGIE con su IGI junto al código HTS y el arancel general de EE. UU.", [(u, "LoadAndDuty en español")])
-    body += """<section><div class="wrap prose">
+    names = {h: hts_mod.POPULAR_LOCAL[h][1] for h, _, _ in made if h in hts_mod.POPULAR_LOCAL}
+    zero = lambda v: "Libre" if v == 0 else f"{v:g}%"
+    prow = ""
+    for h, (lo, hi, other) in hts_mod.popular(chapters):
+        if h not in names:
+            continue
+        rng = "Tasa específica o compuesta" if lo is None else (zero(lo) if lo == hi else f"{zero(lo)} a {zero(hi)}") + (", más tasas específicas" if other else "")
+        igi = sorted({float(ln["duty"]) for ln in mx["headings"][h]["lines"] if re.fullmatch(r"[\d.]+", ln.get("duty") or "")})
+        mxr = "–" if not igi else ("Ex." if igi[-1] == 0 else (f"{igi[0]:g}%" if len(igi) == 1 else f'{"Ex." if igi[0] == 0 else f"{igi[0]:g}%"} a {igi[-1]:g}%'))
+        prow += f'<tr><td class="c"><a href="/es/hts/{h}/"><b>{h}</b></a></td><td>{e(names[h])}</td><td class="r">{rng}</td><td class="r">{mxr}</td></tr>'
+    mpf = hts_mod.MPF
+    body = intro("Fracciones arancelarias de México y códigos HTS de EE. UU.", f"{len(made)} partidas con las {n_frac} fracciones arancelarias de la LIGIE y su IGI, junto a los códigos HTS y el arancel general de Estados Unidos.", [(u, "LoadAndDuty en español")])
+    body += f"""{hts_mod.CSS}<section><div class="wrap"><div class="prose">
 <p><a class="btn" href="/es/hts/">Buscar fracciones arancelarias y códigos HTS por capítulo</a></p>
-<h2>Cómo usar estas páginas</h2>
-<ul><li>El código HTS de EE. UU. tiene 10 dígitos; los primeros 6 son el Sistema Armonizado (SA), los mismos que en la fracción arancelaria mexicana, que tiene 8.</li>
-<li>Cada partida muestra sus fracciones arancelarias de la LIGIE con el impuesto general de importación (IGI) y el de exportación.</li>
-<li>Si su mercancía califica como originaria bajo el T-MEC (USMCA), puede entrar a EE. UU. con arancel preferencial. Confirme las reglas de origen y los derechos adicionales vigentes con su agente aduanal antes de exportar.</li>
-<li>La calculadora de aranceles y el resto del contenido están en la <a href="/" hreflang="en">versión en inglés</a>.</li></ul>
-</div></section>"""
+<h2>Aranceles de productos frecuentes: EE. UU. y México</h2>
+<p>Cada fila resume una partida de 4 dígitos. El arancel de EE. UU. es el rango de la columna General entre todas sus líneas de 8 dígitos ({e(meta["release"])}); el de México es el rango del impuesto general de importación (IGI) entre sus fracciones. Abra la partida para ver cada código.</p></div>
+<div class="tablewrap"><table class="hts"><thead><tr><th>Partida</th><th>Producto</th><th>Arancel general EE. UU.</th><th>IGI México</th></tr></thead><tbody>{prow}</tbody></table></div>
+<p class="note" style="margin-top:8px">«Libre» y «Ex.» significan sin arancel. No incluye derechos adicionales del capítulo 99 de EE. UU., cuotas compensatorias, IVA ni preferencias de tratados.</p>
+<div class="prose">
+<h2>Fracción arancelaria y código HTS: en qué se parecen y en qué no</h2>
+<div class="tablewrap"><table><thead><tr><th></th><th>México (LIGIE)</th><th>Estados Unidos (HTS)</th></tr></thead><tbody>
+<tr><td>Dígitos 1 a 6</td><td colspan="2">Sistema Armonizado: iguales en los dos países</td></tr>
+<tr><td>Dígitos 7 y 8</td><td>Fracción arancelaria: fija el IGI</td><td>Subpartida nacional: fija el arancel</td></tr>
+<tr><td>Dígitos 9 y 10</td><td>NICO: identificación comercial, no cambia el arancel</td><td>Sufijo estadístico: no cambia el arancel</td></tr></tbody></table></div>
+<p>Por eso no se puede copiar una fracción mexicana completa en una entrada de EE. UU.: solo los primeros 6 dígitos sirven de punto de partida.</p>
+<h2>Cómo encontrar el arancel de su producto en EE. UU.</h2>
+<ol><li><b>Tome los primeros 6 dígitos</b> de la fracción con la que exporta y abra la partida (los primeros 4) en el <a href="/es/hts/">listado por capítulo</a>.</li>
+<li><b>Compare las descripciones</b> de las líneas estadounidenses. El material, el valor unitario o el uso pueden cambiar el arancel dentro de la misma subpartida.</li>
+<li><b>Revise si califica para el T-MEC (USMCA).</b> En las páginas en inglés, los códigos S y S+ de la columna Special indican las líneas con arancel preferencial. La mercancía debe cumplir la regla de origen de su producto; haber salido de México no basta.</li>
+<li><b>Verifique los derechos adicionales</b> del capítulo 99, que se suman al arancel general y cambian con la política comercial.</li>
+<li><b>Confirme con un agente aduanal</b> de EE. UU. antes del primer embarque. Las resoluciones de clasificación de CBP se consultan en su base CROSS.</li></ol>
+<h2>Otros cargos al importar en EE. UU.</h2>
+<ul><li><b>MPF (Merchandise Processing Fee):</b> {mpf["rate"]}% del valor en entradas formales de más de 2,500 dólares, con un mínimo de {mpf["min"]:.2f} y un máximo de {mpf["max"]:.2f} dólares por entrada (año fiscal 2027, desde el 1 de octubre de 2026).</li>
+<li><b>HMF (Harbor Maintenance Fee):</b> {hts_mod.HMF}% del valor cuando la mercancía llega por mar. No se cobra en cruces terrestres ni por avión.</li></ul>
+<p>Ejemplo: un embarque marítimo de 20,000 dólares con un arancel general de 4% paga 800 dólares de arancel, {20000 * mpf["rate"] / 100:.2f} de MPF y {20000 * hts_mod.HMF / 100:.2f} de HMF: {800 + 20000 * mpf["rate"] / 100 + 20000 * hts_mod.HMF / 100:.2f} dólares en total, sin derechos adicionales, honorarios ni flete.</p>
+<h2>De dónde salen los datos</h2>
+<p>Los aranceles de EE. UU. vienen del Harmonized Tariff Schedule de la USITC. Las fracciones y el IGI vienen del texto vigente de la LIGIE publicado por la Cámara de Diputados (última reforma DOF {e(mx.get("reform", ""))}). Las páginas se generan directamente de esos archivos. Son informativas y no sustituyen la asesoría de un agente aduanal.</p>
+<h2>Herramientas en inglés</h2>
+<ul><li><a href="/import-duty-calculator/" hreflang="en">Calculadora de aranceles</a>: arancel, MPF y HMF por código HTS.</li>
+<li><a href="/landed-cost-calculator/" hreflang="en">Calculadora de costo puesto en destino</a>.</li>
+<li><a href="/diesel-prices/" hreflang="en">Precio del diésel en EE. UU.</a>, por región y semana.</li>
+<li><a href="/tariff-changes/" hreflang="en">Cambios arancelarios</a> por país.</li>
+<li><a href="/" hreflang="en">Página principal en inglés</a></li></ul>
+</div></div></section>"""
     pages[u] = localize(page(u, "Fracción arancelaria de México y HTS de EE. UU. | LoadAndDuty",
-                             "Fracciones arancelarias de México (LIGIE) con su IGI, junto a los códigos HTS y aranceles de importación de EE. UU., partida por partida.", body, u))
+                             "Fracciones arancelarias de México (LIGIE) con su IGI, y códigos HTS con el arancel de Estados Unidos: productos frecuentes, cómo encontrar su código y T-MEC.", body, u))
     link_versions(pages, [("en", "/"), ("zh-Hans", "/zh/"), ("es", u)], site)
     return len(made)
