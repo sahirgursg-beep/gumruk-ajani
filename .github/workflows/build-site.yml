@@ -77,14 +77,24 @@ jobs:
         run: echo "rel=$(curl -sS --max-time 60 https://hts.usitc.gov/reststop/releaseList | python -c 'import json,sys;print([x["name"] for x in json.load(sys.stdin) if x.get("status")=="current"][0])')" >> "$GITHUB_OUTPUT"
       - name: HTS data cache (refreshed when USITC publishes a revision)
         id: hc
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: hts
           key: hts-${{ steps.hr.outputs.rel || steps.wk.outputs.week }}-${{ hashFiles('pipelines/usitc_hts.py') }}
+          restore-keys: hts-  # USITC down or a new release not collected yet: start from the last good copy
       - name: Collect the HTS
+        id: ch
         if: steps.hc.outputs.cache-hit != 'true'
         continue-on-error: true
         run: python pipelines/usitc_hts.py hts
+      - name: Save the HTS data (only a fresh collection, never the fallback copy)
+        if: steps.hc.outputs.cache-hit != 'true' && steps.ch.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: hts
+          key: ${{ steps.hc.outputs.cache-primary-key }}
+      - name: Stop if there is no HTS data (publishing without it would take about 4,000 pages offline)
+        run: test -s hts/meta.json && test "$(ls hts/ch/*.json | wc -l)" -ge 90
       - name: Previous build (for IndexNow)
         continue-on-error: true
         run: git clone -q --depth 1 -b site "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/prev || mkdir -p /tmp/prev
