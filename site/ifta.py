@@ -91,6 +91,72 @@ $('addj').addEventListener('click',function(){{addRow();}});F.elements.q.addEven
 addRow('TX','',''); addRow('OK','',''); addRow('AR','','');go();}})();</script>"""
 
 
+def usd(x):
+    """$0.20, $0.4745: at least two decimals."""
+    a, b = f"{x:.4f}".rstrip("0").split(".")
+    return f"${a}.{b.ljust(2, '0')}"
+
+
+def full(x, fuel="D"):
+    """Rate plus surcharge for one fuel, or None."""
+    r, s = x[1].get(fuel, [None, None])
+    return None if r is None else round(r + (s or 0), 4)
+
+
+def diesel_changes(d, prev):
+    """[(name, old, new)] of jurisdictions whose diesel rate (with surcharge) differs from the quarter before."""
+    a, b = compact(prev), compact(d)
+    return [(b[j][0], full(a[j]), full(b[j])) for j in b if j in a and None not in (full(a[j]), full(b[j])) and full(a[j]) != full(b[j])]
+
+
+def summary(d, prev):
+    js = compact(d)
+    link = lambda n: f'<a href="/ifta-fuel-tax-rates/{re_slug(n)}/">{e(n)}</a>'
+    ranked = sorted((full(x), x[0]) for x in js.values() if full(x) is not None)
+    lst = lambda rows: ", ".join(f"{link(n)} ({usd(r)})" for r, n in rows)
+    ca = sum(1 for j in js if j in CANADA)
+    out = (f"<h2>Lowest and highest diesel rates</h2><p>The sheet covers {len(js)} jurisdictions: {len(js) - ca} U.S. states and {ca} Canadian provinces. "
+           f"Counting surcharges, the lowest diesel rates in the {label(d)} are {lst(ranked[:5])}. The highest are {lst(ranked[::-1][:5])}.</p>"
+           "<p>A low rate does not make fuel bought there cheaper overall for an IFTA carrier: tax is owed where the miles are driven, and tax paid at the pump is credited. "
+           "Compare pump prices without the state tax when choosing where to fill up.</p>")
+    if prev:
+        ch = diesel_changes(d, prev)
+        us = [c for c in ch if re_slug(c[0]) not in {re_slug(js[j][0]) for j in js if j in CANADA}]
+        cn = len(ch) - len(us)
+        out += f"<h2>What changed from the {label(prev)}</h2>"
+        if us:
+            trs = "".join(f'<tr><td>{link(n)}</td><td class="num">{usd(o)}</td><td class="num">{usd(w)}</td><td class="num">{"+" if w > o else "−"}{usd(round(abs(w - o), 4))}</td></tr>' for n, o, w in us)
+            out += (f"<p>{len(us)} U.S. {'state has' if len(us) == 1 else 'states have'} a different diesel rate:</p>" f'<div class="tablewrap"><table><thead><tr><th>State</th><th class="num">{e(label(prev))}</th><th class="num">{e(label(d))}</th><th class="num">Change</th></tr></thead>'
+                    f"<tbody>{trs}</tbody></table></div>")
+        else:
+            out += "<p>No U.S. state changed its diesel rate.</p>"
+        if cn:
+            out += f"<p style=\"margin-top:14px\">{cn} Canadian {'province also shows' if cn == 1 else 'provinces also show'} a different figure. The sheet converts their rates to U.S. dollars each quarter, so those can move with the exchange rate alone.</p>"
+    return f'<div class="prose">{out}</div>'
+
+
+def state_text(j, qs):
+    """Where one jurisdiction stands, how it moved, and what 1,000 miles there cost."""
+    d = qs[-1]
+    js = compact(d)
+    r, name = full(js[j]), js[j][0]
+    if r is None:
+        return ""
+    vals = [full(x) for x in js.values() if full(x) is not None]
+    above, same = sum(v > r for v in vals), sum(v == r for v in vals) - 1
+    out = f"<p>{above} of the other {len(vals) - 1} jurisdictions with a diesel rate charge more than {e(name)} in the {label(d)} and {len(vals) - 1 - above - same} charge less" + (f"; {same} charge{'s' if same == 1 else ''} the same" if same else "") + ". Surcharges are counted.</p>"
+    if len(qs) > 1:
+        o = compact(qs[-2]).get(j)
+        o = full(o) if o else None
+        if o is not None:
+            out += f"<p>The diesel rate is unchanged from the {label(qs[-2])}.</p>" if o == r else (
+                f"<p>In the {label(qs[-2])} it was {usd(o)}, so it went {'up' if r > o else 'down'} by {usd(round(abs(r - o), 4))} a gallon"
+                + (". The provincial rate is converted to U.S. dollars each quarter, so part or all of that can be the exchange rate" if j in CANADA else "") + ".</p>")
+    gal = round(1000 / 6.5)
+    out += f"<p>Example: a fleet averaging 6.5 miles per gallon that drives 1,000 taxable miles in {e(name)} has {gal} taxable gallons, or ${gal * r:.2f} in diesel tax before any credit for fuel bought there.</p>"
+    return f"<h2>How {e(name)} compares</h2>{out}"
+
+
 def rate_table(d, fuels=("D", "G")):
     js = compact(d)
     head = "".join(f"<th>{FUELS[f]} $/gal</th>" for f in fuels)
@@ -138,6 +204,7 @@ def build(pages, page, intro, others, data_dir):
     arch = " · ".join(f'<a href="{rurl if d is latest else rurl + d["quarter"].lower() + "/"}">{e(label(d))}</a>' for d in reversed(qs))
 
     def rates_page(d, u, latest_page):
+        prev = qs[qs.index(d) - 1] if qs.index(d) else None
         h1 = "IFTA fuel tax rates" + ("" if latest_page else f", {label(d)}")
         b = intro(h1, f"Diesel and gasoline rates for every IFTA state and province, {e(label(d))} ({e(d['period'])}), in U.S. dollars per gallon.",
                   crumbs + [(rurl, "IFTA fuel tax rates")] + ([] if latest_page else [(u, label(d))]))
@@ -146,6 +213,7 @@ def build(pages, page, intro, others, data_dir):
 {rate_table(d)}
 <p class="note" style="margin-top:10px">* Rate changed during the quarter; check the source sheet for the dates. “No IFTA rate” means the jurisdiction does not collect tax on that fuel through IFTA (Oregon taxes heavy trucks by weight-mile instead of diesel tax). Canadian rates are converted to U.S. dollars per gallon on the official sheet.</p>
 <p class="note">Source: New York State Department of Taxation and Finance, <a href="{e(d['source'])}" rel="noopener">IFTA-105 rate sheet</a>. Other fuels (biodiesel, propane, CNG, ethanol) are in the calculator.</p>
+{summary(d, prev)}
 <p>Other quarters: {arch}</p></div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Other tools</h2>{others(rurl)}</div></section>"""
         title = f"IFTA Fuel Tax Rates {label(d)}: diesel and gasoline by state | LoadAndDuty"
@@ -173,7 +241,7 @@ def build(pages, page, intro, others, data_dir):
         b = intro(f"{name} IFTA fuel tax rates", lead, crumbs + [(rurl, "IFTA fuel tax rates"), (ju, name)])
         b += f"""<section><div class="wrap"><div class="tablewrap"><table><thead><tr><th>Quarter</th>{"".join(f"<th>{FUELS[f]}</th>" for f in FUELS)}</tr></thead><tbody>{trs}</tbody></table></div>
 <p class="note" style="margin-top:8px">U.S. dollars per gallon{", converted from Canadian dollars per liter on the official sheet" if j in CANADA else ""}. “–” means no IFTA rate for that fuel. * Rate changed during the quarter.</p>
-<div class="prose"><h2>Using these rates</h2>
+<div class="prose">{state_text(j, qs)}<h2>Using these rates</h2>
 <p>On an IFTA return, miles driven in {e(name)} are turned into taxable gallons using your fleet’s miles per gallon, then multiplied by the rate for the quarter. Fuel bought in the {where} with tax paid at the pump earns a credit at the same rate{"; the surcharge is charged on taxable gallons but gets no credit" if sz else ""}.</p>
 <p><a class="btn" href="/ifta-calculator/">Calculate your IFTA return</a></p>
 <p class="note">Source: New York State Department of Taxation and Finance, IFTA-105 rate sheets. <a href="{rurl}">All jurisdictions</a></p>

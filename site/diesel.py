@@ -9,6 +9,23 @@ ORDER = ["us", "east-coast", "new-england", "central-atlantic", "lower-atlantic"
          "west-coast-less-california"]
 
 
+METHOD = "https://www.eia.gov/petroleum/gasdiesel/diesel_proc-methods.php"
+PADDS = "https://www.eia.gov/petroleum/weekly/includes/padds.php"
+# EIA's own list of states per district (PADDS above, checked 2026-12-26)
+STATES = {
+    "new-england": ["Connecticut", "Maine", "Massachusetts", "New Hampshire", "Rhode Island", "Vermont"],
+    "central-atlantic": ["Delaware", "District of Columbia", "Maryland", "New Jersey", "New York", "Pennsylvania"],
+    "lower-atlantic": ["Florida", "Georgia", "North Carolina", "South Carolina", "Virginia", "West Virginia"],
+    "midwest": ["Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Michigan", "Minnesota", "Missouri", "Nebraska", "North Dakota", "Ohio", "Oklahoma",
+                "South Dakota", "Tennessee", "Wisconsin"],
+    "gulf-coast": ["Alabama", "Arkansas", "Louisiana", "Mississippi", "New Mexico", "Texas"],
+    "rocky-mountain": ["Colorado", "Idaho", "Montana", "Utah", "Wyoming"],
+    "west-coast": ["Alaska", "Arizona", "California", "Hawaii", "Nevada", "Oregon", "Washington"],
+}
+STATES["east-coast"] = sorted(STATES["new-england"] + STATES["central-atlantic"] + STATES["lower-atlantic"])
+STATES["west-coast-less-california"] = [x for x in STATES["west-coast"] if x != "California"]
+
+
 def load(data_dir):
     p = data_dir / "diesel"
     if not (p / "state.json").exists():
@@ -36,6 +53,52 @@ def chg(a, b):
 
 def ago(rows, weeks):
     return rows[-1 - weeks][1] if len(rows) > weeks else None
+
+
+def moved(a, b):
+    """'up $0.120 (2.6%)' for a price a against an earlier price b."""
+    d = a - b
+    return "unchanged" if abs(d) < 0.0005 else f'{"up" if d > 0 else "down"} ${abs(d):.3f} ({abs(d) / b * 100:.1f}%)'
+
+
+def year_range(rows):
+    """Sentence on the high and low of the last 52 weekly prices."""
+    last = rows[-52:]
+    hi, lo = max(last, key=lambda r: r[1]), min(last, key=lambda r: r[1])
+    return (f"Over the last 52 weekly prices the high was <b>${hi[1]:.3f}</b> (week of {h(hi[0])}) and the low was <b>${lo[1]:.3f}</b> (week of {h(lo[0])}).")
+
+
+def months_table(rows, n=12):
+    m = defaultdict(list)
+    for d, p in rows:
+        m[d[:7]].append(p)
+    keys = sorted(m)
+    out = ""
+    for k in reversed(keys[-n:]):
+        avg = sum(m[k]) / len(m[k])
+        i = keys.index(k)
+        prev = sum(m[keys[i - 1]]) / len(m[keys[i - 1]]) if i else None
+        out += f'<tr><td>{date.fromisoformat(k + "-01").strftime("%B %Y")}</td><td class="num">${avg:.3f}</td><td class="num">{chg(avg, prev)}</td><td class="num">{len(m[k])}</td></tr>'
+    return ('<div class="tablewrap"><table><thead><tr><th>Month</th><th class="num">Average</th><th class="num">vs month before</th><th class="num">Weeks counted</th></tr></thead>'
+            f"<tbody>{out}</tbody></table></div>")
+
+
+def region_text(k, name, s, us):
+    """What the numbers say for one region, and which states it covers."""
+    span = {d: p for d, p in us[-52:]}
+    gaps = [p - span[d] for d, p in s[-52:] if d in span]
+    avg = sum(gaps) / len(gaps)
+    now = s[-1][1] - us[-1][1]
+    txt = f"<p>{year_range(s)} The latest price is {moved(s[-1][1], ago(s, 4))} from four weeks earlier.</p>" if ago(s, 4) else f"<p>{year_range(s)}</p>"
+    txt += (f"<p>Diesel here has averaged ${abs(avg):.3f} a gallon {'more' if avg > 0 else 'less'} than the U.S. average over those weeks; this week it is "
+            f"${abs(now):.3f} {'more' if now > 0 else 'less'}. If a contract lets you choose between the national and the regional price, that gap divided by the contract’s miles per gallon "
+            f"is the difference in surcharge: at 6.5 mpg, about ${abs(now) / 6.5:.3f} a mile this week.</p>")
+    if k in STATES:
+        note = " The price survey covers the contiguous states, so Alaska and Hawaii belong to the district but are not in the price." if "Alaska" in STATES[k] else ""
+        own = ("California has its own weekly price; for the other states the regional price is the usual reference." if k == "west-coast"
+               else "The EIA does not publish a separate weekly diesel price for each of these states, so the regional price is the usual reference.")
+        txt += f"<h3>States in this region</h3><p>{', '.join(STATES[k])}.{note} {own}</p>"
+    return f'<section style="padding-top:0"><div class="wrap"><div class="prose"><h2>What the numbers show</h2>{txt}</div></div></section>'
 
 
 def svg_chart(rows, w=720, ht=220):
@@ -117,6 +180,15 @@ def build(pages, page, intro, others, data_dir, checked):
     table = ('<div class="tablewrap"><table><thead><tr><th>Region</th><th class="num">Price per gallon</th><th class="num">vs last week</th>'
              f'<th class="num">vs a year ago</th></tr></thead><tbody>{rows}</tbody></table></div>')
     yr = ago(us, 52)
+    sub = [k for k in STATES if k in series and k not in ("east-coast", "west-coast-less-california")]
+    top, low = max(sub, key=lambda k: series[k][-1][1]), min(sub, key=lambda k: series[k][-1][1])
+    spread = series[top][-1][1] - series[low][-1][1]
+    national_text = f"""<section style="padding-top:0"><div class="wrap"><div class="prose"><h2>What changed</h2>
+<p>The U.S. average is {moved(us[-1][1], ago(us, 4))} from four weeks earlier and {moved(us[-1][1], yr)} from a year earlier. {year_range(us)}</p>
+<p>Among the EIA districts, {region(top)} is the most expensive at ${series[top][-1][1]:.3f} and {region(low)} the cheapest at ${series[low][-1][1]:.3f}. Filling 100 gallons costs ${spread * 100:.0f} more in the first than in the second.</p></div></div></section>"""
+    states_table = ('<div class="tablewrap"><table><thead><tr><th>EIA region</th><th>States</th><th class="num">Price this week</th></tr></thead><tbody>'
+                    + "".join(f'<tr><td>{region(k)}</td><td>{", ".join(STATES[k])}</td><td class="num">${series[k][-1][1]:.3f}</td></tr>' for k in sub)
+                    + '</tbody></table></div><p class="note" style="margin-top:10px">California also has its own weekly price. Alaska and Hawaii belong to the West Coast district but are not part of the price survey.</p>')
     body = intro(f"Diesel prices this week: ${us[-1][1]:.3f} a gallon",
                  f"U.S. average retail price of on-highway diesel for the week of <b>{h(latest)}</b>, with every region, from the Energy Information Administration.",
                  [("/", "LoadAndDuty"), ("/diesel-prices/", "Diesel prices")])
@@ -127,9 +199,15 @@ def build(pages, page, intro, others, data_dir, checked):
 <div class="card"><div class="k">Highest region</div><div class="v">${max(series[k][-1][1] for k in ORDER if k in series):.3f}</div><div class="note">{e(regs[max((k for k in ORDER if k in series), key=lambda k: series[k][-1][1])]["name"])}</div></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><h2>By region</h2><p class="sub">Regions are the EIA’s Petroleum Administration for Defense Districts (PADDs).</p>{table}</div></section>
+{national_text}
 <section style="padding-top:0"><div class="wrap"><h2>U.S. average, last two years</h2>{svg_chart(us)}
 <p style="margin-top:16px"><a class="btn" href="/fuel-surcharge-calculator/">Calculate a fuel surcharge with this week’s price</a></p>
-<p class="note">Source: U.S. Energy Information Administration, <a href="{SOURCE}" rel="noopener">Gasoline and Diesel Fuel Update</a>. Prices include taxes. Updated automatically every Tuesday.</p></div></section>"""
+<h2 style="margin-top:28px">Monthly averages</h2><p class="sub">Simple averages of the weekly U.S. prices dated in each month. The newest month may still be incomplete.</p>{months_table(us)}</div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Which region is my state in?</h2>{states_table}
+<div class="prose"><h2>How the price is collected</h2>
+<p>The EIA surveys a sample of truck stops and service stations in the contiguous states every Monday, asking for the cash, self-serve price of ultra-low sulfur diesel at 8:00 a.m. local time, taxes included. Averages are weighted by how much each outlet sells. The figures come out on Tuesday, or on Wednesday when a government holiday falls in between, and still carry Monday’s date.</p>
+<p>That makes this an average of pump prices, not a quote for a given truck stop, and it does not include fleet or fuel-card discounts.</p></div>
+<p class="note">Source: U.S. Energy Information Administration, <a href="{SOURCE}" rel="noopener">Gasoline and Diesel Fuel Update</a>, <a href="{METHOD}" rel="noopener">survey method</a> and <a href="{PADDS}" rel="noopener">list of districts</a>. Prices include taxes. Updated automatically every week.</p></div></section>"""
     pages["/diesel-prices/"] = page("/diesel-prices/", f"Diesel Prices This Week: ${us[-1][1]:.3f} U.S. Average ({h(latest)}) | LoadAndDuty",
                                     f"Weekly U.S. on-highway diesel price ${us[-1][1]:.3f} for the week of {h(latest)}, with all EIA regions, weekly and yearly change and two-year chart.", body, "/diesel-prices/")
 
@@ -157,6 +235,7 @@ def build(pages, page, intro, others, data_dir, checked):
 <div class="card"><div class="k">vs a year ago</div><div class="v">{chg(s[-1][1], ago(s, 52))}</div></div>
 <div class="card"><div class="k">vs U.S. average</div><div class="v">{chg(s[-1][1], us[-1][1])}</div></div></div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Last two years</h2>{svg_chart(s)}</div></section>
+{region_text(k, n, s, us)}
 <section style="padding-top:0"><div class="wrap"><div class="grid" style="align-items:start">
 <div><h2>Last 26 weeks</h2><div class="tablewrap"><table><thead><tr><th>Week of</th><th class="num">Price</th><th class="num">Change</th></tr></thead><tbody>{recent}</tbody></table></div></div>
 <div><h2>By year</h2><div class="tablewrap"><table><thead><tr><th>Year</th><th class="num">Average</th><th class="num">Low</th><th class="num">High</th></tr></thead><tbody>{yrows}</tbody></table></div></div>

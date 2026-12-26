@@ -26,6 +26,37 @@ def card(c, link=True):
             f'<p class="acts"><a class="btn" href="{e(c["w"])}" rel="noopener" target="_blank">Website</a>{find}</p></article>')
 
 
+REGION_THE = {"Americas": "the Americas", "Middle East and Africa": "the Middle East and Africa"}
+THE = {"US", "GB", "AE", "NL", "PH"}
+
+
+def the(code):
+    return ("the " if code in THE else "") + CNAME[code]
+
+
+def by_service(local, gl, code):
+    """Table: for each service, who is based in the country and how many global networks offer it."""
+    trs = ""
+    for m, label in MODES.items():
+        names = ", ".join(f'<a href="/freight-forwarders/company/{c["s"]}/">{e(c["n"])}</a>' for c in local if m in c["m"])
+        g = sum(m in c["m"] for c in gl)
+        if names or g:
+            trs += f'<tr><td>{e(label)}</td><td>{names or "None listed"}</td><td class="num">{g}</td></tr>'
+    return (f'<h2 style="margin-top:32px">Who offers what in {e(the(code))}</h2><div class="tablewrap"><table><thead><tr><th>Service</th><th>Headquartered here</th>'
+            f'<th class="num">Other global networks</th></tr></thead><tbody>{trs}</tbody></table></div>')
+
+
+def count_text(local, gl, code, region, countries):
+    n = len(local)
+    kinds = {k: sum(c["k"] == k for c in local) for k in KIND}
+    parts = [f"{v} {'global network' if k == 'global' else 'regional network' if k == 'regional' else 'national company'}{'s' if v != 1 and k != 'national' else ''}"
+             if not (k == "national" and v != 1) else f"{v} national companies" for k, v in kinds.items() if v]
+    near = " · ".join(f'<a href="/freight-forwarders/{c[2]}/">{e(c[1])}</a>' for c in countries if c[3] == region and c[0] != code)
+    text = (f"<p>This directory lists {n} {'company' if n == 1 else 'companies'} headquartered in {e(the(code))} ({', '.join(parts)}) and {len(gl)} global networks based elsewhere. "
+            "The list is a selection, not a count of every forwarder in the country.</p>")
+    return text, near
+
+
 CSS = """<style>.fwlist{display:grid;gap:14px}@media(min-width:760px){.fwlist{grid-template-columns:1fr 1fr}}
 .fw{background:#fff;border:1px solid #DFE1E6;border-radius:14px;padding:16px 18px}.fw h3{margin:0;font-size:19px}.fw h3 a{color:inherit;text-decoration:none}
 .fw p{margin:0 0 8px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:13px;background:#F2F3F5;border-radius:999px;padding:3px 10px}
@@ -89,16 +120,19 @@ def build(pages, page, intro, others):
         gl = [c for c in globals_ if c["hq"] != code]
         u = f"/freight-forwarders/{slug}/"
         names = ", ".join(c["n"] for c in local[:3])
-        body = intro(f"Freight forwarders in {name}", f"Logistics companies headquartered in {e(name)}, and the global networks with offices there. Links go to each company’s own website and office finder.",
+        body = intro(f"Freight forwarders in {the(code)}", f"Logistics companies headquartered in {e(the(code))}, and the global networks with offices there. Links go to each company’s own website and office finder.",
                      [("/", "LoadAndDuty"), (url, "Freight forwarders"), (u, name)])
-        body += f"""{CSS}<section><div class="wrap"><h2>Headquartered in {e(name)}</h2><div class="fwlist">{"".join(card(c) for c in local)}</div>
-<h2 style="margin-top:32px">Global networks with offices worldwide</h2><p class="note">These companies run offices or partner agents in most countries. Use “Find an office” to see their branches in {e(name)}.</p>
+        text, near = count_text(local, gl, code, region, countries)
+        body += f"""{CSS}<section><div class="wrap">{text}<h2>Headquartered in {e(the(code))}</h2><div class="fwlist">{"".join(card(c) for c in local)}</div>
+{by_service(local, gl, code)}
+<h2 style="margin-top:32px">Global networks with offices worldwide</h2><p class="note">These companies run offices or partner agents in most countries. Use “Find an office” to see their branches in {e(the(code))}.</p>
 <div class="fwlist">{"".join(card(c) for c in gl)}</div>
-<p style="margin-top:24px"><a href="{url}?country={code}">Search all companies for {e(name)}</a></p>
+<p style="margin-top:24px"><a href="{url}?country={code}">Search all companies for {e(the(code))}</a></p>
+<h2>Other countries in {e(REGION_THE.get(region, region))}</h2><p>{near}</p>
 <p class="note">Not a ranking and no paid listings. Links checked {CHECKED}.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Tools</h2>{others(u)}</div></section>"""
-        pages[u] = page(u, f"Freight forwarders in {name}: {names} and global networks | LoadAndDuty",
-                        f"Major freight forwarders and logistics companies in {name}: {names}, plus global networks, with official websites and office finders.", body, url)
+        pages[u] = page(u, f"Freight forwarders in {the(code)}: {names} and global networks | LoadAndDuty",
+                        f"Major freight forwarders and logistics companies in {the(code)}: {names}, plus global networks, with official websites and office finders.", body, url)
 
     for c in data:
         u = f"/freight-forwarders/company/{c['s']}/"
