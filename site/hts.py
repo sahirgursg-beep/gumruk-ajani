@@ -1,6 +1,7 @@
 """HTS code lookup, heading pages and import duty calculator, from hts/ (built by pipelines/usitc_hts.py)."""
 import json
 import tool_notes
+import page_notes
 import re
 import uk_compare
 import world_compare
@@ -338,7 +339,8 @@ F.addEventListener('submit',go);var p=new URLSearchParams(location.search).get('
 <li><b>Merchandise processing fee (MPF):</b> {MPF['rate']}% of the value on formal entries (over $2,500), at least ${MPF['min']:.2f} and at most ${MPF['max']:.2f} in {MPF['fy']}.</li>
 <li><b>Harbor maintenance fee (HMF):</b> {HMF}% of the value for goods arriving by ship at U.S. ports.</li></ul>
 <p>Not included: Chapter 99 additional duties, antidumping and countervailing duties, excise taxes, broker fees and state taxes.</p>
-<p><a href="{tool}">Don’t know the code? Search the HTS</a></p></div></div></section>
+<p><a href="{tool}">Don’t know the code? Search the HTS</a></p>
+{page_notes.IMPORT_DUTY}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Other tools</h2>{others(url)}</div></section>{CALC_JS}
 <script>(function(){{var F=document.getElementById('dc'),O=document.getElementById('dco'),Dd=document.getElementById('dcd'),rate='';
 function find(){{var c=F.code.value.replace(/[^0-9]/g,'');if(c.length<8){{Dd.textContent='Enter at least 8 digits.';rate='';LAD.duty(F,rate,O);return;}}
@@ -431,7 +433,7 @@ F.addEventListener('input',go);F.addEventListener('change',go);var h=location.ha
             nav = " · ".join(x for x in [f'<a href="/hts/{prev}/">{prev}</a>' if prev else "", f'<a href="{cu}">Chapter {int(ch)}</a>', f'<a href="/hts/{nxt}/">{nxt}</a>' if nxt else ""] if x)
             body = intro(f"HTS {h[0]}: {short(h[2], 90)}", f"U.S. duty rates for heading {h[0]}, {rel}. {len(rated)} rated tariff lines.",
                          crumbs + [(cu, f"Chapter {int(ch)}"), (hu, h[0])])
-            body += f"""{CSS}<section><div class="wrap">{heading_summary(h[0], rows, ch, ch_rates)}<div class="tablewrap"><table class="hts"><thead><tr><th>Code</th><th>Description</th><th>Unit</th><th>General</th><th>Special</th><th>Column 2</th></tr></thead><tbody>{trs}</tbody></table></div>
+            body += f"""{CSS}<section><div class="wrap">{page_notes.heading(h[0])}{heading_summary(h[0], rows, ch, ch_rates)}<div class="tablewrap"><table class="hts"><thead><tr><th>Code</th><th>Description</th><th>Unit</th><th>General</th><th>Special</th><th>Column 2</th></tr></thead><tbody>{trs}</tbody></table></div>
 <p class="note" style="margin-top:8px">Special rates apply under the trade programs whose codes are listed in brackets (for example A for GSP, AU for Australia, S and S+ for USMCA). Statistical (10-digit) lines use the rate of the 8-digit line above them.</p>
 <p>{nav}</p></div></section>
 {f'<section style="padding-top:0"><div class="wrap">{calc}<div style="margin-top:16px">{WARN}</div></div></section>' if calc else ''}

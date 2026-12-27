@@ -2,7 +2,7 @@
 """LoadAndDuty static site. Standard library only. Output: dist/ (published to the `site` branch, deployed by Hostinger)."""
 import json, re, shutil
 import seo_len
-import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes, products, free_tools, legal, dim_carriers, tool_notes
+import diesel, carriers, forwarders, ifta, hts, guides, refund, pga, seo, uk_compare, world_compare, zh, es, changes, products, free_tools, legal, dim_carriers, tool_notes, page_notes
 from html import escape as e
 from pathlib import Path
 
@@ -213,6 +213,7 @@ def freight_class():
 <li>Divide total weight in pounds by total cubic feet. That is the density in pounds per cubic foot (PCF).</li>
 <li>Find the density on the scale above to read the class.</li></ol>
 <p>Example: one pallet 48 × 40 × 50 inches weighing 900 lb is 55.6 cubic feet, so its density is 16.2 PCF and it rates class 70.</p>
+{page_notes.FREIGHT_CLASS}
 <h2>When density is not the whole answer</h2>
 <p>About 2,000 NMFC items moved to the density scale in 2025, but items with special handling, stowability or liability characteristics keep their own classes. Hazardous materials, fragile or high-value goods and freight that cannot be stacked may rate higher than their density suggests. The class printed on your bill of lading should come from the item’s NMFC number; a carrier that re-measures and re-weighs the freight can bill a different class.</p>
 <p class="note">This calculator gives an estimate for planning and quoting. Sources: NMFTA Docket 2025-1 disposition (13-subprovision density scale) and carrier guidance. Last checked {CHECKED}.</p>

@@ -4,8 +4,8 @@ CHECKED = "2026-12-26"
 MARGIN = "<style>.prose .tablewrap{margin:0 0 16px}</style>"
 
 
-def src(*links, note=""):
-    return ('<p class="note">Sources: ' + "; ".join(f'<a href="{u}" rel="noopener">{t}</a>' for u, t in links) + f". Checked {CHECKED}.{note}</p>")
+def src(*links, note="", checked=CHECKED):
+    return ('<p class="note">Sources: ' + "; ".join(f'<a href="{u}" rel="noopener">{t}</a>' for u, t in links) + f". Checked {checked}.{note}</p>")
 
 
 UPS_MEASURE = ("https://www.ups.com/us/en/support/shipping-support/shipping-dimensions-weight", "UPS, package dimensions and weight")

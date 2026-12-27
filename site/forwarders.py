@@ -3,6 +3,7 @@ import json
 from html import escape as e
 from forwarders_data import COUNTRIES, COMPANIES, FIND, CHECKED, NOTES
 from forwarder_notes import WRITTEN
+import page_notes
 
 MODES = {"air": "Air freight", "ocean": "Ocean freight", "road": "Road freight", "rail": "Rail freight", "customs": "Customs brokerage",
          "warehousing": "Warehousing", "courier": "Courier and parcel", "project": "Project cargo"}
@@ -147,7 +148,7 @@ def build(pages, page, intro, others):
 <dt>Headquarters</dt><dd><a href="/freight-forwarders/{CSLUG[c['hq']]}/">{e(hq)}</a></dd><dt>Network</dt><dd>{e(KIND[c['k']])}</dd>
 <dt>Services</dt><dd>{e(", ".join(MODES[m] for m in c['m']))}</dd><dt>Official website</dt><dd><a href="{e(c['w'])}" rel="noopener" target="_blank">{e(c['w'])}</a></dd>{find_dd}</dl>
 <p class="acts"><a class="btn" href="{e(c['w'])}" rel="noopener" target="_blank">Visit website</a>{f' <a class="btn ghost" href="{e(c["f"])}" rel="noopener" target="_blank">Find an office</a>' if c["f"] else ""}</p></div>
-<p class="note" style="margin-top:12px">For quotes, branch addresses and phone numbers, use the company’s own website. LoadAndDuty is not affiliated with {e(c['n'])}. Links checked {CHECKED}.</p>
+{page_notes.company(c['s'])}<p class="note" style="margin-top:12px">For quotes, branch addresses and phone numbers, use the company’s own website. LoadAndDuty is not affiliated with {e(c['n'])}. Links checked {CHECKED}.</p>
 {rel}<p style="margin-top:24px"><a href="{url}">Back to the directory</a></p></div></section>"""
         pages[u] = page(u, f"{c['n']}: website, office finder and services | LoadAndDuty",
                         f"{c['n']}: {c['d']} Official website, office finder and freight services.", body, url)
