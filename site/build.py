@@ -115,7 +115,7 @@ def page(path, title, desc, body, current=""):
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 {TAGS}
 {seo.script(seo.graph(path, body, SITE, "LoadAndDuty", "Free freight and trade calculators with official data: HTS codes and U.S. import duty, IFTA fuel tax rates, weekly diesel prices, freight class, dimensional weight and CBM.", guides.GUIDES, guides.REVIEWED, DATASETS))}<style>{CSS}</style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1543873596510156" crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9891895184059494" crossorigin="anonymous"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
